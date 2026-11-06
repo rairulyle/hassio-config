@@ -1093,3 +1093,35 @@
       - cover.hobby_room_blinds
       - cover.master_bedroom_blinds
   mode: single
+- id: climate_turn_off_empty_rooms
+  alias: 'Climate: turn off the aircon and fan in an empty room'
+  description: When no person or cat has been in the hobby room or the master bedroom
+    for 15 minutes (binary_sensor.<room>_occupied, from Bermuda), turn off that room's
+    aircon and standing fan.
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.hobby_room_occupied
+    to: 'off'
+    for: 00:15:00
+    variables:
+      climate: climate.hobby_room_aircon
+      fan: fan.dmaker_p33_c4d3_fan
+  - trigger: state
+    entity_id: binary_sensor.master_bedroom_occupied
+    to: 'off'
+    for: 00:15:00
+    variables:
+      climate: climate.master_bedroom_aircon
+      fan: fan.dmaker_p15_03db_fan
+  conditions:
+  - condition: template
+    value_template: '{{ states(climate) not in [''off'', ''unavailable'', ''unknown'']
+      or is_state(fan, ''on'') }}'
+  actions:
+  - action: climate.turn_off
+    target:
+      entity_id: '{{ climate }}'
+  - action: fan.turn_off
+    target:
+      entity_id: '{{ fan }}'
+  mode: parallel
