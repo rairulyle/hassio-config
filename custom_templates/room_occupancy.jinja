@@ -1,0 +1,23 @@
+{#-
+  room_occupants(area_id): who Bermuda places in an area, as a comma-separated list of names. People count
+  from their phone or watch, the cats from their collar tags. Person 3 has no Bermuda tracker, so he never counts.
+  Usage: {% from 'room_occupancy.jinja' import room_occupants %}{{ room_occupants('hobby_room') }}
+-#}
+{%- macro room_occupants(area) -%}
+{%- set trackers = {
+  'Person 1': ['person1_ble_phone', 'person1_watch'],
+  'Person 2': ['person2_ble_phone', 'person2_watch'],
+  'Cat1': ['cat1_tracker'],
+  'Cat2': ['cat2_tracker'],
+  'Cat3': ['cat3_tracker'],
+} -%}
+{%- set ns = namespace(names=[]) -%}
+{%- for name, devices in trackers.items() -%}
+{%- set ns.here = false -%}
+{%- for device in devices -%}
+{%- if area_id(states('sensor.' ~ device ~ '_area')) == area -%}{%- set ns.here = true -%}{%- endif -%}
+{%- endfor -%}
+{%- if ns.here -%}{%- set ns.names = ns.names + [name] -%}{%- endif -%}
+{%- endfor -%}
+{{ ns.names | join(', ') }}
+{%- endmacro -%}
