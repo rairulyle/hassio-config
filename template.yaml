@@ -120,16 +120,21 @@
       event_type: aircon_dry_save
     - trigger: event
       event_type: aircon_dry_clear
+    - trigger: homeassistant
+      event: start
+    - trigger: event
+      event_type: event_template_reloaded
   actions:
     - variables:
         saved: >
-          {% set ac = trigger.event.data.entity_id %}
+          {% set ev = trigger.event if trigger.platform == 'event' else none %}
+          {% set ac = ev.data.entity_id if ev and ev.event_type.startswith('aircon_dry_') else none %}
           {% set ns = namespace(d={}) %}
           {% for k, v in (state_attr('sensor.aircon_dry_restore', 'saved') or {}).items() if k != ac %}
             {% set ns.d = dict(ns.d, **{k: v}) %}
           {% endfor %}
-          {% if trigger.event.event_type == 'aircon_dry_save' %}
-            {% set ns.d = dict(ns.d, **{ac: {'temperature': trigger.event.data.temperature, 'fan_mode': trigger.event.data.fan_mode}}) %}
+          {% if ev and ev.event_type == 'aircon_dry_save' %}
+            {% set ns.d = dict(ns.d, **{ac: {'temperature': ev.data.temperature, 'fan_mode': ev.data.fan_mode}}) %}
           {% endif %}
           {{ ns.d }}
   sensor:
