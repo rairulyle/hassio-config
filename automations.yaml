@@ -140,40 +140,6 @@
       entity_id: media_player.google_home_mini
       language: en-gb
   mode: single
-- id: master_bedroom_aircon_to_fan_3am
-  alias: 'Master bedroom: switch the aircon to the fan at 3 AM'
-  description: Once everyone is asleep, turn off the aircon and switch the standing
-    fan to oscillating natural wind.
-  triggers:
-  - trigger: time
-    at: 03:00:00
-  conditions:
-  - condition: not
-    conditions:
-    - condition: state
-      entity_id: climate.master_bedroom_aircon
-      state:
-      - 'off'
-      - unavailable
-      - unknown
-  actions:
-  - action: climate.turn_off
-    target:
-      entity_id: climate.master_bedroom_aircon
-  - action: fan.turn_on
-    target:
-      entity_id: fan.dmaker_p15_03db_fan
-  - action: fan.set_preset_mode
-    target:
-      entity_id: fan.dmaker_p15_03db_fan
-    data:
-      preset_mode: Natural Wind
-  - action: fan.oscillate
-    target:
-      entity_id: fan.dmaker_p15_03db_fan
-    data:
-      oscillating: true
-  mode: single
 - id: climate_keep_aircon_swing
   alias: 'Climate: keep the aircon swing on mode change'
   description: A mode change only sends the mode to the Faikin, so the Daikin can
@@ -1093,35 +1059,3 @@
       - cover.hobby_room_blinds
       - cover.master_bedroom_blinds
   mode: single
-- id: climate_turn_off_empty_rooms
-  alias: 'Climate: turn off the aircon and fan in an empty room'
-  description: When no person or cat has been in the hobby room or the master bedroom
-    for 15 minutes (binary_sensor.<room>_occupied, from Bermuda), turn off that room's
-    aircon and standing fan.
-  triggers:
-  - trigger: state
-    entity_id: binary_sensor.hobby_room_occupied
-    to: 'off'
-    for: 00:15:00
-    variables:
-      climate: climate.hobby_room_aircon
-      fan: fan.dmaker_p33_c4d3_fan
-  - trigger: state
-    entity_id: binary_sensor.master_bedroom_occupied
-    to: 'off'
-    for: 00:15:00
-    variables:
-      climate: climate.master_bedroom_aircon
-      fan: fan.dmaker_p15_03db_fan
-  conditions:
-  - condition: template
-    value_template: '{{ states(climate) not in [''off'', ''unavailable'', ''unknown'']
-      or is_state(fan, ''on'') }}'
-  actions:
-  - action: climate.turn_off
-    target:
-      entity_id: '{{ climate }}'
-  - action: fan.turn_off
-    target:
-      entity_id: '{{ fan }}'
-  mode: parallel
