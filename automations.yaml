@@ -1059,3 +1059,116 @@
       - cover.hobby_room_blinds
       - cover.master_bedroom_blinds
   mode: single
+- id: climate_dry_when_humid
+  alias: 'Climate: dry a humid room, then go back to cooling'
+  description: While an aircon is cooling and its room has been above 60% humidity
+    for 10 minutes, switch it to dry, keeping its cooling target and fan speed in
+    sensor.aircon_dry_restore. Once the room has been below 55% for 10 minutes and
+    the aircon is still drying, switch it back to cool with that target and fan speed.
+    Turning the aircon off or changing its mode by hand drops the saved settings.
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.master_bedroom_climate_sensor_humidity
+    - sensor.bedroom_climate_sensor_humidity
+    - sensor.hobby_room_climate_sensor_humidity
+    above: 60
+    for: 00:10:00
+    id: humid
+  - trigger: state
+    entity_id:
+    - climate.master_bedroom_aircon
+    - climate.bedroom_aircon
+    - climate.hobby_room_aircon
+    to: cool
+    for: 00:10:00
+    id: humid
+  - trigger: numeric_state
+    entity_id:
+    - sensor.master_bedroom_climate_sensor_humidity
+    - sensor.bedroom_climate_sensor_humidity
+    - sensor.hobby_room_climate_sensor_humidity
+    below: 55
+    for: 00:10:00
+    id: dry_enough
+  - trigger: homeassistant
+    event: start
+    id: dry_enough
+  - trigger: state
+    entity_id:
+    - climate.master_bedroom_aircon
+    - climate.bedroom_aircon
+    - climate.hobby_room_aircon
+    from: dry
+    not_to:
+    - unavailable
+    - unknown
+    id: left_dry
+  conditions: []
+  variables:
+    rooms:
+      climate.master_bedroom_aircon: sensor.master_bedroom_climate_sensor_humidity
+      climate.bedroom_aircon: sensor.bedroom_climate_sensor_humidity
+      climate.hobby_room_aircon: sensor.hobby_room_climate_sensor_humidity
+    saved: "{{ state_attr('sensor.aircon_dry_restore', 'saved') or {} }}"
+    aircons: >
+      {% set e = trigger.entity_id | default('') %}
+      {% if e in rooms %}{{ [e] }}
+      {% elif e %}{{ rooms.items() | selectattr(1, 'eq', e) | map(attribute=0) | list }}
+      {% else %}{{ rooms.keys() | list }}{% endif %}
+  actions:
+  - repeat:
+      for_each: '{{ aircons }}'
+      sequence:
+      - variables:
+          ac: '{{ repeat.item }}'
+          rh: '{{ states(rooms[repeat.item]) | float(none) }}'
+      - choose:
+        - conditions:
+          - condition: trigger
+            id: humid
+          - condition: template
+            value_template: '{{ is_state(ac, ''cool'') and rh is number and rh > 60 and ac not in saved }}'
+          sequence:
+          - event: aircon_dry_save
+            event_data:
+              entity_id: '{{ ac }}'
+              temperature: '{{ state_attr(ac, ''temperature'') }}'
+              fan_mode: '{{ state_attr(ac, ''fan_mode'') }}'
+          - action: climate.set_hvac_mode
+            target:
+              entity_id: '{{ ac }}'
+            data:
+              hvac_mode: dry
+        - conditions:
+          - condition: trigger
+            id: dry_enough
+          - condition: template
+            value_template: '{{ ac in saved and is_state(ac, ''dry'') and rh is number and rh < 55 }}'
+          sequence:
+          - action: climate.set_temperature
+            target:
+              entity_id: '{{ ac }}'
+            data:
+              hvac_mode: cool
+              temperature: '{{ saved[ac].temperature }}'
+          - if:
+            - condition: template
+              value_template: '{{ saved[ac].fan_mode not in [none, '''', ''None''] }}'
+            then:
+            - action: climate.set_fan_mode
+              target:
+                entity_id: '{{ ac }}'
+              data:
+                fan_mode: '{{ saved[ac].fan_mode }}'
+          - event: aircon_dry_clear
+            event_data:
+              entity_id: '{{ ac }}'
+        - conditions:
+          - condition: template
+            value_template: '{{ ac in saved and states(ac) not in [''dry'', ''unavailable'', ''unknown''] }}'
+          sequence:
+          - event: aircon_dry_clear
+            event_data:
+              entity_id: '{{ ac }}'
+  mode: parallel

@@ -111,3 +111,32 @@
       state: "{% from 'room_occupancy.jinja' import room_occupants %}{{ room_occupants('master_bedroom') != '' }}"
       attributes:
         occupants: "{% from 'room_occupancy.jinja' import room_occupants %}{{ room_occupants('master_bedroom') }}"
+
+# Cooling target and fan speed each aircon had before climate_dry_when_humid switched it to dry,
+# keyed by climate entity. Kept here rather than in the automation run so a restart mid-dry does
+# not lose them.
+- triggers:
+    - trigger: event
+      event_type: aircon_dry_save
+    - trigger: event
+      event_type: aircon_dry_clear
+  actions:
+    - variables:
+        saved: >
+          {% set ac = trigger.event.data.entity_id %}
+          {% set ns = namespace(d={}) %}
+          {% for k, v in (state_attr('sensor.aircon_dry_restore', 'saved') or {}).items() if k != ac %}
+            {% set ns.d = dict(ns.d, **{k: v}) %}
+          {% endfor %}
+          {% if trigger.event.event_type == 'aircon_dry_save' %}
+            {% set ns.d = dict(ns.d, **{ac: {'temperature': trigger.event.data.temperature, 'fan_mode': trigger.event.data.fan_mode}}) %}
+          {% endif %}
+          {{ ns.d }}
+  sensor:
+    - name: Aircon Dry Restore
+      unique_id: aircon_dry_restore
+      default_entity_id: sensor.aircon_dry_restore
+      icon: mdi:water-percent
+      state: "{{ saved | count }}"
+      attributes:
+        saved: "{{ saved }}"
