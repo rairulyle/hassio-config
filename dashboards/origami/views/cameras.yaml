@@ -32,63 +32,72 @@ sections:
                 camera_view: auto
                 show_state: false
                 tap_action:
-                  action: more-info
+                  action: navigate
+                  navigation_path: /ccab4aaf_frigate-proxy
               - type: picture-entity
                 entity: camera.porch_gate_camera
                 name: Gate
                 camera_view: auto
                 show_state: false
                 tap_action:
-                  action: more-info
+                  action: navigate
+                  navigation_path: /ccab4aaf_frigate-proxy
               - type: picture-entity
                 entity: camera.porch_main_door_camera
                 name: Main Door
                 camera_view: auto
                 show_state: false
                 tap_action:
-                  action: more-info
+                  action: navigate
+                  navigation_path: /ccab4aaf_frigate-proxy
               - type: picture-entity
                 entity: camera.carport_camera
                 name: Carport
                 camera_view: auto
                 show_state: false
                 tap_action:
-                  action: more-info
+                  action: navigate
+                  navigation_path: /ccab4aaf_frigate-proxy
               - type: picture-entity
                 entity: camera.lanai_camera
                 name: Lanai
                 camera_view: auto
                 show_state: false
                 tap_action:
-                  action: more-info
+                  action: navigate
+                  navigation_path: /ccab4aaf_frigate-proxy
               - type: picture-entity
                 entity: camera.living_room_camera
                 name: Living Room
                 camera_view: auto
                 show_state: false
                 tap_action:
-                  action: more-info
+                  action: navigate
+                  navigation_path: /ccab4aaf_frigate-proxy
               - type: picture-entity
                 entity: camera.kitchen_camera
                 name: Kitchen
                 camera_view: auto
                 show_state: false
                 tap_action:
-                  action: more-info
+                  action: navigate
+                  navigation_path: /ccab4aaf_frigate-proxy
               - type: picture-entity
                 entity: camera.indoor_garden_stairs_camera
                 name: Stairs
                 camera_view: auto
                 show_state: false
                 tap_action:
-                  action: more-info
+                  action: navigate
+                  navigation_path: /ccab4aaf_frigate-proxy
               - type: picture-entity
                 entity: camera.hallway_camera
                 name: Hallway
                 camera_view: auto
                 show_state: false
                 tap_action:
-                  action: more-info
+                  action: navigate
+                  navigation_path: /ccab4aaf_frigate-proxy
           - type: custom:bubble-card
             card_type: sub-buttons
             modules:

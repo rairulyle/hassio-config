@@ -43,7 +43,7 @@ routes:
     icon: mdi:cat
     badge:
       show: "[[[ return ['binary_sensor.neakasa_m1_waste_bucket_full', 'binary_sensor.neakasa_m1_waste_bucket_full_2', 'binary_sensor.xiaomi_iv02_f7b6_water_shortage_status', 'binary_sensor.xiaomi_iv02_0138_water_shortage_status'].some((id) => states[id]?.state === 'on'); ]]]"
-  - url: /lovelace/cameras
+  - url: /ccab4aaf_frigate-proxy
     label: Cameras
     icon: mdi:cctv
     badge:
