@@ -263,6 +263,16 @@ sections:
                   - origami_header
                 origami_header:
                   weight: medium
+                  icon_size: var(--icon-size-s)
+                sub_button:
+                  main:
+                    - icon: mdi:paw
+                      show_name: true
+                      show_background: false
+                      origami_header:
+                        name: '${(n => n + (n === 1 ? '' Visit'' : '' Visits'') + '' Today'')([''sensor.neakasa_m1_visits_today'', ''sensor.neakasa_m1_visits_today_2''].reduce((t, id) => t + (parseInt(states(id)) || 0), 0))}'
+                      tap_action:
+                        action: none
               - type: custom:bubble-card
                 card_type: button
                 button_type: state
@@ -298,7 +308,7 @@ sections:
                         confirmation:
                           text: Level the Master Bedroom litter box now?
                 state_content: >-
-                  {{ 'Bin Full' if is_state('binary_sensor.neakasa_m1_waste_bucket_full', 'on') else state_translated('sensor.neakasa_m1_status') | title }} · {{ states('sensor.neakasa_m1_sand_level') | int(0) }}% · {{ states('sensor.neakasa_m1_visits_today') | int(0) }} Visits
+                  {{ "Bin Full" if is_state("binary_sensor.neakasa_m1_waste_bucket_full", "on") else state_translated("sensor.neakasa_m1_status") | title }} · {{ states("sensor.neakasa_m1_sand_level") | int(0) }}%
                 rows: 1.375
               - type: custom:bubble-card
                 card_type: button
@@ -335,7 +345,7 @@ sections:
                         confirmation:
                           text: Level the Hallway litter box now?
                 state_content: >-
-                  {{ 'Bin Full' if is_state('binary_sensor.neakasa_m1_waste_bucket_full_2', 'on') else state_translated('sensor.neakasa_m1_status_2') | title }} · {{ states('sensor.neakasa_m1_sand_level_2') | int(0) }}% · {{ states('sensor.neakasa_m1_visits_today_2') | int(0) }} Visits
+                  {{ "Bin Full" if is_state("binary_sensor.neakasa_m1_waste_bucket_full_2", "on") else state_translated("sensor.neakasa_m1_status_2") | title }} · {{ states("sensor.neakasa_m1_sand_level_2") | int(0) }}%
                 rows: 1.375
           - type: custom:bubble-card
             card_type: sub-buttons
