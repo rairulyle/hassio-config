@@ -13,6 +13,8 @@ sections:
       - !include /config/dashboards/origami/cards/weather.yaml
       - !include /config/dashboards/origami/cards/people_header.yaml
       - !include /config/dashboards/origami/cards/people_tiles.yaml
+      - !include /config/dashboards/origami/cards/upnext_header.yaml
+      - !include /config/dashboards/origami/cards/upnext_list.yaml
       - !include /config/dashboards/origami/cards/favorites_header.yaml
       - !include /config/dashboards/origami/cards/favorites_tiles.yaml
   - !include /config/dashboards/origami/cards/rooms_section.yaml
@@ -26,3 +28,4 @@ sections:
       - !include /config/dashboards/origami/popups/favorites.yaml
       - !include /config/dashboards/origami/popups/person_person1.yaml
       - !include /config/dashboards/origami/popups/person_person2.yaml
+      - !include /config/dashboards/origami/popups/upcoming_tv.yaml

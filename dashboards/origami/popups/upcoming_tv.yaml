@@ -1,0 +1,223 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#popup_upcoming_tv'
+name: Up Next
+button_type: name
+show_icon: false
+scrolling_effect: false
+close_by_clicking_outside: true
+margin: 7px
+margin_top_mobile: 22px
+margin_top_desktop: 30%
+modules:
+  - origami_base
+  - origami_popup
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.sonarr_upcoming_media
+        icon: mdi:television-classic
+        name: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {{ d[1].title if d | count > 1 else 'Nothing Coming Up' }}
+        state_content: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {%- if d | count > 1 and d[1].airdate -%}
+          {%- set t = as_local(as_datetime(d[1].airdate)) -%}
+          {%- set days = (t.date() - now().date()).days -%}
+          {{ 'Today' if days == 0 else 'Tomorrow' if days == 1 else t.strftime('%a') }} {{ t.strftime('%-I:%M %p') }} · {{ d[1].number }}
+          {%- endif -%}
+        scrolling_effect: true
+        modules:
+          - origami_base
+        origami_base:
+          tile: true
+          join: first
+          hidden: ${!hass.states['sensor.sonarr_upcoming_media']?.attributes?.data?.[1]}
+        button_action:
+          tap_action:
+            action: none
+        tap_action:
+            action: none
+        rows: 1.375
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.sonarr_upcoming_media
+        icon: mdi:television-classic
+        name: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {{ d[2].title if d | count > 2 else 'Nothing Coming Up' }}
+        state_content: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {%- if d | count > 2 and d[2].airdate -%}
+          {%- set t = as_local(as_datetime(d[2].airdate)) -%}
+          {%- set days = (t.date() - now().date()).days -%}
+          {{ 'Today' if days == 0 else 'Tomorrow' if days == 1 else t.strftime('%a') }} {{ t.strftime('%-I:%M %p') }} · {{ d[2].number }}
+          {%- endif -%}
+        scrolling_effect: true
+        modules:
+          - origami_base
+        origami_base:
+          tile: true
+          join: middle
+          hidden: ${!hass.states['sensor.sonarr_upcoming_media']?.attributes?.data?.[2]}
+        button_action:
+          tap_action:
+            action: none
+        tap_action:
+            action: none
+        rows: 1.375
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.sonarr_upcoming_media
+        icon: mdi:television-classic
+        name: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {{ d[3].title if d | count > 3 else 'Nothing Coming Up' }}
+        state_content: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {%- if d | count > 3 and d[3].airdate -%}
+          {%- set t = as_local(as_datetime(d[3].airdate)) -%}
+          {%- set days = (t.date() - now().date()).days -%}
+          {{ 'Today' if days == 0 else 'Tomorrow' if days == 1 else t.strftime('%a') }} {{ t.strftime('%-I:%M %p') }} · {{ d[3].number }}
+          {%- endif -%}
+        scrolling_effect: true
+        modules:
+          - origami_base
+        origami_base:
+          tile: true
+          join: middle
+          hidden: ${!hass.states['sensor.sonarr_upcoming_media']?.attributes?.data?.[3]}
+        button_action:
+          tap_action:
+            action: none
+        tap_action:
+            action: none
+        rows: 1.375
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.sonarr_upcoming_media
+        icon: mdi:television-classic
+        name: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {{ d[4].title if d | count > 4 else 'Nothing Coming Up' }}
+        state_content: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {%- if d | count > 4 and d[4].airdate -%}
+          {%- set t = as_local(as_datetime(d[4].airdate)) -%}
+          {%- set days = (t.date() - now().date()).days -%}
+          {{ 'Today' if days == 0 else 'Tomorrow' if days == 1 else t.strftime('%a') }} {{ t.strftime('%-I:%M %p') }} · {{ d[4].number }}
+          {%- endif -%}
+        scrolling_effect: true
+        modules:
+          - origami_base
+        origami_base:
+          tile: true
+          join: middle
+          hidden: ${!hass.states['sensor.sonarr_upcoming_media']?.attributes?.data?.[4]}
+        button_action:
+          tap_action:
+            action: none
+        tap_action:
+            action: none
+        rows: 1.375
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.sonarr_upcoming_media
+        icon: mdi:television-classic
+        name: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {{ d[5].title if d | count > 5 else 'Nothing Coming Up' }}
+        state_content: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {%- if d | count > 5 and d[5].airdate -%}
+          {%- set t = as_local(as_datetime(d[5].airdate)) -%}
+          {%- set days = (t.date() - now().date()).days -%}
+          {{ 'Today' if days == 0 else 'Tomorrow' if days == 1 else t.strftime('%a') }} {{ t.strftime('%-I:%M %p') }} · {{ d[5].number }}
+          {%- endif -%}
+        scrolling_effect: true
+        modules:
+          - origami_base
+        origami_base:
+          tile: true
+          join: middle
+          hidden: ${!hass.states['sensor.sonarr_upcoming_media']?.attributes?.data?.[5]}
+        button_action:
+          tap_action:
+            action: none
+        tap_action:
+            action: none
+        rows: 1.375
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.sonarr_upcoming_media
+        icon: mdi:television-classic
+        name: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {{ d[6].title if d | count > 6 else 'Nothing Coming Up' }}
+        state_content: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {%- if d | count > 6 and d[6].airdate -%}
+          {%- set t = as_local(as_datetime(d[6].airdate)) -%}
+          {%- set days = (t.date() - now().date()).days -%}
+          {{ 'Today' if days == 0 else 'Tomorrow' if days == 1 else t.strftime('%a') }} {{ t.strftime('%-I:%M %p') }} · {{ d[6].number }}
+          {%- endif -%}
+        scrolling_effect: true
+        modules:
+          - origami_base
+        origami_base:
+          tile: true
+          join: middle
+          hidden: ${!hass.states['sensor.sonarr_upcoming_media']?.attributes?.data?.[6]}
+        button_action:
+          tap_action:
+            action: none
+        tap_action:
+            action: none
+        rows: 1.375
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        entity: sensor.sonarr_upcoming_media
+        icon: mdi:television-classic
+        name: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {{ d[7].title if d | count > 7 else 'Nothing Coming Up' }}
+        state_content: >-
+          {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+          {%- if d | count > 7 and d[7].airdate -%}
+          {%- set t = as_local(as_datetime(d[7].airdate)) -%}
+          {%- set days = (t.date() - now().date()).days -%}
+          {{ 'Today' if days == 0 else 'Tomorrow' if days == 1 else t.strftime('%a') }} {{ t.strftime('%-I:%M %p') }} · {{ d[7].number }}
+          {%- endif -%}
+        scrolling_effect: true
+        modules:
+          - origami_base
+        origami_base:
+          tile: true
+          join: last
+          hidden: ${!hass.states['sensor.sonarr_upcoming_media']?.attributes?.data?.[7]}
+        button_action:
+          tap_action:
+            action: none
+        tap_action:
+            action: none
+        rows: 1.375
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_button
+        origami_button:
+          padding: 0 0 100px 0
+        sub_button:
+          main: []
+          bottom: []

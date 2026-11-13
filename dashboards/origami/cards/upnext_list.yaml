@@ -1,0 +1,31 @@
+type: custom:bubble-card
+card_type: button
+button_type: name
+entity: sensor.sonarr_upcoming_media
+icon: mdi:television-classic
+name: >-
+  {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+  {{ d[1].title if d | count > 1 else 'Nothing Coming Up' }}
+state_content: >-
+  {%- set d = state_attr('sensor.sonarr_upcoming_media', 'data') or [] -%}
+  {%- if d | count > 1 and d[1].airdate -%}
+  {%- set t = as_local(as_datetime(d[1].airdate)) -%}
+  {%- set days = (t.date() - now().date()).days -%}
+  {{ 'Today' if days == 0 else 'Tomorrow' if days == 1 else t.strftime('%a') }} {{ t.strftime('%-I:%M %p') }} · {{ d[1].number }}
+  {%- endif -%}
+scrolling_effect: true
+modules:
+  - origami_base
+origami_base:
+  tile: true
+button_action:
+  tap_action:
+    action: navigate
+    navigation_path: '#popup_upcoming_tv'
+tap_action:
+    action: navigate
+    navigation_path: '#popup_upcoming_tv'
+rows: 1.375
+grid_options:
+  columns: full
+  rows: auto
