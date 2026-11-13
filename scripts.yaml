@@ -107,3 +107,28 @@ blinds_sheer:
             entity_id: '{{ repeat.item }}'
           data:
             position: '{{ sheer[repeat.item] }}'
+thermostat_step:
+  alias: Thermostat step
+  description: Moves a thermostat's target temperature up or down, within its range.
+  icon: mdi:thermostat
+  mode: queued
+  fields:
+    thermostat:
+      description: The thermostat
+      example: climate.master_bedroom_aircon
+      selector:
+        entity:
+          domain: climate
+    step:
+      description: How far, in degrees
+      example: -1
+  sequence:
+  - condition: template
+    value_template: "{{ state_attr(thermostat, 'temperature') is number }}"
+  - action: climate.set_temperature
+    target:
+      entity_id: '{{ thermostat }}'
+    data:
+      temperature: >
+        {% set t = state_attr(thermostat, 'temperature') + step | float(0) %}
+        {{ [[t, state_attr(thermostat, 'min_temp') | float(t)] | max, state_attr(thermostat, 'max_temp') | float(t)] | min }}
