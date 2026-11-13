@@ -4,40 +4,12 @@ routes:
     label: Home
     icon: mdi:home-variant-outline
     icon_selected: mdi:home-variant
-  - label: Rooms
-    icon: mdi:view-grid-outline
-    icon_selected: mdi:view-grid
-    selected: '[[[ return window.location.pathname.startsWith("/lovelace/rooms-") ]]]'
-    badge:
-      show: "[[[ return ['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'].some((id) => !['off', 'unavailable', 'unknown'].includes(states[id]?.state)); ]]]"
-      count: "[[[ return ['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'].filter((id) => !['off', 'unavailable', 'unknown'].includes(states[id]?.state)).length; ]]]"
-    popup:
-      - url: /lovelace/rooms-living-room
-        icon: mdi:sofa
-        label: Living Room
-      - url: /lovelace/rooms-master-bedroom
-        icon: mdi:bed-king-outline
-        label: Master Bedroom
-      - url: /lovelace/rooms-master-bathroom
-        icon: mdi:shower-head
-        label: Master Bathroom
-      - url: /lovelace/rooms-bedroom
-        icon: mdi:bed-outline
-        label: Bedroom
-      - url: /lovelace/rooms-hobby-room
-        icon: mdi:desk
-        label: Hobby Room
-      - url: /lovelace/rooms-walk-in-closet
-        icon: mdi:hanger
-        label: Walk-in Closet
-      - url: /lovelace/rooms-hallway
-        icon: mdi:coat-rack
-        label: Hallway
-      - url: /lovelace/rooms-carport
-        icon: mdi:garage-variant
-        label: Carport
+  - label: Favorites
+    icon: mdi:star-outline
+    icon_selected: mdi:star
     tap_action:
-      action: open-popup
+      action: navigate
+      navigation_path: '#popup_favorites'
   - url: /lovelace/pets
     label: Pets
     icon: mdi:cat

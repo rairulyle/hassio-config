@@ -305,5 +305,7 @@ sections:
           columns: full
           rows: auto
       - !include /config/dashboards/origami/cards/navbar.yaml
+      - !include /config/dashboards/origami/popups/favorites.yaml
+      - !include /config/dashboards/origami/popups/lights.yaml
       - !include /config/dashboards/origami/popups/lamps_bedroom.yaml
       - !include /config/dashboards/origami/popups/lighting_bedroom.yaml

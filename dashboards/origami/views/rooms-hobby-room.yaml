@@ -418,6 +418,8 @@ sections:
           columns: full
           rows: auto
       - !include /config/dashboards/origami/cards/navbar.yaml
+      - !include /config/dashboards/origami/popups/favorites.yaml
+      - !include /config/dashboards/origami/popups/lights.yaml
       - !include /config/dashboards/origami/popups/fan_hobby_room.yaml
       - !include /config/dashboards/origami/popups/lamps_hobby_room.yaml
       - !include /config/dashboards/origami/popups/lighting_hobby_room.yaml
