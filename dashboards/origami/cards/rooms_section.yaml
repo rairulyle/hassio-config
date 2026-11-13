@@ -198,8 +198,7 @@ cards:
         - entity: light.master_bathroom_all_lights
           show_icon: false
           origami_base:
-            name: "${(ids => (n => n ? n + ' on' : word('off'))(ids.filter((id) => states(id) === 'on').length))(attr.entity_id ?? [])}"
-            hidden: ${state !== 'on'}
+            name: "${(n => n ? n + \" On\" : \"Off\")(['light.master_bathroom_shower_light', 'light.master_bathroom_door_light'].filter((id) => states(id) === \"on\").length)}"
   - type: custom:bubble-card
     card_type: button
     button_type: name
@@ -231,8 +230,7 @@ cards:
         - entity: light.walk_in_closet_all_lights
           show_icon: false
           origami_base:
-            name: "${(ids => (n => n ? n + ' on' : word('off'))(ids.filter((id) => states(id) === 'on').length))(attr.entity_id ?? [])}"
-            hidden: ${state !== 'on'}
+            name: "${(n => n ? n + \" On\" : \"Off\")(['light.walk_in_closet_left_light', 'light.walk_in_closet_right_light'].filter((id) => states(id) === \"on\").length)}"
   - type: custom:bubble-card
     card_type: button
     button_type: name
@@ -264,8 +262,7 @@ cards:
         - entity: light.hallway_all_lights
           show_icon: false
           origami_base:
-            name: "${(ids => (n => n ? n + ' on' : word('off'))(ids.filter((id) => states(id) === 'on').length))(attr.entity_id ?? [])}"
-            hidden: ${state !== 'on'}
+            name: "${(n => n ? n + \" On\" : \"Off\")(['light.hallway_hobby_room_light', 'light.hallway_bedroom_light', 'light.hallway_stairs_light'].filter((id) => states(id) === \"on\").length)}"
   - type: custom:bubble-card
     card_type: button
     button_type: name
