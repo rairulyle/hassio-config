@@ -1,8 +1,8 @@
 # Home Assistant Configuration
 
 Konnichiwassup! These are the configuration files behind my personal Home Assistant setup:
-a YAML-defined mobile dashboard built on button-card / decluttering-card templates, a
-Catppuccin Mocha theme, and the automations, scripts and MQTT entities that run the house.
+a YAML-defined mobile dashboard built from [Origami](https://github.com/hazymorning/origami) parts
+on Bubble Card, and the automations, scripts and MQTT entities that run the house.
 Hopefully it gives you some ideas for your own configuration.
 
 ## Preview
@@ -14,18 +14,21 @@ Hopefully it gives you some ideas for your own configuration.
 ## Dashboard
 
 The default dashboard runs in YAML mode straight from the files under
-[`dashboards/`](dashboards/).
+[`dashboards/origami/`](dashboards/origami/), with the Origami theme on every view.
 
 ```
-ui-lovelace.yaml              entry file (title, template includes, views)
-dashboards/mobile/            views: home, rooms + room pages, climate, pets, people, system
-dashboards/templates/         button_cards/, decluttering/, includes/ (card_mod, layouts, navbar)
-themes/catppuccin-dashboard/  "Catppuccin Auto Latte Mocha Dashboard" theme (light + dark modes)
-www/dashboard/                app_icons.js (custom icon set `app:`) and fonts.js (Inter)
+ui-lovelace.yaml              entry file (views)
+dashboards/origami/views/     home, rooms, one rooms-<room> view per room, pets, cameras, gate, people, system
+dashboards/origami/cards/     shared cards: menu, greeting, weather, favorites, rooms, climate table, navbar
+dashboards/origami/popups/    pop-ups on the home and room views: lights, fans, favorites
+bubble_card/modules/          the Origami modules, loaded by Bubble Card Tools
 ```
 
-HACS frontend plugins used: button-card, decluttering-card, stack-in-card, layout-card,
-navbar-card, mini-graph-card, card-mod, Bubble Card, upcoming-media-card.
+The view paths stay fixed, because the room follow automations (Browser Mod) and the notifications
+navigate to them.
+
+Frontend plugins used: Bubble Card with Bubble Card Tools, Navbar Card, Origami Weather,
+Origami Notifications and Origami Header.
 
 ## Integrations & helpers
 
@@ -45,5 +48,4 @@ files here differ from the live ones only in those identifiers.
 
 ## Credits
 
-- Dashboard structure and templates adapted from [johnkoht/hassio-config](https://github.com/johnkoht/hassio-config).
-- Colours from [Catppuccin](https://github.com/catppuccin/home-assistant).
+- Dashboard built from [Origami](https://github.com/hazymorning/origami) by hazymorning, on [Bubble Card](https://github.com/Clooos/Bubble-Card).
