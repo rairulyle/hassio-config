@@ -241,7 +241,7 @@ sections:
                         perform_action: cover.open_cover
                         target:
                           entity_id: cover.bedroom_blinds_curtain
-                    - icon: mdi:blinds-horizontal
+                    - icon: mdi:weather-sunny
                       show_background: true
                       tap_action:
                         action: perform-action
