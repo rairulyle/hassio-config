@@ -286,6 +286,8 @@ sections:
                     - entity: sensor.zhimi_vb4_00ae_air_quality
                       name: Air Quality
                       icon: mdi:leaf
+                      origami_tiles:
+                        state: ${word(state).replace(/\b\w/g, (c) => c.toUpperCase())}
                     - entity: sensor.zhimi_vb4_00ae_pm25_density
                       name: PM2.5
                       icon: mdi:blur

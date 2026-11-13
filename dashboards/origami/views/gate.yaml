@@ -61,9 +61,7 @@ sections:
                       origami_base:
                         name: ${num(state, 0, '%')}
                         label: Battery
-                state_content:
-                  - state
-                  - last_changed
+                state_content: '{{ states(''sensor.pedestrian_gate'') | title }} · {{ relative_time(states.sensor.pedestrian_gate.last_changed) }} ago'
                 rows: 1.375
               - type: custom:bubble-card
                 card_type: button

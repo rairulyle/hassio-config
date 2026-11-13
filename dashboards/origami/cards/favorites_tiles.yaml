@@ -36,6 +36,7 @@ sub_button:
         color:
           unlocked: var(--state-lock-unlocked-color)
           open: var(--state-lock-open-color)
+        state: ${word(state).replace(/\b\w/g, (c) => c.toUpperCase())}
       tap_action:
         action: navigate
         navigation_path: /lovelace/gate
@@ -157,7 +158,7 @@ sub_button:
       icon: mdi:delete-alert-outline
       force_icon: true
       origami_tiles:
-        state: Master Bedroom full
+        state: Master Bedroom Full
         color: var(--error-color)
         order: -3
       visibility:
@@ -172,7 +173,7 @@ sub_button:
       icon: mdi:delete-alert-outline
       force_icon: true
       origami_tiles:
-        state: Hallway full
+        state: Hallway Full
         color: var(--error-color)
         order: -3
       visibility:
