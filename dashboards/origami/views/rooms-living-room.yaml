@@ -177,10 +177,6 @@ sections:
                     action: more-info
                 sub_button:
                   main:
-                    - icon: mdi:power
-                      show_background: true
-                      tap_action:
-                        action: toggle
                     - name: '1'
                       show_icon: false
                       show_name: true
@@ -214,10 +210,10 @@ sections:
                           entity_id: fan.zhimi_vb4_00ae_air_purifier
                         data:
                           percentage: 100
-                state_content:
-                  - state
-                  - preset_mode
+                state_content: percentage
                 rows: 1.375
+                tap_action:
+                  action: toggle
               - type: custom:bubble-card
                 card_type: sub-buttons
                 modules:

@@ -229,18 +229,13 @@ sections:
                     group: true
                     tile: true
                   tap_action:
-                    action: navigate
-                    navigation_path: '#popup_fan_hobby_room'
+                    action: toggle
                   button_action:
                     tap_action:
                       action: navigate
                       navigation_path: '#popup_fan_hobby_room'
                   sub_button:
                     main:
-                      - icon: mdi:power
-                        show_background: true
-                        tap_action:
-                          action: toggle
                       - name: '1'
                         show_icon: false
                         show_name: true
@@ -285,9 +280,7 @@ sections:
                             entity_id: fan.dmaker_p33_c4d3_fan
                           data:
                             percentage: 100
-                  state_content:
-                    - state
-                    - percentage
+                  state_content: percentage
                   rows: 1.375
           - type: vertical-stack
             cards:

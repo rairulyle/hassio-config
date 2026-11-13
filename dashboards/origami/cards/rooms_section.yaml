@@ -85,6 +85,8 @@ cards:
           show_icon: false
           origami_base:
             name: ${num(state, 0, '%')}
+    scrolling_effect: false
+    styles: '.bubble-name { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.2 !important; }'
   - type: custom:bubble-card
     card_type: button
     button_type: name

@@ -10,13 +10,13 @@ grid_options:
   rows: auto
 sub_button:
   bottom:
-    - name: Feed Cats
+    - name: Feed
       entity: script.feed_cat
       icon: mdi:food-drumstick-outline
       force_icon: true
       origami_tiles:
         state:
-          'off': Fed ${ago('script.feed_cat', 'last_triggered')}
+          'off': '${(h => h < 1 ? "Just now" : h < 24 ? h + "h ago" : Math.floor(h / 24) + "d ago")(Math.floor((Date.now() - new Date(attr.last_triggered)) / 36e5))}'
           'on': Feeding
       tap_action:
         action: perform-action
@@ -42,7 +42,7 @@ sub_button:
         navigation_path: /lovelace/gate
       hold_action:
         action: more-info
-    - name: Master Bedroom
+    - name: Master
       entity: climate.master_bedroom_aircon
       icon: mdi:air-conditioner
       force_icon: true
@@ -61,7 +61,7 @@ sub_button:
         navigation_path: /lovelace/rooms-master-bedroom
       hold_action:
         action: more-info
-    - name: Bedroom
+    - name: Bed
       entity: climate.bedroom_aircon
       icon: mdi:air-conditioner
       force_icon: true
@@ -80,7 +80,7 @@ sub_button:
         navigation_path: /lovelace/rooms-bedroom
       hold_action:
         action: more-info
-    - name: Hobby Room
+    - name: Hobby
       entity: climate.hobby_room_aircon
       icon: mdi:air-conditioner
       force_icon: true
@@ -99,10 +99,9 @@ sub_button:
         navigation_path: /lovelace/rooms-hobby-room
       hold_action:
         action: more-info
-    - name: Bedroom Fan
+    - name: Master
       entity: fan.dmaker_p15_03db_fan
       icon: mdi:fan
-      state_content: percentage
       visibility:
         - condition: state
           entity: fan.dmaker_p15_03db_fan
@@ -112,10 +111,11 @@ sub_button:
         navigation_path: '#popup_fan_master_bedroom'
       hold_action:
         action: more-info
-    - name: Hobby Fan
+      origami_tiles:
+        state: Fan · ${num(attr.percentage, 0, "%")}
+    - name: Hobby
       entity: fan.dmaker_p33_c4d3_fan
       icon: mdi:fan
-      state_content: percentage
       visibility:
         - condition: state
           entity: fan.dmaker_p33_c4d3_fan
@@ -125,12 +125,14 @@ sub_button:
         navigation_path: '#popup_fan_hobby_room'
       hold_action:
         action: more-info
-    - name: Purifier
+      origami_tiles:
+        state: Fan · ${num(attr.percentage, 0, "%")}
+    - name: Air
       entity: fan.zhimi_vb4_00ae_air_purifier
       icon: mdi:air-purifier
       force_icon: true
       origami_tiles:
-        state: ${format('sensor.zhimi_vb4_00ae_pm25_density')}
+        state: ${num(states("sensor.zhimi_vb4_00ae_pm25_density"), 0)} µg/m³
       tap_action:
         action: navigate
         navigation_path: /lovelace/rooms-living-room
@@ -153,12 +155,12 @@ sub_button:
             - unknown
       tap_action:
         action: more-info
-    - name: Litter Box
+    - name: Master
       entity: binary_sensor.neakasa_m1_waste_bucket_full
       icon: mdi:delete-alert-outline
       force_icon: true
       origami_tiles:
-        state: Master Bedroom Full
+        state: Bin Full
         color: var(--error-color)
         order: -3
       visibility:
@@ -168,12 +170,12 @@ sub_button:
       tap_action:
         action: navigate
         navigation_path: /lovelace/pets
-    - name: Litter Box
+    - name: Hallway
       entity: binary_sensor.neakasa_m1_waste_bucket_full_2
       icon: mdi:delete-alert-outline
       force_icon: true
       origami_tiles:
-        state: Hallway Full
+        state: Bin Full
         color: var(--error-color)
         order: -3
       visibility:
