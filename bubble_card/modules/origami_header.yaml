@@ -1,0 +1,349 @@
+origami_header:
+  name: "Origami • Header"
+  version: "3.8.0"
+  supported:
+    - separator
+  description: "Header turns a separator card into a section header. The card's name is the title, and the sub-buttons are values beside it or above it, as text, as chips or as one switch, and they can scroll sideways. Each value can have its own name, icon, colors and background."
+  editor:
+    - name: value_style
+      label: "Value style"
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - label: Text
+              value: text
+            - label: Chips
+              value: chip
+            - label: Switch
+              value: switch
+      default: text
+    - name: weight
+      label: "Value weight"
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - label: Bold
+              value: bold
+            - label: Medium
+              value: medium
+            - label: Regular
+              value: regular
+      default: bold
+    - name: icon_color
+      label: "Icon color (color or template)"
+      selector:
+        template: {}
+    - name: icon_size
+      label: "Icon size"
+      selector:
+        text: {}
+      default: "var(--icon-size-xs)"
+    - name: value_max_width
+      label: "Value max width (for example 50%)"
+      selector:
+        text: {}
+    - name: size
+      label: "Title size"
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - label: Normal
+              value: normal
+            - label: Large
+              value: large
+    - name: title_action
+      label: "A tap on the title runs the first value's action"
+      selector:
+        boolean: {}
+      default: false
+    - name: value_size
+      label: "Value size"
+      selector:
+        text: {}
+      default: "var(--ha-font-size-m)"
+    - name: scroll
+      label: "The values scroll sideways next to the title"
+      selector:
+        boolean: {}
+      default: false
+    - name: value_position
+      label: "Values"
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - label: Beside the title
+              value: beside
+            - label: Above the title
+              value: above
+      default: beside
+  code: |
+    ${(() => {
+      // A header is taller than the separator's default 0.8 grid rows, so it asks for auto height until rows are set. Once rows are set, Bubble Card's own grid options apply again.
+      const auto = (this.config.grid_options?.rows ?? this.config.rows) === undefined;
+      const own = Object.getPrototypeOf(this)?.getGridOptions;
+      if (typeof own === "function" && auto !== !!this._orgHAutoRows) {
+        if (auto) this.getGridOptions = () => ({ ...own.call(this), rows: "auto", min_rows: undefined, max_rows: undefined });
+        else delete this.getGridOptions;
+        this._orgHAutoRows = auto;
+        requestAnimationFrame(() => this.dispatchEvent(new CustomEvent("card-updated", { bubbles: true, composed: true })));
+      }
+      const org = card._org;
+      if (org?.hass !== hass || !(org.version >= 13.5)) throw new Error("origami_header needs origami_base 13.5 or later");
+      const { env, ctx } = org;
+      const cfg = this.config.origami_header ?? {};
+      // Header writes the title, as Bubble Card would. A title in ${ } reads the states at once, so it is there when the header first shows. Jinja in {{ }} comes from Home Assistant a moment later, and a header without a name shows its entity's name.
+      card.querySelector('.bubble-name').textContent = org.has(this.config.name) ? String(org.value(env, this.config.name, ctx) ?? "") : org.name(hass, entity, undefined, env);
+      const raw = org.value(env, cfg.icon_color, ctx);
+      const size = String(cfg.icon_size ?? "").trim();
+      const max = String(cfg.value_max_width ?? "").trim();
+      const text = String(cfg.value_size ?? "").trim() || "var(--ha-font-size-m)";
+      card._orgH = {
+        weight: cfg.weight === "regular" ? "var(--ha-font-weight-normal)" : cfg.weight === "medium" ? "var(--ha-font-weight-medium)" : "var(--ha-font-weight-bold)",
+        color: String(raw ?? "").trim() || "currentcolor",
+        size: size || "var(--icon-size-xs)",
+        max,
+        // A large title is as large as a pop-up's title, for a header that stands in for one
+        large: cfg.size === "large",
+        // With title_action, the whole header runs the first value's tap action, such as a title that opens a menu
+        titled: !!cfg.title_action,
+        text,
+        chip: cfg.value_style === "chip",
+        // A switch joins the values into one track. On a switch and on chips, the value whose tap sets what its entity shows now, or whose on key is true, stands out.
+        switch: cfg.value_style === "switch",
+        picked: [],
+        // With scroll, the values start next to the title and scroll sideways up to the pop-up's edge, such as a row of chips that chooses a room
+        scroll: !!cfg.scroll,
+        // Above the title, the values form one small line, such as the next event above a greeting
+        above: cfg.value_position === "above"
+      };
+      const scope = "ha-card .bubble-sub-button-container";
+      const at = (n) => scope + " .bubble-sub-button.bubble-sub-button-" + n;
+      const list = org.subs(env, this.config, "origami_header");
+      // A chip that has nothing to show but its icon, with no name, no state and no name key, is a square with a larger icon
+      card._orgH.bare = card._orgH.chip ? list.filter(({ item, opt }) => item.show_background !== false && !(opt && "name" in opt) && !org.shows(item)).map(({ n }) => at(n)) : [];
+      if (card._orgH.switch || card._orgH.chip) card._orgH.picked = list.filter(({ item, opt }) => org.why(hass, item, item.entity ?? entity, opt) === "set").map(({ n }) => at(n));
+      // In a row that scrolls, a newly chosen value scrolls into view, such as the chip of the room a pop-up opens on
+      const pick = card._orgH.scroll ? card._orgH.picked[0] ?? "" : "";
+      if (pick && pick !== card._orgHPick) org.later("pick", () => {
+        const row = card.querySelector(scope.replace(/^ha-card /, ""));
+        const chip = card.querySelector(pick.replace(/^ha-card /, ""));
+        if (!row || !chip || !row.clientWidth) return;
+        card._orgHPick = pick;
+        const start = chip.offsetLeft - row.offsetLeft;
+        if (start < row.scrollLeft || start + chip.offsetWidth > row.scrollLeft + row.clientWidth - 48) row.scrollTo({ left: Math.max(0, start - 8), behavior: card._orgHSeen ? "smooth" : "auto" });
+        card._orgHSeen = true;
+      });
+      const rules = org.values(env, this.config, "origami_header", scope, text, list);
+      // A name next to a plain icon needs the gap that Bubble Card leaves out when the sub-button shows no state, on either side of the name
+      if (!card._orgH.chip) list.forEach(({ n, opt }) => {
+        if (!org.has(opt?.name)) return;
+        const sel = at(n);
+        rules.push(sel + ":not(.content-icon-right) .bubble-sub-button-icon.icon-without-state:not(.hidden) { margin-inline-end: var(--ha-space-1) !important; }");
+        rules.push(sel + ".content-icon-right .bubble-sub-button-icon:not(.hidden) { margin-inline: var(--ha-space-1) 0 !important; }");
+      });
+      card._orgH.css = rules.join("\n");
+      return "";
+    })()}
+    ha-card {
+      --org-header-weight: ${card._orgH.weight};
+      --org-header-icon-color: ${card._orgH.color};
+      --org-header-icon-size: ${card._orgH.size};
+    }
+    ha-card .bubble-container {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      ${card._orgH.large ? `box-sizing: border-box !important;
+      min-height: calc(var(--ha-space-2) + var(--control-height-icon)) !important;
+      padding: var(--ha-space-2) 0 0 0 !important;` : "padding: var(--org-header-above, var(--ha-space-6, 24px)) 0 var(--org-header-below, var(--ha-space-2)) 0 !important;"}
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      overflow: visible !important;
+    }
+    ha-card .bubble-container > .bubble-icon,
+    ha-card .bubble-container > .bubble-line {
+      display: none !important;
+    }
+    ha-card .bubble-container > .bubble-name {
+      display: block !important;
+      min-width: 0;
+      margin: 0 !important;
+      font-size: ${card._orgH.large ? "var(--ha-font-size-2xl)" : "var(--ha-font-size-l)"} !important;
+      ${card._orgH.large ? "line-height: var(--ha-line-height-condensed) !important;" : ""}
+      font-weight: var(--ha-font-weight-bold) !important;
+      color: var(--primary-text-color) !important;
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+    ha-card .bubble-sub-button-container {
+      inset-inline-end: 0 !important;
+      flex: 1 1 0% !important;
+      display: flex !important;
+      justify-content: flex-end !important;
+      height: auto !important;
+      margin: 0 !important;
+      margin-inline-start: var(--ha-space-3) !important;
+      padding: 0 !important;
+    }
+    ${card._org.plain("ha-card .bubble-sub-button-container", "var(--org-header-weight)")}
+    ha-card .bubble-sub-button-container .bubble-sub-button {
+      font-size: ${card._orgH.text} !important;
+    }
+    ha-card .bubble-sub-button-container .bubble-sub-button:not(.bubble-action-enabled) {
+      pointer-events: none;
+    }
+    /* An icon takes only its own size, so it stands in the middle of the line, as the text does */
+    ha-card .bubble-sub-button-container .bubble-sub-button .bubble-sub-button-icon:not(.hidden) {
+      display: flex !important;
+      flex-shrink: 0;
+      font-weight: var(--ha-font-weight-normal) !important;
+      --mdc-icon-size: var(--org-header-icon-size) !important;
+      margin: 0 !important;
+      margin-inline-end: var(--ha-space-1) !important;
+      color: var(--org-header-icon-color) !important;
+      opacity: 1 !important;
+    }
+    ha-card .bubble-sub-button-container .bubble-sub-button.content-icon-right .bubble-sub-button-icon:not(.hidden),
+    ha-card .bubble-sub-button-container .bubble-sub-button .bubble-sub-button-icon.icon-without-state:not(.hidden) {
+      margin: 0 !important;
+    }
+    ${card._orgH.titled ? `
+    ha-card .bubble-container {
+      position: relative !important;
+    }
+    ha-card .bubble-sub-button-container,
+    ha-card .bubble-sub-button-container .bubble-sub-button-1 {
+      position: static !important;
+    }
+    ha-card .bubble-sub-button-container .bubble-sub-button-1::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    ha-card .bubble-sub-button-container .bubble-sub-button:not(.bubble-sub-button-1) {
+      position: relative;
+      z-index: 1;
+    }
+    ` : ""}
+    ${card._orgH.max ? `
+    ha-card .bubble-sub-button-container {
+      flex: 0 1 auto !important;
+      min-width: 0 !important;
+      max-width: ${card._orgH.max} !important;
+      margin: 0 !important;
+      margin-inline-start: auto !important;
+    }
+    ha-card .bubble-sub-button-container .bubble-sub-button {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    ha-card .bubble-sub-button-container .bubble-sub-button-name-container {
+      display: block !important;
+      min-width: 0 !important;
+      overflow: hidden !important;
+      white-space: nowrap !important;
+      text-overflow: ellipsis !important;
+      -webkit-line-clamp: unset !important;
+      line-height: inherit !important;
+    }
+    ` : ""}
+    ${card._orgH.chip ? card._org.chips("ha-card .bubble-sub-button-container") : ""}
+    ${card._orgH.bare.length ? card._org.each(card._orgH.bare, "") + ` {
+      justify-content: center !important;
+      min-width: var(--control-height-mini) !important;
+      padding: 0 !important;
+    }
+    ` + card._org.each(card._orgH.bare, " .bubble-sub-button-icon:not(.hidden)") + ` {
+      --mdc-icon-size: var(--icon-size-xs) !important;
+    }` : ""}
+    ${card._orgH.chip ? card._org.fill(card._orgH.picked) : ""}
+    ${card._orgH.scroll ? `
+    /* A row of chips is a row of boxes, so it keeps more space from the cards below it than a title alone */
+    ha-card .bubble-container {
+      padding-bottom: calc(var(--org-header-below, var(--ha-space-2)) + var(--ha-space-2)) !important;
+    }
+    ha-card .bubble-sub-button-container {
+      flex: 1 1 0% !important;
+      justify-content: flex-start !important;
+      min-width: 0 !important;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      margin-block: calc(-1 * var(--ha-space-1)) !important;
+      margin-inline: var(--ha-space-2) calc(-1 * var(--scroller-bleed)) !important;
+      padding-block: var(--ha-space-1) !important;
+      padding-inline: var(--ha-space-2) var(--scroller-bleed) !important;
+    }
+    ${card._org.fade(".bubble-sub-button-container", "var(--ha-space-2)")}
+    ha-card .bubble-sub-button-container .bubble-sub-button {
+      flex: 0 0 auto !important;
+    }` : ""}
+    ${card._orgH.switch ? `
+    ha-card .bubble-sub-button-container {
+      flex: 0 0 auto !important;
+      gap: 0 !important;
+      margin-inline-start: auto !important;
+      padding: var(--ha-space-1) !important;
+      border-radius: var(--radius-control) !important;
+      background-color: var(--fill-subtle) !important;
+      /* The track is a gray fill, so the chosen value in it has the chip shadow, as a key in a tray */
+      --org-key-shadow: var(--tile-chip-shadow);
+    }
+    ha-card .bubble-sub-button-container .bubble-sub-button {
+      box-sizing: border-box;
+      justify-content: center !important;
+      min-width: var(--control-height-icon) !important;
+      height: var(--control-height-mini) !important;
+      padding: 0 var(--ha-space-3) !important;
+      border-radius: calc(var(--radius-control) - var(--ha-space-1)) !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--secondary-text-color) !important;
+      transition: var(--transition-interactive);
+    }
+    ha-card .bubble-sub-button-container .bubble-sub-button .bubble-sub-button-icon:not(.hidden) {
+      margin: 0 !important;
+      color: inherit !important;
+    }
+    ha-card .bubble-sub-button-container .bubble-sub-button.bubble-action-enabled:active {
+      transform: scale(var(--press-scale));
+    }
+    ${card._org.fill(card._orgH.picked)}` : ""}
+    ${card._orgH.above ? `
+    /* The values stand above the title. The header fills the height of its place, such as a cell in a grid next to a taller card, and centers its two lines in it. */
+    :host {
+      display: block;
+      height: 100%;
+    }
+    ha-card,
+    ha-card .card-content {
+      height: 100%;
+    }
+    ha-card .bubble-container {
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      justify-content: center !important;
+      gap: var(--ha-space-1) !important;
+      height: 100% !important;
+      padding: 0 !important;
+    }
+    ha-card .bubble-container > .bubble-name {
+      max-width: 100%;
+    }
+    ha-card .bubble-sub-button-container {
+      order: -1;
+      flex: 0 0 auto !important;
+      justify-content: flex-start !important;
+      max-width: ${card._orgH.max || "100%"} !important;
+      margin: 0 !important;
+    }` : ""}
+    ${card._orgH.css}
