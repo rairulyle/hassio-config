@@ -36,7 +36,8 @@ sections:
                   tile: true
                 button_action:
                   tap_action:
-                    action: more-info
+                    action: navigate
+                    navigation_path: '#person_person1'
                 sub_button:
                   main:
                     - entity: sensor.person1_galaxy_z_fold8_ultra_battery_level
@@ -61,7 +62,8 @@ sections:
                   tile: true
                 button_action:
                   tap_action:
-                    action: more-info
+                    action: navigate
+                    navigation_path: '#person_person2'
                 sub_button:
                   main:
                     - entity: sensor.person2_galaxy_z_fold8_battery_level
@@ -138,3 +140,5 @@ sections:
           columns: full
           rows: auto
       - !include /config/dashboards/origami/cards/navbar.yaml
+      - !include /config/dashboards/origami/popups/person_person1.yaml
+      - !include /config/dashboards/origami/popups/person_person2.yaml

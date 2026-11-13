@@ -1,0 +1,86 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#person_person1'
+name: Person 1
+button_type: name
+show_icon: false
+scrolling_effect: false
+close_by_clicking_outside: true
+margin: 7px
+margin_top_mobile: 22px
+margin_top_desktop: 30%
+modules:
+  - origami_base
+  - origami_popup
+sub_button:
+  main:
+    - entity: sensor.person1_location
+      icon: mdi:map-marker-outline
+      show_state: true
+      show_background: false
+      tap_action:
+        action: more-info
+cards:
+  - type: vertical-stack
+    cards:
+      - type: map
+        entities:
+          - device_tracker.person1_galaxy_z_fold8_ultra
+        hours_to_show: 24
+        default_zoom: 14
+        auto_fit: true
+      - type: custom:bubble-card
+        card_type: separator
+        name: Belongings
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          pending: true
+        sub_button:
+          main: []
+          bottom:
+            - entity: sensor.person1_galaxy_z_fold8_ultra_battery_level
+              name: Phone
+              icon: mdi:cellphone
+              origami_tiles:
+                state: "${num(state, 0, '%')} · ${states('sensor.person1_galaxy_z_fold8_ultra_battery_state').replace(/_/g, ' ').replace(/\\b\\w/g, (c) => c.toUpperCase())}"
+                sign: none
+              tap_action:
+                action: more-info
+            - entity: sensor.person1_galaxy_watch_ultra2_battery_level
+              name: Watch
+              icon: mdi:watch-variant
+              origami_tiles:
+                state: "${num(state, 0, '%')} · ${states('sensor.person1_galaxy_watch_ultra2_battery_state').replace(/_/g, ' ').replace(/\\b\\w/g, (c) => c.toUpperCase())}"
+                sign: none
+              tap_action:
+                action: more-info
+            - entity: light.hobby_room_person1_table_lights
+              name: Desk Lights
+              icon: mdi:desk-lamp
+              tap_action:
+                action: toggle
+            - entity: switch.desktop1_pc_wake_on_lan
+              name: Skullpluggery PC
+              icon: mdi:desktop-tower-monitor
+              tap_action:
+                action: toggle
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_button
+        origami_button:
+          padding: 0 0 100px 0
+        sub_button:
+          main: []
+          bottom: []

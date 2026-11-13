@@ -21,7 +21,7 @@ sub_button:
           not_home: 1
       tap_action:
         action: navigate
-        navigation_path: /lovelace/people
+        navigation_path: '#person_person1'
       hold_action:
         action: more-info
     - name: Person 2
@@ -34,6 +34,6 @@ sub_button:
           not_home: 1
       tap_action:
         action: navigate
-        navigation_path: /lovelace/people
+        navigation_path: '#person_person2'
       hold_action:
         action: more-info
