@@ -258,110 +258,102 @@ sections:
                   - origami_header
                 origami_header:
                   weight: medium
-              - type: custom:bubble-card
-                card_type: button
-                button_type: state
-                entity: sensor.neakasa_m1_status
-                name: Master Bedroom
-                icon: mdi:toilet
-                modules:
-                  - origami_base
-                origami_base:
-                  group: true
-                  tile: true
-                button_action:
-                  tap_action:
-                    action: more-info
-                sub_button:
-                  main:
-                    - icon: mdi:broom
-                      show_background: true
+              - type: grid
+                columns: 2
+                square: false
+                cards:
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    entity: sensor.neakasa_m1_status
+                    name: Master Bedroom
+                    icon: mdi:toilet
+                    modules:
+                      - origami_base
+                    origami_base:
+                      tile: true
+                      vertical: true
+                    button_action:
                       tap_action:
-                        action: perform-action
-                        perform_action: button.press
-                        target:
-                          entity_id: button.neakasa_m1_clean_now
-                        confirmation:
-                          text: Clean the Master Bedroom litter box now?
-                    - icon: mdi:wave
-                      show_background: true
+                        action: more-info
+                    sub_button:
+                      main:
+                        - icon: mdi:broom
+                          tap_action:
+                            action: perform-action
+                            perform_action: button.press
+                            target:
+                              entity_id: button.neakasa_m1_clean_now
+                            confirmation:
+                              text: Clean the Master Bedroom litter box now?
+                        - icon: mdi:wave
+                          tap_action:
+                            action: perform-action
+                            perform_action: button.press
+                            target:
+                              entity_id: button.neakasa_m1_level_now
+                            confirmation:
+                              text: Level the Master Bedroom litter box now?
+                      bottom:
+                        - entity: sensor.neakasa_m1_status
+                          show_icon: false
+                          origami_base:
+                            name: "${states('binary_sensor.neakasa_m1_waste_bucket_full') === 'on' ? 'Bin Full' : word(state).replace(/\\b\\w/g, (c) => c.toUpperCase())} |"
+                            name_color: "${states('binary_sensor.neakasa_m1_waste_bucket_full') === 'on' ? 'var(--error-color)' : ''}"
+                        - entity: sensor.neakasa_m1_sand_level
+                          icon: mdi:grain
+                          origami_base:
+                            name: ${num(state, 0, '%')}
+                        - entity: sensor.neakasa_m1_visits_today
+                          icon: mdi:paw
+                          origami_base:
+                            name: ${num(state, 0)}
+                  - type: custom:bubble-card
+                    card_type: button
+                    button_type: name
+                    entity: sensor.neakasa_m1_status_2
+                    name: Hallway
+                    icon: mdi:toilet
+                    modules:
+                      - origami_base
+                    origami_base:
+                      tile: true
+                      vertical: true
+                    button_action:
                       tap_action:
-                        action: perform-action
-                        perform_action: button.press
-                        target:
-                          entity_id: button.neakasa_m1_level_now
-                        confirmation:
-                          text: Level the Master Bedroom litter box now?
-                  bottom:
-                    - entity: binary_sensor.neakasa_m1_waste_bucket_full
-                      icon: mdi:delete-outline
-                      show_state: true
-                      origami_base:
-                        name:
-                          'on': Bin full
-                          'off': Bin ok
-                        color:
-                          'on': var(--error-color)
-                    - entity: sensor.neakasa_m1_sand_level
-                      icon: mdi:grain
-                      show_state: true
-                    - entity: sensor.neakasa_m1_visits_today
-                      icon: mdi:paw
-                      show_state: true
-                state_content: state
-                rows: auto
-              - type: custom:bubble-card
-                card_type: button
-                button_type: state
-                entity: sensor.neakasa_m1_status_2
-                name: Hallway
-                icon: mdi:toilet
-                modules:
-                  - origami_base
-                origami_base:
-                  group: true
-                  tile: true
-                button_action:
-                  tap_action:
-                    action: more-info
-                sub_button:
-                  main:
-                    - icon: mdi:broom
-                      show_background: true
-                      tap_action:
-                        action: perform-action
-                        perform_action: button.press
-                        target:
-                          entity_id: button.neakasa_m1_clean_now_2
-                        confirmation:
-                          text: Clean the Hallway litter box now?
-                    - icon: mdi:wave
-                      show_background: true
-                      tap_action:
-                        action: perform-action
-                        perform_action: button.press
-                        target:
-                          entity_id: button.neakasa_m1_level_now_2
-                        confirmation:
-                          text: Level the Hallway litter box now?
-                  bottom:
-                    - entity: binary_sensor.neakasa_m1_waste_bucket_full_2
-                      icon: mdi:delete-outline
-                      show_state: true
-                      origami_base:
-                        name:
-                          'on': Bin full
-                          'off': Bin ok
-                        color:
-                          'on': var(--error-color)
-                    - entity: sensor.neakasa_m1_sand_level_2
-                      icon: mdi:grain
-                      show_state: true
-                    - entity: sensor.neakasa_m1_visits_today_2
-                      icon: mdi:paw
-                      show_state: true
-                state_content: state
-                rows: auto
+                        action: more-info
+                    sub_button:
+                      main:
+                        - icon: mdi:broom
+                          tap_action:
+                            action: perform-action
+                            perform_action: button.press
+                            target:
+                              entity_id: button.neakasa_m1_clean_now_2
+                            confirmation:
+                              text: Clean the Hallway litter box now?
+                        - icon: mdi:wave
+                          tap_action:
+                            action: perform-action
+                            perform_action: button.press
+                            target:
+                              entity_id: button.neakasa_m1_level_now_2
+                            confirmation:
+                              text: Level the Hallway litter box now?
+                      bottom:
+                        - entity: sensor.neakasa_m1_status_2
+                          show_icon: false
+                          origami_base:
+                            name: "${states('binary_sensor.neakasa_m1_waste_bucket_full_2') === 'on' ? 'Bin Full' : word(state).replace(/\\b\\w/g, (c) => c.toUpperCase())} |"
+                            name_color: "${states('binary_sensor.neakasa_m1_waste_bucket_full_2') === 'on' ? 'var(--error-color)' : ''}"
+                        - entity: sensor.neakasa_m1_sand_level_2
+                          icon: mdi:grain
+                          origami_base:
+                            name: ${num(state, 0, '%')}
+                        - entity: sensor.neakasa_m1_visits_today_2
+                          icon: mdi:paw
+                          origami_base:
+                            name: ${num(state, 0)}
           - type: custom:bubble-card
             card_type: sub-buttons
             modules:
