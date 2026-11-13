@@ -4,7 +4,7 @@ columns: 2
 cards:
   - type: custom:bubble-card
     card_type: separator
-    name: "${(h => h < 5 ? 'Still awake?' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : h < 22 ? 'Good evening' : 'Good night')(new Date().getHours())}"
+    name: "${((h, n) => (h < 5 ? 'Still awake' : h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : h < 22 ? 'Good evening' : 'Good night') + (n ? ', ' + n : '') + (h < 5 ? '?' : ''))(new Date().getHours(), (hass.user?.name ?? '').split(' ')[0])}"
     modules:
       - origami_base
       - origami_header
