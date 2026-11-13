@@ -22,8 +22,13 @@
   - action: frontend.set_theme
     metadata: {}
     data:
+      mode: light
+      name: Origami
+  - action: frontend.set_theme
+    metadata: {}
+    data:
       mode: dark
-      name: Catppuccin Auto Latte Mocha
+      name: Origami
   mode: single
 - id: pets_feed_reminder
   alias: 'Pets: remind us to feed the cats'
