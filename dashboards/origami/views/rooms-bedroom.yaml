@@ -41,7 +41,7 @@ sections:
                       show_background: false
                       origami_header:
                         name: >-
-                          ${(ids => (n => n ? n + ' of ' + ids.length + ' on' : 'All off')(ids.filter((id) => states(id) === 'on').length))(['light.bedroom_window_light', 'light.bedroom_door_light', 'light.bedroom_cabinet_left_light', 'light.bedroom_cabinet_right_light'])}
+                          ${(ids => (n => n ? n + ' of ' + ids.length + ' On' : 'All Off')(ids.filter((id) => states(id) === 'on').length))(['light.bedroom_window_light', 'light.bedroom_door_light', 'light.bedroom_cabinet_left_light', 'light.bedroom_cabinet_right_light'])}
                       tap_action:
                         action: more-info
               - type: custom:bubble-card
