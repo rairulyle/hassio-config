@@ -26,17 +26,17 @@ cards:
     rotate: 3
     entities:
       - entity: binary_sensor.neakasa_m1_waste_bucket_full
-        name: Master bedroom litter box
+        name: Master Bedroom Litter Box
       - entity: binary_sensor.neakasa_m1_waste_bucket_full_2
-        name: Hallway litter box
+        name: Hallway Litter Box
       - entity: binary_sensor.xiaomi_iv02_f7b6_water_shortage_status
-        name: Master bedroom fountain
+        name: Master Bedroom Fountain
       - entity: binary_sensor.xiaomi_iv02_0138_water_shortage_status
-        name: Hobby room fountain
+        name: Hobby Room Fountain
       - entity: binary_sensor.doorbell_visitor
         name: Doorbell
       - entity: binary_sensor.pedestrian_gate_doorbell
-        name: Gate bell
+        name: Gate Bell
       - vacuum.hallway_robot_vacuum
     css: |
       :host {

@@ -7,7 +7,7 @@ cards:
     card_type: button
     button_type: name
     entity: fan.zhimi_vb4_00ae_air_purifier
-    name: Living room
+    name: Living Room
     icon: mdi:sofa
     modules:
       - origami_base
@@ -44,7 +44,7 @@ cards:
     card_type: button
     button_type: name
     entity: light.master_bedroom_all_lights
-    name: Master bedroom
+    name: Master Bedroom
     icon: mdi:bed-king-outline
     modules:
       - origami_base
@@ -130,7 +130,7 @@ cards:
     card_type: button
     button_type: name
     entity: light.hobby_room_all_lights
-    name: Hobby room
+    name: Hobby Room
     icon: mdi:desk
     modules:
       - origami_base

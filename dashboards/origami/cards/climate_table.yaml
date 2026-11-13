@@ -67,7 +67,7 @@ sub_button:
   bottom_layout: rows
   main: []
   bottom:
-    - name: Living room
+    - name: Living Room
       group:
         - entity: sensor.zhimi_vb4_00ae_temperature
           name: Living
@@ -77,7 +77,7 @@ sub_button:
           css_class: temperature
         - entity: sensor.zhimi_vb4_00ae_relative_humidity
           css_class: humidity
-    - name: Master bedroom
+    - name: Master Bedroom
       group:
         - entity: sensor.master_bedroom_climate_sensor_temperature
           name: Master
@@ -101,7 +101,7 @@ sub_button:
           css_class: temperature
         - entity: sensor.bedroom_climate_sensor_humidity
           css_class: humidity
-    - name: Hobby room
+    - name: Hobby Room
       group:
         - entity: sensor.hobby_room_climate_sensor_temperature
           name: Hobby

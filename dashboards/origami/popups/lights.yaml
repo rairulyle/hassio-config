@@ -61,7 +61,7 @@ cards:
           main: []
           bottom:
             - entity: light.master_bedroom_all_lights
-              name: Master bedroom
+              name: Master Bedroom
               sub_button_type: slider
               always_visible: true
               allow_light_slider_to_0: true
@@ -71,7 +71,7 @@ cards:
               always_visible: true
               allow_light_slider_to_0: true
             - entity: light.hobby_room_all_lights
-              name: Hobby room
+              name: Hobby Room
               sub_button_type: slider
               always_visible: true
               allow_light_slider_to_0: true
@@ -112,7 +112,7 @@ cards:
           main: []
           bottom:
             - entity: light.master_bedroom_all_lights
-              name: Master bedroom
+              name: Master Bedroom
               icon: mdi:bed-king-outline
               tap_action:
                 action: navigate
@@ -124,7 +124,7 @@ cards:
                 action: navigate
                 navigation_path: /lovelace/rooms-bedroom
             - entity: light.hobby_room_all_lights
-              name: Hobby room
+              name: Hobby Room
               icon: mdi:desk
               tap_action:
                 action: navigate

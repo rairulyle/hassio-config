@@ -30,7 +30,7 @@ cards:
         sub_button:
           bottom:
             - entity: script.feed_cat
-              name: Feed cats
+              name: Feed Cats
               icon: mdi:food-drumstick-outline
               origami_tiles:
                 sign: run
@@ -82,7 +82,7 @@ cards:
         sub_button:
           bottom:
             - entity: fan.dmaker_p15_03db_fan
-              name: Bedroom fan
+              name: Bedroom Fan
               icon: mdi:fan
               state_content: percentage
               tap_action:
@@ -93,7 +93,7 @@ cards:
                   entity: fan.dmaker_p15_03db_fan
                   state_not: [unavailable, unknown]
             - entity: fan.dmaker_p33_c4d3_fan
-              name: Hobby fan
+              name: Hobby Fan
               icon: mdi:fan
               state_content: percentage
               tap_action:
@@ -170,7 +170,7 @@ cards:
               tap_action:
                 action: navigate
                 navigation_path: /lovelace/system
-            - name: All devices
+            - name: All Devices
               icon: mdi:devices
               tap_action:
                 action: navigate

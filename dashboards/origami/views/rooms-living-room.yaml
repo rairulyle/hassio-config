@@ -284,13 +284,13 @@ sections:
                   main: []
                   bottom:
                     - entity: sensor.zhimi_vb4_00ae_air_quality
-                      name: Air quality
+                      name: Air Quality
                       icon: mdi:leaf
                     - entity: sensor.zhimi_vb4_00ae_pm25_density
                       name: PM2.5
                       icon: mdi:blur
                     - entity: sensor.zhimi_vb4_00ae_filter_left_time
-                      name: Filter left
+                      name: Filter Left
                       icon: mdi:air-filter
           - type: vertical-stack
             cards:

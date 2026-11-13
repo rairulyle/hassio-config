@@ -63,7 +63,7 @@ sections:
                       tap_action:
                         action: toggle
                   bottom:
-                    - name: All lamps
+                    - name: All Lamps
                       group:
                         - sub_button_type: slider
                           always_visible: true
@@ -88,12 +88,12 @@ sections:
                       always_visible: true
                       allow_light_slider_to_0: true
                     - entity: light.bedroom_cabinet_left_light
-                      name: Cabinet left
+                      name: Cabinet Left
                       sub_button_type: slider
                       always_visible: true
                       allow_light_slider_to_0: true
                     - entity: light.bedroom_cabinet_right_light
-                      name: Cabinet right
+                      name: Cabinet Right
                       sub_button_type: slider
                       always_visible: true
                       allow_light_slider_to_0: true
@@ -111,12 +111,12 @@ sections:
                   main: []
                   bottom:
                     - entity: switch.bedroom_adaptive_lighting
-                      name: Adaptive lighting
+                      name: Adaptive Lighting
                       icon: mdi:theme-light-dark
                       tap_action:
                         action: toggle
                     - entity: switch.bedroom_adaptive_lighting_sleep_mode
-                      name: Sleep mode
+                      name: Sleep Mode
                       icon: mdi:power-sleep
                       tap_action:
                         action: toggle
@@ -304,7 +304,7 @@ sections:
                 card_type: button
                 button_type: switch
                 entity: switch.bedroom_bedside_socket
-                name: Bedside socket
+                name: Bedside Socket
                 icon: mdi:power-socket
                 modules:
                   - origami_base

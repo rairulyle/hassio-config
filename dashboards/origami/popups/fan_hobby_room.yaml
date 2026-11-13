@@ -1,7 +1,7 @@
 type: custom:bubble-card
 card_type: pop-up
 hash: '#popup_fan_hobby_room'
-name: Hobby fan
+name: Hobby Fan
 show_header: false
 popup_mode: fit-content
 margin: 7px
@@ -14,7 +14,7 @@ cards:
     cards:
       - type: custom:bubble-card
         card_type: separator
-        name: Hobby fan
+        name: Hobby Fan
         modules:
           - origami_base
           - origami_header

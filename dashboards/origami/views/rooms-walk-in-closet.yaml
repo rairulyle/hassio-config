@@ -63,7 +63,7 @@ sections:
                       tap_action:
                         action: toggle
                   bottom:
-                    - name: All lamps
+                    - name: All Lamps
                       group:
                         - sub_button_type: slider
                           always_visible: true
@@ -101,12 +101,12 @@ sections:
                   main: []
                   bottom:
                     - entity: switch.walk_in_closet_adaptive_lighting
-                      name: Adaptive lighting
+                      name: Adaptive Lighting
                       icon: mdi:theme-light-dark
                       tap_action:
                         action: toggle
                     - entity: switch.walk_in_closet_adaptive_lighting_sleep_mode
-                      name: Sleep mode
+                      name: Sleep Mode
                       icon: mdi:power-sleep
                       tap_action:
                         action: toggle

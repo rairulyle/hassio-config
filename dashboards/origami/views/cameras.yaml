@@ -42,7 +42,7 @@ sections:
                   action: more-info
               - type: picture-entity
                 entity: camera.porch_main_door_camera
-                name: Main door
+                name: Main Door
                 camera_view: auto
                 show_state: false
                 tap_action:
@@ -63,7 +63,7 @@ sections:
                   action: more-info
               - type: picture-entity
                 entity: camera.living_room_camera
-                name: Living room
+                name: Living Room
                 camera_view: auto
                 show_state: false
                 tap_action:

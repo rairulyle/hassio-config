@@ -127,7 +127,7 @@ sections:
                     action: navigate
                     navigation_path: /config/updates
                 - entity: sensor.backup_next_scheduled_automatic_backup
-                  name: Next backup
+                  name: Next Backup
                   icon: mdi:cloud-check-outline
                   origami_tiles:
                     state: >-
@@ -165,18 +165,18 @@ sections:
                   name: AdGuard Home
                   icon: mdi:shield-check-outline
                 - entity: binary_sensor.slzb_mr4u_ethernet
-                  name: Zigbee coordinator
+                  name: Zigbee Coordinator
                   icon: mdi:zigbee
                 - entity: sensor.slzb_mr4u_zigbee_chip_temp
-                  name: Zigbee chip
+                  name: Zigbee Chip
                   icon: mdi:thermometer
                 - entity: sensor.system_monitor_processor_temperature
                   name: Processor
                   icon: mdi:cpu-64-bit
                 - entity: sensor.meralco_electricity_rates_rate
-                  name: Electricity rate
+                  name: Electricity Rate
                   icon: mdi:flash-outline
-                - name: Low batteries
+                - name: Low Batteries
                   icon: mdi:battery-alert-variant-outline
                   origami_tiles:
                     state: >-

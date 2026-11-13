@@ -63,7 +63,7 @@ sections:
                       tap_action:
                         action: toggle
                   bottom:
-                    - name: All lamps
+                    - name: All Lamps
                       group:
                         - sub_button_type: slider
                           always_visible: true
@@ -101,12 +101,12 @@ sections:
                   main: []
                   bottom:
                     - entity: switch.master_bathroom_adaptive_lighting
-                      name: Adaptive lighting
+                      name: Adaptive Lighting
                       icon: mdi:theme-light-dark
                       tap_action:
                         action: toggle
                     - entity: switch.master_bathroom_adaptive_lighting_sleep_mode
-                      name: Sleep mode
+                      name: Sleep Mode
                       icon: mdi:power-sleep
                       tap_action:
                         action: toggle
@@ -124,7 +124,7 @@ sections:
                 card_type: button
                 button_type: switch
                 entity: switch.master_bathroom_exhaust_fan
-                name: Exhaust fan
+                name: Exhaust Fan
                 icon: mdi:fan
                 modules:
                   - origami_base
@@ -144,7 +144,7 @@ sections:
                 card_type: button
                 button_type: switch
                 entity: automation.master_bathroom_run_the_exhaust_fan_with_the_lights
-                name: Runs with the lights
+                name: Runs with the Lights
                 icon: mdi:fan-auto
                 modules:
                   - origami_base

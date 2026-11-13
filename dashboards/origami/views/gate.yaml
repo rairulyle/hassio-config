@@ -43,7 +43,7 @@ sections:
                 card_type: button
                 button_type: state
                 entity: sensor.pedestrian_gate
-                name: Pedestrian gate
+                name: Pedestrian Gate
                 icon: mdi:gate
                 modules:
                   - origami_base
@@ -69,7 +69,7 @@ sections:
                 card_type: button
                 button_type: state
                 entity: sensor.carport_gate_status
-                name: Carport gate
+                name: Carport Gate
                 icon: mdi:garage-variant
                 modules:
                   - origami_base
@@ -118,12 +118,12 @@ sections:
                       origami_tiles:
                         state: "${state === 'on' ? 'Someone is there' : 'Rang ' + ago('binary_sensor.doorbell_visitor')}"
                     - entity: binary_sensor.pedestrian_gate_doorbell
-                      name: Gate bell
+                      name: Gate Bell
                       icon: mdi:bell-ring-outline
                       origami_tiles:
                         state: "${state === 'on' ? 'Ringing' : 'Rang ' + ago('binary_sensor.pedestrian_gate_doorbell')}"
                     - entity: event.pedestrian_gate_unlock
-                      name: Last unlock
+                      name: Last Unlock
                       icon: mdi:lock-open-variant-outline
                       origami_tiles:
                         state: ${ago('event.pedestrian_gate_unlock')}

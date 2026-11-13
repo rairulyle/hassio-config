@@ -63,7 +63,7 @@ sections:
                       tap_action:
                         action: toggle
                   bottom:
-                    - name: All lamps
+                    - name: All Lamps
                       group:
                         - sub_button_type: slider
                           always_visible: true
@@ -78,17 +78,17 @@ sections:
                   main: []
                   bottom:
                     - entity: light.master_bedroom_main_left_light
-                      name: Main left
+                      name: Main Left
                       sub_button_type: slider
                       always_visible: true
                       allow_light_slider_to_0: true
                     - entity: light.master_bedroom_main_center_light
-                      name: Main center
+                      name: Main Center
                       sub_button_type: slider
                       always_visible: true
                       allow_light_slider_to_0: true
                     - entity: light.master_bedroom_main_right_light
-                      name: Main right
+                      name: Main Right
                       sub_button_type: slider
                       always_visible: true
                       allow_light_slider_to_0: true
@@ -111,12 +111,12 @@ sections:
                   main: []
                   bottom:
                     - entity: switch.master_bedroom_adaptive_lighting
-                      name: Adaptive lighting
+                      name: Adaptive Lighting
                       icon: mdi:theme-light-dark
                       tap_action:
                         action: toggle
                     - entity: switch.master_bedroom_adaptive_lighting_sleep_mode
-                      name: Sleep mode
+                      name: Sleep Mode
                       icon: mdi:power-sleep
                       tap_action:
                         action: toggle
@@ -407,7 +407,7 @@ sections:
                         target:
                           entity_id: lock.master_bedroom_door
                         confirmation:
-                          text: Unlock the master bedroom door?
+                          text: Unlock the Master Bedroom door?
                     - icon: mdi:lock-outline
                       show_background: true
                       origami_base:

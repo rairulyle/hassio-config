@@ -100,7 +100,7 @@ sections:
                 card_type: button
                 button_type: switch
                 entity: automation.pets_feed_the_cats_at_noon
-                name: Feed at noon
+                name: Feed at Noon
                 icon: mdi:clock-outline
                 modules:
                   - origami_base
@@ -120,7 +120,7 @@ sections:
                 card_type: button
                 button_type: switch
                 entity: automation.pets_remind_us_to_feed_the_cats
-                name: Feeding reminder
+                name: Feeding Reminder
                 icon: mdi:bell-outline
                 modules:
                   - origami_base
@@ -150,16 +150,16 @@ sections:
                   main: []
                   bottom:
                     - entity: sensor.xiaomi_iv2001_dc59_pet_food_left_level
-                      name: Feeder 1 food
+                      name: Feeder 1 Food
                       icon: mdi:food-drumstick-outline
                     - entity: sensor.xiaomi_iv2001_dc59_desiccant_left_level
-                      name: Feeder 1 desiccant
+                      name: Feeder 1 Desiccant
                       icon: mdi:water-off-outline
                     - entity: sensor.xiaomi_iv2001_f93f_pet_food_left_level
-                      name: Feeder 2 food
+                      name: Feeder 2 Food
                       icon: mdi:food-drumstick-outline
                     - entity: sensor.xiaomi_iv2001_f93f_desiccant_left_level
-                      name: Feeder 2 desiccant
+                      name: Feeder 2 Desiccant
                       icon: mdi:water-off-outline
           - type: vertical-stack
             cards:
@@ -175,7 +175,7 @@ sections:
                 card_type: button
                 button_type: switch
                 entity: switch.xiaomi_iv02_f7b6_pet_drinking_fountain
-                name: Master bedroom
+                name: Master Bedroom
                 icon: mdi:fountain
                 modules:
                   - origami_base
@@ -195,7 +195,7 @@ sections:
                 card_type: button
                 button_type: switch
                 entity: switch.xiaomi_iv02_0138_pet_drinking_fountain
-                name: Hobby room
+                name: Hobby Room
                 icon: mdi:fountain
                 modules:
                   - origami_base
@@ -225,7 +225,7 @@ sections:
                   main: []
                   bottom:
                     - entity: binary_sensor.xiaomi_iv02_f7b6_water_shortage_status
-                      name: Master bedroom water
+                      name: Master Bedroom Water
                       icon: mdi:water-outline
                       origami_tiles:
                         state:
@@ -234,10 +234,10 @@ sections:
                         state_color:
                           'on': var(--error-color)
                     - entity: sensor.xiaomi_iv02_f7b6_filter_left_time
-                      name: Master bedroom filter
+                      name: Master Bedroom Filter
                       icon: mdi:air-filter
                     - entity: binary_sensor.xiaomi_iv02_0138_water_shortage_status
-                      name: Hobby room water
+                      name: Hobby Room Water
                       icon: mdi:water-outline
                       origami_tiles:
                         state:
@@ -246,13 +246,13 @@ sections:
                         state_color:
                           'on': var(--error-color)
                     - entity: sensor.xiaomi_iv02_0138_filter_left_time
-                      name: Hobby room filter
+                      name: Hobby Room Filter
                       icon: mdi:air-filter
           - type: vertical-stack
             cards:
               - type: custom:bubble-card
                 card_type: separator
-                name: Litter boxes
+                name: Litter Boxes
                 modules:
                   - origami_base
                   - origami_header
@@ -262,7 +262,7 @@ sections:
                 card_type: button
                 button_type: state
                 entity: sensor.neakasa_m1_status
-                name: Master bedroom
+                name: Master Bedroom
                 icon: mdi:toilet
                 modules:
                   - origami_base
@@ -282,7 +282,7 @@ sections:
                         target:
                           entity_id: button.neakasa_m1_clean_now
                         confirmation:
-                          text: Clean the Master bedroom litter box now?
+                          text: Clean the Master Bedroom litter box now?
                     - icon: mdi:wave
                       show_background: true
                       tap_action:
@@ -291,7 +291,7 @@ sections:
                         target:
                           entity_id: button.neakasa_m1_level_now
                         confirmation:
-                          text: Level the Master bedroom litter box now?
+                          text: Level the Master Bedroom litter box now?
                   bottom:
                     - entity: binary_sensor.neakasa_m1_waste_bucket_full
                       icon: mdi:delete-outline

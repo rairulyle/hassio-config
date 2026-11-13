@@ -63,7 +63,7 @@ sections:
                       tap_action:
                         action: toggle
                   bottom:
-                    - name: All lamps
+                    - name: All Lamps
                       group:
                         - sub_button_type: slider
                           always_visible: true
@@ -78,12 +78,12 @@ sections:
                   main: []
                   bottom:
                     - entity: light.hallway_hobby_room_light
-                      name: Hobby room side
+                      name: Hobby Room Side
                       sub_button_type: slider
                       always_visible: true
                       allow_light_slider_to_0: true
                     - entity: light.hallway_bedroom_light
-                      name: Bedroom side
+                      name: Bedroom Side
                       sub_button_type: slider
                       always_visible: true
                       allow_light_slider_to_0: true
@@ -106,12 +106,12 @@ sections:
                   main: []
                   bottom:
                     - entity: switch.hallway_adaptive_lighting
-                      name: Adaptive lighting
+                      name: Adaptive Lighting
                       icon: mdi:theme-light-dark
                       tap_action:
                         action: toggle
                     - entity: switch.hallway_adaptive_lighting_sleep_mode
-                      name: Sleep mode
+                      name: Sleep Mode
                       icon: mdi:power-sleep
                       tap_action:
                         action: toggle
