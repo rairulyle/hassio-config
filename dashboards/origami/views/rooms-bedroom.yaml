@@ -157,7 +157,7 @@ sections:
                     - name: Mode
                       group:
                         - entity: climate.bedroom_aircon
-                          name: Off
+                          name: 'Off'
                           show_name: true
                           show_icon: false
                           origami_button:
@@ -168,7 +168,7 @@ sections:
                             target:
                               entity_id: climate.bedroom_aircon
                             data:
-                              hvac_mode: off
+                              hvac_mode: 'off'
                         - entity: climate.bedroom_aircon
                           name: Cool
                           show_name: true
