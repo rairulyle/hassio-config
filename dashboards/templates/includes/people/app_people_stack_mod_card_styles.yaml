@@ -1,6 +1,0 @@
-hui-horizontal-stack-card$: |
-  #root {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-  }
