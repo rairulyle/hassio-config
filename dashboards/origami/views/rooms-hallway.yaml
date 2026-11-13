@@ -58,6 +58,10 @@ sections:
                 sub_button:
                   bottom_layout: rows
                   main:
+                    - icon: mdi:palette-outline
+                      tap_action:
+                        action: navigate
+                        navigation_path: '#lighting_hallway'
                     - icon: mdi:power
                       show_background: true
                       tap_action:
@@ -67,54 +71,14 @@ sections:
                       group:
                         - sub_button_type: slider
                           always_visible: true
+                        - icon: mdi:chevron-down
+                          fill_width: false
+                          show_background: true
+                          tap_action:
+                            action: navigate
+                            navigation_path: '#lamps_hallway'
                 state_content: state
                 rows: auto
-              - type: custom:bubble-card
-                card_type: sub-buttons
-                modules:
-                  - origami_base
-                  - origami_slider
-                sub_button:
-                  main: []
-                  bottom:
-                    - entity: light.hallway_hobby_room_light
-                      name: Hobby Room Side
-                      sub_button_type: slider
-                      always_visible: true
-                      allow_light_slider_to_0: true
-                    - entity: light.hallway_bedroom_light
-                      name: Bedroom Side
-                      sub_button_type: slider
-                      always_visible: true
-                      allow_light_slider_to_0: true
-                    - entity: light.hallway_stairs_light
-                      name: Stairs
-                      sub_button_type: slider
-                      always_visible: true
-                      allow_light_slider_to_0: true
-              - type: custom:bubble-card
-                card_type: sub-buttons
-                modules:
-                  - origami_base
-                  - origami_tiles
-                origami_tiles:
-                  layout: list
-                  slim: true
-                  dividers: true
-                  pending: true
-                sub_button:
-                  main: []
-                  bottom:
-                    - entity: switch.hallway_adaptive_lighting
-                      name: Adaptive Lighting
-                      icon: mdi:theme-light-dark
-                      tap_action:
-                        action: toggle
-                    - entity: switch.hallway_adaptive_lighting_sleep_mode
-                      name: Sleep Mode
-                      icon: mdi:power-sleep
-                      tap_action:
-                        action: toggle
           - type: vertical-stack
             cards:
               - type: custom:bubble-card
@@ -239,3 +203,5 @@ sections:
           columns: full
           rows: auto
       - !include /config/dashboards/origami/cards/navbar.yaml
+      - !include /config/dashboards/origami/popups/lamps_hallway.yaml
+      - !include /config/dashboards/origami/popups/lighting_hallway.yaml
