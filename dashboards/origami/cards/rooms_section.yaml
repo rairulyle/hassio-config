@@ -204,6 +204,34 @@ cards:
   - type: custom:bubble-card
     card_type: button
     button_type: name
+    entity: light.hallway_all_lights
+    name: Hallway
+    icon: mdi:stairs
+    modules:
+      - origami_base
+    origami_base:
+      tile: true
+      vertical: true
+    grid_options:
+      columns: 6
+      rows: auto
+    button_action:
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/rooms-hallway
+      hold_action:
+        action: more-info
+    sub_button:
+      main:
+        - icon: mdi:chevron-right
+      bottom:
+        - entity: light.hallway_all_lights
+          show_icon: false
+          origami_base:
+            name: "${(n => n ? n + \" On\" : \"Off\")(['light.hallway_hobby_room_light', 'light.hallway_bedroom_light', 'light.hallway_stairs_light'].filter((id) => states(id) === \"on\").length)}"
+  - type: custom:bubble-card
+    card_type: button
+    button_type: name
     entity: light.walk_in_closet_all_lights
     name: Closet
     icon: mdi:hanger
@@ -233,38 +261,6 @@ cards:
           show_icon: false
           origami_base:
             name: "${(n => n ? n + \" On\" : \"Off\")(['light.walk_in_closet_left_light', 'light.walk_in_closet_right_light'].filter((id) => states(id) === \"on\").length)}"
-  - type: custom:bubble-card
-    card_type: button
-    button_type: name
-    entity: light.hallway_all_lights
-    name: Hallway
-    icon: mdi:stairs
-    modules:
-      - origami_base
-    origami_base:
-      tile: true
-      vertical: true
-    grid_options:
-      columns: 6
-      rows: auto
-    visibility:
-      - condition: state
-        entity: input_boolean.all_rooms
-        state: 'on'
-    button_action:
-      tap_action:
-        action: navigate
-        navigation_path: /lovelace/rooms-hallway
-      hold_action:
-        action: more-info
-    sub_button:
-      main:
-        - icon: mdi:chevron-right
-      bottom:
-        - entity: light.hallway_all_lights
-          show_icon: false
-          origami_base:
-            name: "${(n => n ? n + \" On\" : \"Off\")(['light.hallway_hobby_room_light', 'light.hallway_bedroom_light', 'light.hallway_stairs_light'].filter((id) => states(id) === \"on\").length)}"
   - type: custom:bubble-card
     card_type: button
     button_type: name
