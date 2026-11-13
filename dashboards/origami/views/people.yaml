@@ -74,21 +74,6 @@ sections:
                 state_content: >-
                   {{ states('sensor.person2_location') if has_value('sensor.person2_location') else state_translated('person.person2') }}
                 rows: 1.375
-              - type: custom:bubble-card
-                card_type: button
-                button_type: state
-                entity: person.person3
-                name: Person 3
-                icon: mdi:account
-                modules:
-                  - origami_base
-                origami_base:
-                  tile: true
-                button_action:
-                  tap_action:
-                    action: more-info
-                state_content: state
-                rows: 1.375
           - type: vertical-stack
             cards:
               - type: custom:bubble-card

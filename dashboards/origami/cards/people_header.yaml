@@ -17,7 +17,7 @@ sub_button:
       show_name: true
       content_layout: icon-right
       origami_header:
-        name: ${state} home
+        name: ${['person.person1', 'person.person2'].filter((id) => states(id) === 'home').length} home
       tap_action:
         action: navigate
         navigation_path: /lovelace/people

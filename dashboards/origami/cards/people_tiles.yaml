@@ -36,15 +36,3 @@ sub_button:
         navigation_path: /lovelace/people
       hold_action:
         action: more-info
-    - name: Person 3
-      entity: person.person3
-      icon: mdi:account
-      origami_tiles:
-        image: ${attr.entity_picture}
-        order:
-          not_home: 1
-      tap_action:
-        action: navigate
-        navigation_path: /lovelace/people
-      hold_action:
-        action: more-info

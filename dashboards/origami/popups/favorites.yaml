@@ -147,7 +147,7 @@ cards:
               name: People
               icon: mdi:account-multiple-outline
               origami_tiles:
-                state: ${state} at home
+                state: ${['person.person1', 'person.person2'].filter((id) => states(id) === 'home').length} at home
               tap_action:
                 action: navigate
                 navigation_path: /lovelace/people
