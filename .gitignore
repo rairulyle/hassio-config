@@ -38,6 +38,8 @@ www/bubble-card.js
 blueprints/
 themes/catppuccin/
 themes/minimalist-*/
+themes/origami/
+bubble_card/config.yaml
 
 # Binary assets not tracked here
 www/dashboard/images/
