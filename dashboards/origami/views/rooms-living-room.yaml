@@ -168,7 +168,6 @@ sections:
                 icon: mdi:air-purifier
                 modules:
                   - origami_base
-                  - origami_fan
                 origami_base:
                   group: true
                   tile: true
