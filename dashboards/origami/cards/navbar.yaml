@@ -4,16 +4,13 @@ routes:
     label: Home
     icon: mdi:home-variant-outline
     icon_selected: mdi:home-variant
-  - url: /lovelace/rooms
-    label: Rooms
+  - label: Rooms
     icon: mdi:view-grid-outline
     icon_selected: mdi:view-grid
-    selected: '[[[ return window.location.pathname.startsWith("/lovelace/rooms") ]]]'
+    selected: '[[[ return window.location.pathname.startsWith("/lovelace/rooms-") ]]]'
     badge:
       show: "[[[ return ['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'].some((id) => !['off', 'unavailable', 'unknown'].includes(states[id]?.state)); ]]]"
       count: "[[[ return ['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'].filter((id) => !['off', 'unavailable', 'unknown'].includes(states[id]?.state)).length; ]]]"
-    hold_action:
-      action: open-popup
     popup:
       - url: /lovelace/rooms-living-room
         icon: mdi:sofa
@@ -39,6 +36,8 @@ routes:
       - url: /lovelace/rooms-carport
         icon: mdi:garage-variant
         label: Carport
+    tap_action:
+      action: open-popup
   - url: /lovelace/pets
     label: Pets
     icon: mdi:cat

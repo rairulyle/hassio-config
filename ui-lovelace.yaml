@@ -5,7 +5,6 @@ title: Home
 
 views:
   - !include /config/dashboards/origami/views/home.yaml
-  - !include /config/dashboards/origami/views/rooms.yaml
   - !include /config/dashboards/origami/views/rooms-living-room.yaml
   - !include /config/dashboards/origami/views/rooms-master-bedroom.yaml
   - !include /config/dashboards/origami/views/rooms-master-bathroom.yaml
