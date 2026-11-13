@@ -17,9 +17,6 @@ buttons:
   - name: Menu
     icon: mdi:menu
     special: sidebar
-  - name: Edit
-    icon: mdi:pencil-outline
-    special: edit
 cards:
   type: custom:bubble-card
   card_type: button
