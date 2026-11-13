@@ -32,12 +32,7 @@ esphome/.esphome/
 custom_components/*
 !custom_components/tuya_v2/
 www/community/
-www/bubble/*
-!www/bubble/bubble-modules.yaml
-www/bubble-card.js
 blueprints/
-themes/catppuccin/
-themes/minimalist-*/
 themes/origami/
 bubble_card/config.yaml
 
