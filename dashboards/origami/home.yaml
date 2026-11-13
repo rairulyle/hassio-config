@@ -1,0 +1,37 @@
+title: Home
+path: home
+icon: mdi:home
+theme: Origami
+type: sections
+max_columns: 1
+sections:
+  - type: grid
+    column_span: 1
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+      - !include /config/dashboards/origami/cards/greeting.yaml
+      - !include /config/dashboards/origami/cards/weather.yaml
+      - !include /config/dashboards/origami/cards/favorites_header.yaml
+      - !include /config/dashboards/origami/cards/favorites_tiles.yaml
+  - !include /config/dashboards/origami/cards/rooms_section.yaml
+  - type: grid
+    column_span: 1
+    cards:
+      - !include /config/dashboards/origami/cards/navbar.yaml
+      - !include /config/dashboards/origami/popups/living_room.yaml
+      - !include /config/dashboards/origami/popups/master_bedroom.yaml
+      - !include /config/dashboards/origami/popups/master_bathroom.yaml
+      - !include /config/dashboards/origami/popups/bedroom.yaml
+      - !include /config/dashboards/origami/popups/hobby_room.yaml
+      - !include /config/dashboards/origami/popups/walk_in_closet.yaml
+      - !include /config/dashboards/origami/popups/hallway.yaml
+      - !include /config/dashboards/origami/popups/carport.yaml
+      - !include /config/dashboards/origami/popups/lights.yaml
+      - !include /config/dashboards/origami/popups/fan_master_bedroom.yaml
+      - !include /config/dashboards/origami/popups/fan_hobby_room.yaml
+      - !include /config/dashboards/origami/popups/pets.yaml
+      - !include /config/dashboards/origami/popups/cameras.yaml
+      - !include /config/dashboards/origami/popups/gate.yaml
+      - !include /config/dashboards/origami/popups/people.yaml
+      - !include /config/dashboards/origami/popups/favorites.yaml
+      - !include /config/dashboards/origami/popups/server.yaml

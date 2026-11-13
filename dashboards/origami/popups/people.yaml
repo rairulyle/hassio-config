@@ -1,0 +1,143 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#popup_people'
+name: People
+button_type: name
+show_icon: false
+scrolling_effect: false
+margin: 7px
+margin_top_mobile: 22px
+margin_top_desktop: 30%
+modules:
+  - origami_base
+  - origami_popup
+cards:
+  - type: vertical-stack
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: person.person1
+            name: Person 1
+            icon: mdi:account
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+            button_action:
+              tap_action:
+                action: more-info
+            sub_button:
+              main:
+                - entity: sensor.person1_galaxy_z_fold8_ultra_battery_level
+                  show_name: true
+                  show_icon: false
+                  show_background: false
+                  origami_base:
+                    name: ${num(state, 0, '%')}
+                    label: Phone
+            state_content: >-
+              {{ states('sensor.person1_location') if has_value('sensor.person1_location') else state_translated('person.person1') }}
+            rows: 1.375
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: person.person2
+            name: Person 2
+            icon: mdi:account
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+            button_action:
+              tap_action:
+                action: more-info
+            sub_button:
+              main:
+                - entity: sensor.person2_galaxy_z_fold8_battery_level
+                  show_name: true
+                  show_icon: false
+                  show_background: false
+                  origami_base:
+                    name: ${num(state, 0, '%')}
+                    label: Phone
+            state_content: >-
+              {{ states('sensor.person2_location') if has_value('sensor.person2_location') else state_translated('person.person2') }}
+            rows: 1.375
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: person.person3
+            name: Person 3
+            icon: mdi:account
+            modules:
+              - origami_base
+            origami_base:
+              tile: true
+            button_action:
+              tap_action:
+                action: more-info
+            state_content: state
+            rows: 1.375
+      - type: vertical-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Computers
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: switch.desktop1_pc_wake_on_lan
+            name: Skullpluggery PC
+            icon: mdi:desktop-tower-monitor
+            modules:
+              - origami_base
+            origami_base:
+              compact: true
+              toggle: true
+              tile: true
+              join: first
+            sub_button:
+              main:
+                - icon: mdi:circle
+                  show_background: true
+                  tap_action:
+                    action: toggle
+            rows: 1
+          - type: custom:bubble-card
+            card_type: button
+            button_type: switch
+            entity: switch.desktop2_pc_wake_on_lan
+            name: Mosou PC
+            icon: mdi:desktop-tower-monitor
+            modules:
+              - origami_base
+            origami_base:
+              compact: true
+              toggle: true
+              tile: true
+              join: last
+            sub_button:
+              main:
+                - icon: mdi:circle
+                  show_background: true
+                  tap_action:
+                    action: toggle
+            rows: 1
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_button
+        origami_button:
+          padding: 0 0 100px 0
+        sub_button:
+          main: []
+          bottom: []

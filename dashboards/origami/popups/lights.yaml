@@ -1,0 +1,149 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#popup_lights'
+name: Lights
+show_header: true
+popup_mode: adaptive-dialog
+close_by_clicking_outside: true
+scrolling_effect: false
+margin: 7px
+margin_top_mobile: 80px
+margin_top_desktop: 0px
+width_desktop: 500px
+button_type: name
+show_icon: false
+with_bottom_offset: true
+modules:
+  - origami_base
+  - origami_popup
+origami_popup:
+  gap: var(--ha-space-5)
+sub_button:
+  main: []
+  bottom: []
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:bubble-card
+        card_type: button
+        button_type: name
+        name: >-
+          ${(ids => (lamps => (n => n ? n + ' of ' + lamps.length + ' on' : 'Lights off')(lamps.filter((id) => states(id) === 'on').length))(
+          ids.flatMap((g) => hass.states[g]?.attributes?.entity_id ?? []).flatMap((id) => hass.states[id]?.attributes?.entity_id ?? [id])))(
+          ['light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.walk_in_closet_all_lights', 'light.hallway_all_lights'])}
+        show_icon: false
+        modules:
+          - origami_base
+        origami_base:
+          large: true
+        button_action:
+          tap_action:
+            action: none
+        rows: auto
+        sub_button:
+          main:
+            - icon: mdi:power
+              show_background: true
+              origami_base:
+                hidden: ${!['light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.walk_in_closet_all_lights', 'light.hallway_all_lights'].some((id) => states(id) === 'on')}
+                'on': true
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_off
+                target:
+                  entity_id: ['light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.walk_in_closet_all_lights', 'light.hallway_all_lights']
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_slider
+        sub_button:
+          main: []
+          bottom:
+            - entity: light.master_bedroom_all_lights
+              name: Master bedroom
+              sub_button_type: slider
+              always_visible: true
+              allow_light_slider_to_0: true
+            - entity: light.bedroom_all_lights
+              name: Bedroom
+              sub_button_type: slider
+              always_visible: true
+              allow_light_slider_to_0: true
+            - entity: light.hobby_room_all_lights
+              name: Hobby room
+              sub_button_type: slider
+              always_visible: true
+              allow_light_slider_to_0: true
+            - entity: light.master_bathroom_all_lights
+              name: Bathroom
+              sub_button_type: slider
+              always_visible: true
+              allow_light_slider_to_0: true
+            - entity: light.walk_in_closet_all_lights
+              name: Closet
+              sub_button_type: slider
+              always_visible: true
+              allow_light_slider_to_0: true
+            - entity: light.hallway_all_lights
+              name: Hallway
+              sub_button_type: slider
+              always_visible: true
+              allow_light_slider_to_0: true
+      - type: custom:bubble-card
+        card_type: separator
+        name: Rooms
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          slim: true
+          dividers: true
+          sign: open
+        sub_button:
+          main: []
+          bottom:
+            - entity: light.master_bedroom_all_lights
+              name: Master bedroom
+              icon: mdi:bed-king-outline
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_master_bedroom'
+            - entity: light.bedroom_all_lights
+              name: Bedroom
+              icon: mdi:bed-outline
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_bedroom'
+            - entity: light.hobby_room_all_lights
+              name: Hobby room
+              icon: mdi:desk
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_hobby_room'
+            - entity: light.master_bathroom_all_lights
+              name: Bathroom
+              icon: mdi:shower-head
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_master_bathroom'
+            - entity: light.walk_in_closet_all_lights
+              name: Closet
+              icon: mdi:hanger
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_walk_in_closet'
+            - entity: light.hallway_all_lights
+              name: Hallway
+              icon: mdi:stairs
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_hallway'

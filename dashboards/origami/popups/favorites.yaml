@@ -1,0 +1,175 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#popup_favorites'
+name: Favorites
+button_type: name
+show_header: true
+show_icon: false
+show_previous_button: false
+popup_mode: adaptive-dialog
+scrolling_effect: false
+with_bottom_offset: true
+margin: 7px
+margin_top_mobile: 22px
+margin_top_desktop: 30%
+width_desktop: ''
+modules:
+  - origami_base
+  - origami_popup
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          sign: open
+        sub_button:
+          bottom:
+            - entity: script.feed_cat
+              name: Feed cats
+              icon: mdi:food-drumstick-outline
+              origami_tiles:
+                sign: run
+                state:
+                  'off': Fed ${ago('script.feed_cat', 'last_triggered')}
+                  'on': Feeding
+              tap_action:
+                action: perform-action
+                perform_action: script.turn_on
+                target:
+                  entity_id: script.feed_cat
+                confirmation:
+                  text: Feed the cats a meal now?
+            - entity: sensor.pedestrian_gate
+              name: Gate
+              icon: mdi:gate
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_gate'
+            - entity: binary_sensor.doorbell_visitor
+              name: Cameras
+              icon: mdi:cctv
+              origami_tiles:
+                state: 9 cameras
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_cameras'
+      - type: custom:bubble-card
+        card_type: separator
+        name: Devices
+        modules:
+          - origami_base
+          - origami_header
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          sign: open
+        sub_button:
+          bottom:
+            - entity: fan.dmaker_p15_03db_fan
+              name: Bedroom fan
+              icon: mdi:fan
+              state_content: percentage
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_fan_master_bedroom'
+              visibility:
+                - condition: state
+                  entity: fan.dmaker_p15_03db_fan
+                  state_not: [unavailable, unknown]
+            - entity: fan.dmaker_p33_c4d3_fan
+              name: Hobby fan
+              icon: mdi:fan
+              state_content: percentage
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_fan_hobby_room'
+              visibility:
+                - condition: state
+                  entity: fan.dmaker_p33_c4d3_fan
+                  state_not: [unavailable, unknown]
+            - entity: fan.zhimi_vb4_00ae_air_purifier
+              name: Purifier
+              icon: mdi:air-purifier
+              state_content: preset_mode
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_living_room'
+            - entity: vacuum.hallway_robot_vacuum
+              name: Vacuum
+              icon: mdi:robot-vacuum
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_hallway'
+            - entity: switch.desktop1_pc_wake_on_lan
+              name: Skullpluggery PC
+              icon: mdi:desktop-tower-monitor
+              tap_action:
+                action: toggle
+            - entity: switch.desktop2_pc_wake_on_lan
+              name: Mosou PC
+              icon: mdi:desktop-tower-monitor
+              tap_action:
+                action: toggle
+      - type: custom:bubble-card
+        card_type: separator
+        name: More
+        modules:
+          - origami_base
+          - origami_header
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          slim: true
+          dividers: true
+        sub_button:
+          bottom:
+            - entity: zone.home
+              name: People
+              icon: mdi:account-multiple-outline
+              origami_tiles:
+                state: ${state} at home
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_people'
+            - name: Pets
+              icon: mdi:cat
+              origami_tiles:
+                state: Food, water, litter
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_pets'
+            - name: Map
+              icon: mdi:map-outline
+              tap_action:
+                action: navigate
+                navigation_path: /map
+            - name: Server
+              icon: mdi:server
+              origami_tiles:
+                state: Overview
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_server'
+            - name: All devices
+              icon: mdi:devices
+              tap_action:
+                action: navigate
+                navigation_path: /all-devices
+            - name: Classic dashboard
+              icon: mdi:view-dashboard-outline
+              tap_action:
+                action: navigate
+                navigation_path: /lovelace/home

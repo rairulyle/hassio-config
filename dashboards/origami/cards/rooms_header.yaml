@@ -1,0 +1,54 @@
+type: custom:bubble-card
+card_type: separator
+name: Rooms
+modules:
+  - origami_base
+  - origami_header
+origami_header:
+  weight: medium
+  value_style: chip
+  icon_size: var(--icon-size-l)
+grid_options:
+  columns: full
+  rows: auto
+sub_button:
+  main:
+    - name: Temperature
+      icon: mdi:thermometer
+      origami_header:
+        name: >-
+          ${(t => t.length ? num(t.reduce((a, b) => a + b, 0) / t.length, 0) + '°' : '–')(
+          ['sensor.zhimi_vb4_00ae_temperature', 'sensor.master_bedroom_climate_sensor_temperature',
+          'sensor.bedroom_climate_sensor_temperature', 'sensor.hobby_room_climate_sensor_temperature']
+          .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+      tap_action:
+        action: perform-action
+        perform_action: input_boolean.toggle
+        target:
+          entity_id: input_boolean.climate_table
+    - name: Aircons
+      icon: mdi:snowflake
+      origami_header:
+        name: >-
+          ${['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon']
+          .filter((id) => !['off', 'unavailable', 'unknown'].includes(states(id))).length}
+        color: >-
+          ${['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon']
+          .some((id) => !['off', 'unavailable', 'unknown'].includes(states(id))) ? 'var(--state-climate-cool-color)' : 'var(--secondary-text-color)'}
+        background: >-
+          ${['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon']
+          .some((id) => !['off', 'unavailable', 'unknown'].includes(states(id))) ? 'var(--tint)' : ''}
+      tap_action:
+        action: perform-action
+        perform_action: input_boolean.toggle
+        target:
+          entity_id: input_boolean.climate_table
+    - name: Climate table
+      entity: input_boolean.climate_table
+      icon: mdi:chevron-down
+      show_background: false
+      origami_header:
+        icon:
+          'on': mdi:chevron-up
+      tap_action:
+        action: toggle

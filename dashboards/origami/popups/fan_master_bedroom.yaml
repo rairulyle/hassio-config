@@ -1,0 +1,177 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#popup_fan_master_bedroom'
+name: Bedroom fan
+show_header: false
+popup_mode: fit-content
+margin: 7px
+with_bottom_offset: true
+modules:
+  - origami_base
+  - origami_popup
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:bubble-card
+        card_type: separator
+        name: Bedroom fan
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+          value_style: chip
+          icon_size: var(--icon-size-l)
+        sub_button:
+          main:
+            - entity: fan.dmaker_p15_03db_fan
+              icon: mdi:power
+              origami_header:
+                'on': ${state === 'on'}
+              tap_action:
+                action: toggle
+            - icon: mdi:close
+              show_background: false
+              tap_action:
+                action: navigate
+                navigation_path: '#'
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: fan.dmaker_p15_03db_fan
+        name: "{{ state_attr(entity, 'percentage') | int(0) if is_state(entity, 'on') else 0 }}%"
+        icon: mdi:fan
+        state_content: >-
+          {%- set p = state_attr(entity, 'percentage') | float(0) -%}
+          {{ state_translated(entity) if not is_state(entity, 'on') else 'Low' if p <= 34 else 'Medium' if p <= 67 else 'High' }}
+        scrolling_effect: false
+        modules:
+          - origami_base
+          - origami_fan
+        origami_base:
+          large: true
+          group: true
+        tap_action:
+          action: toggle
+        button_action:
+          tap_action:
+            action: none
+        sub_button:
+          main:
+            - icon: mdi:chevron-left
+              origami_base:
+                hidden: ${!(attr.supported_features & 4)}
+              tap_action:
+                action: perform-action
+                perform_action: fan.set_direction
+                target:
+                  entity_id: fan.dmaker_p15_03db_fan
+                data:
+                  direction: reverse
+            - icon: mdi:arrow-left-right
+              origami_base:
+                hidden: ${attr.oscillating === true || !(attr.supported_features & 2)}
+              tap_action:
+                action: perform-action
+                perform_action: fan.oscillate
+                target:
+                  entity_id: fan.dmaker_p15_03db_fan
+                data:
+                  oscillating: true
+            - icon: mdi:arrow-left-right
+              origami_base:
+                hidden: ${attr.oscillating !== true || !(attr.supported_features & 2)}
+                'on': ${state === 'on'}
+              tap_action:
+                action: perform-action
+                perform_action: fan.oscillate
+                target:
+                  entity_id: fan.dmaker_p15_03db_fan
+                data:
+                  oscillating: false
+            - icon: mdi:chevron-right
+              origami_base:
+                hidden: ${!(attr.supported_features & 4)}
+              tap_action:
+                action: perform-action
+                perform_action: fan.set_direction
+                target:
+                  entity_id: fan.dmaker_p15_03db_fan
+                data:
+                  direction: forward
+          bottom:
+            - entity: fan.dmaker_p15_03db_fan
+              sub_button_type: slider
+              always_visible: true
+              slider_value_position: hidden
+        rows: '2.2'
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_button
+        origami_button:
+          segmented: true
+          icon_size: var(--icon-size-m)
+          padding: var(--ha-space-2) 0 var(--ha-space-2) 0
+        sub_button:
+          main: []
+          bottom:
+            - name: Mode
+              group:
+                - name: Direct
+                  icon: mdi:leaf
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_preset_mode
+                    target:
+                      entity_id: fan.dmaker_p15_03db_fan
+                    data:
+                      preset_mode: Direct Breeze
+                - name: Natural
+                  icon: mdi:weather-windy
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_preset_mode
+                    target:
+                      entity_id: fan.dmaker_p15_03db_fan
+                    data:
+                      preset_mode: Natural Breeze
+            - name: Speed
+              group:
+                - name: '1'
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_percentage
+                    target:
+                      entity_id: fan.dmaker_p15_03db_fan
+                    data:
+                      percentage: 25
+                - name: '2'
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_percentage
+                    target:
+                      entity_id: fan.dmaker_p15_03db_fan
+                    data:
+                      percentage: 50
+                - name: '3'
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_percentage
+                    target:
+                      entity_id: fan.dmaker_p15_03db_fan
+                    data:
+                      percentage: 75
+                - name: '4'
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_percentage
+                    target:
+                      entity_id: fan.dmaker_p15_03db_fan
+                    data:
+                      percentage: 100

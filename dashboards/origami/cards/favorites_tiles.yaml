@@ -1,0 +1,184 @@
+type: custom:bubble-card
+card_type: sub-buttons
+modules:
+  - origami_base
+  - origami_tiles
+origami_tiles:
+  scroll: true
+grid_options:
+  columns: full
+  rows: auto
+sub_button:
+  bottom:
+    - name: Feed cats
+      entity: script.feed_cat
+      icon: mdi:food-drumstick-outline
+      force_icon: true
+      origami_tiles:
+        state:
+          'off': Fed ${ago('script.feed_cat', 'last_triggered')}
+          'on': Feeding
+      tap_action:
+        action: perform-action
+        perform_action: script.turn_on
+        target:
+          entity_id: script.feed_cat
+        confirmation:
+          text: Feed the cats a meal now?
+      hold_action:
+        action: navigate
+        navigation_path: '#popup_pets'
+    - name: Gate
+      entity: sensor.pedestrian_gate
+      icon: mdi:gate
+      force_icon: true
+      origami_tiles:
+        color:
+          unlocked: var(--state-lock-unlocked-color)
+          open: var(--state-lock-open-color)
+      tap_action:
+        action: navigate
+        navigation_path: '#popup_gate'
+      hold_action:
+        action: more-info
+    - name: Master bedroom
+      entity: climate.master_bedroom_aircon
+      icon: mdi:air-conditioner
+      force_icon: true
+      origami_tiles:
+        state: ${word(state)} · ${num(attr.temperature, 0)}°
+        order: -1
+      visibility:
+        - condition: state
+          entity: climate.master_bedroom_aircon
+          state_not:
+            - 'off'
+            - unavailable
+            - unknown
+      tap_action:
+        action: navigate
+        navigation_path: '#popup_master_bedroom'
+      hold_action:
+        action: more-info
+    - name: Bedroom
+      entity: climate.bedroom_aircon
+      icon: mdi:air-conditioner
+      force_icon: true
+      origami_tiles:
+        state: ${word(state)} · ${num(attr.temperature, 0)}°
+        order: -1
+      visibility:
+        - condition: state
+          entity: climate.bedroom_aircon
+          state_not:
+            - 'off'
+            - unavailable
+            - unknown
+      tap_action:
+        action: navigate
+        navigation_path: '#popup_bedroom'
+      hold_action:
+        action: more-info
+    - name: Hobby room
+      entity: climate.hobby_room_aircon
+      icon: mdi:air-conditioner
+      force_icon: true
+      origami_tiles:
+        state: ${word(state)} · ${num(attr.temperature, 0)}°
+        order: -1
+      visibility:
+        - condition: state
+          entity: climate.hobby_room_aircon
+          state_not:
+            - 'off'
+            - unavailable
+            - unknown
+      tap_action:
+        action: navigate
+        navigation_path: '#popup_hobby_room'
+      hold_action:
+        action: more-info
+    - name: Bedroom fan
+      entity: fan.dmaker_p15_03db_fan
+      icon: mdi:fan
+      state_content: percentage
+      visibility:
+        - condition: state
+          entity: fan.dmaker_p15_03db_fan
+          state: 'on'
+      tap_action:
+        action: navigate
+        navigation_path: '#popup_fan_master_bedroom'
+      hold_action:
+        action: more-info
+    - name: Hobby fan
+      entity: fan.dmaker_p33_c4d3_fan
+      icon: mdi:fan
+      state_content: percentage
+      visibility:
+        - condition: state
+          entity: fan.dmaker_p33_c4d3_fan
+          state: 'on'
+      tap_action:
+        action: navigate
+        navigation_path: '#popup_fan_hobby_room'
+      hold_action:
+        action: more-info
+    - name: Purifier
+      entity: fan.zhimi_vb4_00ae_air_purifier
+      icon: mdi:air-purifier
+      force_icon: true
+      origami_tiles:
+        state: ${format('sensor.zhimi_vb4_00ae_pm25_density')}
+      tap_action:
+        action: navigate
+        navigation_path: '#popup_living_room'
+      hold_action:
+        action: more-info
+    - name: Vacuum
+      entity: vacuum.hallway_robot_vacuum
+      icon: mdi:robot-vacuum
+      force_icon: true
+      origami_tiles:
+        state:
+          docked: ${word('off')}
+        order:
+          cleaning: -2
+      visibility:
+        - condition: state
+          entity: vacuum.hallway_robot_vacuum
+          state_not:
+            - unavailable
+            - unknown
+      tap_action:
+        action: more-info
+    - name: Litter box
+      entity: binary_sensor.neakasa_m1_waste_bucket_full
+      icon: mdi:delete-alert-outline
+      force_icon: true
+      origami_tiles:
+        state: Master bedroom full
+        color: var(--error-color)
+        order: -3
+      visibility:
+        - condition: state
+          entity: binary_sensor.neakasa_m1_waste_bucket_full
+          state: 'on'
+      tap_action:
+        action: navigate
+        navigation_path: '#popup_pets'
+    - name: Litter box
+      entity: binary_sensor.neakasa_m1_waste_bucket_full_2
+      icon: mdi:delete-alert-outline
+      force_icon: true
+      origami_tiles:
+        state: Hallway full
+        color: var(--error-color)
+        order: -3
+      visibility:
+        - condition: state
+          entity: binary_sensor.neakasa_m1_waste_bucket_full_2
+          state: 'on'
+      tap_action:
+        action: navigate
+        navigation_path: '#popup_pets'
