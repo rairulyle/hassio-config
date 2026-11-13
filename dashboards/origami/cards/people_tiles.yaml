@@ -1,0 +1,50 @@
+type: custom:bubble-card
+card_type: sub-buttons
+modules:
+  - origami_base
+  - origami_tiles
+origami_tiles:
+  scroll: true
+grid_options:
+  columns: full
+  rows: auto
+sub_button:
+  bottom:
+    - name: Person 1
+      entity: person.person1
+      icon: mdi:account
+      origami_tiles:
+        image: ${attr.entity_picture}
+        state: "${state === 'home' && !['unknown', 'unavailable', ''].includes(states('sensor.person1_location')) ? states('sensor.person1_location') : word(state)}"
+        order:
+          not_home: 1
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/people
+      hold_action:
+        action: more-info
+    - name: Person 2
+      entity: person.person2
+      icon: mdi:account
+      origami_tiles:
+        image: ${attr.entity_picture}
+        state: "${state === 'home' && !['unknown', 'unavailable', ''].includes(states('sensor.person2_location')) ? states('sensor.person2_location') : word(state)}"
+        order:
+          not_home: 1
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/people
+      hold_action:
+        action: more-info
+    - name: Person 3
+      entity: person.person3
+      icon: mdi:account
+      origami_tiles:
+        image: ${attr.entity_picture}
+        order:
+          not_home: 1
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/people
+      hold_action:
+        action: more-info

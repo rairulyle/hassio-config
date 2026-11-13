@@ -13,6 +13,8 @@ sections:
       - !include /config/dashboards/origami/cards/weather.yaml
       - !include /config/dashboards/origami/cards/favorites_header.yaml
       - !include /config/dashboards/origami/cards/favorites_tiles.yaml
+      - !include /config/dashboards/origami/cards/people_header.yaml
+      - !include /config/dashboards/origami/cards/people_tiles.yaml
   - !include /config/dashboards/origami/cards/rooms_section.yaml
   - type: grid
     column_span: 1
