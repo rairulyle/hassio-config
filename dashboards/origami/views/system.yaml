@@ -1,0 +1,200 @@
+title: System
+path: system
+icon: mdi:server
+theme: Origami
+type: sections
+max_columns: 1
+subview: true
+sections:
+  - type: grid
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+      - type: custom:bubble-card
+        card_type: separator
+        name: System
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+        grid_options:
+          columns: full
+          rows: auto
+      - type: vertical-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: sensor.system_monitor_last_boot
+            icon: mdi:server
+            name: >-
+              {%- set c = states('sensor.system_monitor_processor_use') | float(-1) -%} {%- set r = states('sensor.system_monitor_memory_usage') | float(-1) -%} {%- set s = states('sensor.system_monitor_disk_usage') | float(-1) -%} {%- set b = as_timestamp(states('sensor.backup_last_successful_automatic_backup'), default=none) -%} {%- set a = (now().timestamp() - b) if b is not none else 0 -%} {%- set u = states.update | selectattr('state', 'eq', 'on') | list | count -%} {%- if s > 90 -%}Disk almost full {%- elif r > 95 -%}Memory low {%- elif c > 95 -%}CPU high {%- elif a > 259200 -%}Backup due {%- elif s > 80 -%}Disk almost full {%- elif r > 85 -%}Memory low {%- elif c > 80 -%}CPU high {%- elif c < 0 and r < 0 and s < 0 -%}No data {%- elif u > 0 -%}{{ u }} {{ 'update' if u == 1 else 'updates' }} {%- else -%}All good {%- endif -%}
+            state_content: >-
+              {%- set n = as_timestamp(states('sensor.system_monitor_last_boot'), default=none) -%} {%- set d = [(now().timestamp() - n) | int, 0] | max if n is not none else -1 -%} {%- if d < 0 -%}Uptime unknown {%- elif d >= 86400 -%}Up {{ d // 86400 }} {{ 'day' if d < 172800 else 'days' }} {%- elif d >= 3600 -%}Up {{ d // 3600 }} {{ 'hour' if d < 7200 else 'hours' }} {%- else -%}Up {{ [d // 60, 1] | max }} {{ 'minute' if d < 120 else 'minutes' }} {%- endif -%}
+            scrolling_effect: false
+            modules:
+              - origami_base
+            tap_action:
+              action: navigate
+              navigation_path: /config/hardware
+            button_action:
+              tap_action:
+                action: navigate
+                navigation_path: /config/hardware
+            rows: auto
+            sub_button:
+              bottom_layout: rows
+              main:
+                - entity: sensor.backup_last_successful_automatic_backup
+                  show_state: true
+                  show_icon: false
+                  origami_base:
+                    name: >-
+                      ${(h => h < 48 ? num(h, 0, 'hour') : num(h / 24, 0, 'day'))((Date.now() - new Date(state)) / 3600000)}
+                    name_color: >-
+                      ${(d => d >= 7 ? 'var(--error-color)' : d >= 3 ? 'var(--heat-color)' : '')((Date.now() - new Date(state)) / 86400000)}
+                    label: Backup
+                  tap_action:
+                    action: navigate
+                    navigation_path: /config/backup
+              bottom:
+                - name: Actions
+                  group:
+                    - entity: sensor.backup_manager_state
+                      name: Back up
+                      icon: mdi:archive-arrow-down-outline
+                      show_name: true
+                      origami_base:
+                        name: "${state === 'create_backup' ? 'Backing up' : 'Back up'}"
+                        icon: "${state === 'create_backup' ? 'mdi:timer-sand' : ''}"
+                        'on': true
+                      tap_action:
+                        action: perform-action
+                        perform_action: backup.create_automatic
+                        confirmation:
+                          text: Create a backup now?
+                    - icon: mdi:file-check-outline
+                      fill_width: false
+                      tap_action:
+                        action: perform-action
+                        perform_action: homeassistant.check_config
+                    - icon: mdi:restart
+                      fill_width: false
+                      tap_action:
+                        action: perform-action
+                        perform_action: homeassistant.restart
+                        confirmation:
+                          text: Restart Home Assistant?
+          - type: custom:bubble-card
+            card_type: separator
+            name: Maintenance
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+              icon_size: var(--icon-size-s)
+            sub_button:
+              main:
+                - name: Logs
+                  show_name: true
+                  icon: mdi:chevron-right
+                  content_layout: icon-right
+                  show_background: false
+                  tap_action:
+                    action: navigate
+                    navigation_path: /config/logs
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              layout: list
+              slim: true
+              dividers: true
+            sub_button:
+              main: []
+              bottom:
+                - name: Updates
+                  icon: mdi:package-up
+                  origami_tiles:
+                    state: >-
+                      ${(u => u.length === 0 ? 'All up to date' : u.length === 1 ? String(u[0].attributes.friendly_name ?? u[0].entity_id).replace(' Update', '').replace('Home Assistant ', '') : u.length + ' available')(Object.values(hass.states).filter((s) => s.entity_id.startsWith('update.') && s.state === 'on'))}
+                    state_color: >-
+                      ${Object.values(hass.states).some((s) => s.entity_id.startsWith('update.') && s.state === 'on') ? 'var(--accent-color)' : ''}
+                  tap_action:
+                    action: navigate
+                    navigation_path: /config/updates
+                - entity: sensor.backup_next_scheduled_automatic_backup
+                  name: Next backup
+                  icon: mdi:cloud-check-outline
+                  origami_tiles:
+                    state: >-
+                      ${(t => t ? t.charAt(0).toUpperCase() + t.slice(1) : '–')(ago(state))}
+                  tap_action:
+                    action: navigate
+                    navigation_path: /config/backup
+                - name: Repairs
+                  icon: mdi:hammer-wrench
+                  tap_action:
+                    action: navigate
+                    navigation_path: /config/repairs
+          - type: custom:bubble-card
+            card_type: separator
+            name: Network
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              layout: list
+              slim: true
+              dividers: true
+              sign: none
+            sub_button:
+              main: []
+              bottom:
+                - entity: binary_sensor.adguard_home_running
+                  name: AdGuard Home
+                  icon: mdi:shield-check-outline
+                - entity: binary_sensor.slzb_mr4u_ethernet
+                  name: Zigbee coordinator
+                  icon: mdi:zigbee
+                - entity: sensor.slzb_mr4u_zigbee_chip_temp
+                  name: Zigbee chip
+                  icon: mdi:thermometer
+                - entity: sensor.system_monitor_processor_temperature
+                  name: Processor
+                  icon: mdi:cpu-64-bit
+                - entity: sensor.meralco_electricity_rates_rate
+                  name: Electricity rate
+                  icon: mdi:flash-outline
+                - name: Low batteries
+                  icon: mdi:battery-alert-variant-outline
+                  origami_tiles:
+                    state: >-
+                      ${(l => l.length ? l.length + ' below 20 %' : 'All above 20 %')(Object.values(hass.states).filter((s) => s.attributes.device_class === 'battery' && s.attributes.unit_of_measurement === '%' && !s.entity_id.includes('browser_mod') && parseFloat(s.state) < 20))}
+                  tap_action:
+                    action: navigate
+                    navigation_path: /config/entities
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_button
+            origami_button:
+              padding: 0 0 100px 0
+            sub_button:
+              main: []
+              bottom: []
+        grid_options:
+          columns: full
+          rows: auto
+      - !include /config/dashboards/origami/cards/navbar.yaml

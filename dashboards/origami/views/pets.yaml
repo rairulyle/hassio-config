@@ -1,0 +1,378 @@
+title: Pets
+path: pets
+icon: mdi:cat
+theme: Origami
+type: sections
+max_columns: 1
+subview: true
+sections:
+  - type: grid
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+      - type: custom:bubble-card
+        card_type: separator
+        name: Pets
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+        grid_options:
+          columns: full
+          rows: auto
+      - type: vertical-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              columns: 3
+            sub_button:
+              main: []
+              bottom:
+                - name: Cat1
+                  entity: person.cat1
+                  icon: mdi:cat
+                  origami_tiles:
+                    image: ${attr.entity_picture}
+                    state: ${states('sensor.cat1_tracker_area')}
+                  tap_action:
+                    action: more-info
+                - name: Cat2
+                  entity: person.cat2
+                  icon: mdi:cat
+                  origami_tiles:
+                    image: ${attr.entity_picture}
+                    state: ${states('sensor.cat2_tracker_area')}
+                  tap_action:
+                    action: more-info
+                - name: Cat3
+                  entity: person.cat3
+                  icon: mdi:cat
+                  origami_tiles:
+                    image: ${attr.entity_picture}
+                    state: ${states('sensor.cat3_tracker_area')}
+                  tap_action:
+                    action: more-info
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Food
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: script.feed_cat
+                name: Feeders
+                icon: mdi:bowl-mix-outline
+                modules:
+                  - origami_base
+                origami_base:
+                  tile: true
+                button_action:
+                  tap_action:
+                    action: more-info
+                sub_button:
+                  main:
+                    - name: Feed
+                      icon: mdi:food-drumstick-outline
+                      show_name: true
+                      show_background: true
+                      origami_base:
+                        'on': true
+                      tap_action:
+                        action: perform-action
+                        perform_action: script.turn_on
+                        target:
+                          entity_id: script.feed_cat
+                        confirmation:
+                          text: Feed the cats a meal now?
+                state_content: last_triggered
+                rows: 1.375
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: automation.pets_feed_the_cats_at_noon
+                name: Feed at noon
+                icon: mdi:clock-outline
+                modules:
+                  - origami_base
+                origami_base:
+                  compact: true
+                  toggle: true
+                  tile: true
+                  join: first
+                sub_button:
+                  main:
+                    - icon: mdi:circle
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: automation.pets_remind_us_to_feed_the_cats
+                name: Feeding reminder
+                icon: mdi:bell-outline
+                modules:
+                  - origami_base
+                origami_base:
+                  compact: true
+                  toggle: true
+                  tile: true
+                  join: last
+                sub_button:
+                  main:
+                    - icon: mdi:circle
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                rows: 1
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_tiles
+                origami_tiles:
+                  layout: list
+                  slim: true
+                  dividers: true
+                  sign: none
+                sub_button:
+                  main: []
+                  bottom:
+                    - entity: sensor.xiaomi_iv2001_dc59_pet_food_left_level
+                      name: Feeder 1 food
+                      icon: mdi:food-drumstick-outline
+                    - entity: sensor.xiaomi_iv2001_dc59_desiccant_left_level
+                      name: Feeder 1 desiccant
+                      icon: mdi:water-off-outline
+                    - entity: sensor.xiaomi_iv2001_f93f_pet_food_left_level
+                      name: Feeder 2 food
+                      icon: mdi:food-drumstick-outline
+                    - entity: sensor.xiaomi_iv2001_f93f_desiccant_left_level
+                      name: Feeder 2 desiccant
+                      icon: mdi:water-off-outline
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Water
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: switch.xiaomi_iv02_f7b6_pet_drinking_fountain
+                name: Master bedroom
+                icon: mdi:fountain
+                modules:
+                  - origami_base
+                origami_base:
+                  compact: true
+                  toggle: true
+                  tile: true
+                  join: first
+                sub_button:
+                  main:
+                    - icon: mdi:circle
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: switch.xiaomi_iv02_0138_pet_drinking_fountain
+                name: Hobby room
+                icon: mdi:fountain
+                modules:
+                  - origami_base
+                origami_base:
+                  compact: true
+                  toggle: true
+                  tile: true
+                  join: last
+                sub_button:
+                  main:
+                    - icon: mdi:circle
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                rows: 1
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_tiles
+                origami_tiles:
+                  layout: list
+                  slim: true
+                  dividers: true
+                  sign: none
+                sub_button:
+                  main: []
+                  bottom:
+                    - entity: binary_sensor.xiaomi_iv02_f7b6_water_shortage_status
+                      name: Master bedroom water
+                      icon: mdi:water-outline
+                      origami_tiles:
+                        state:
+                          'on': Refill
+                          'off': Full
+                        state_color:
+                          'on': var(--error-color)
+                    - entity: sensor.xiaomi_iv02_f7b6_filter_left_time
+                      name: Master bedroom filter
+                      icon: mdi:air-filter
+                    - entity: binary_sensor.xiaomi_iv02_0138_water_shortage_status
+                      name: Hobby room water
+                      icon: mdi:water-outline
+                      origami_tiles:
+                        state:
+                          'on': Refill
+                          'off': Full
+                        state_color:
+                          'on': var(--error-color)
+                    - entity: sensor.xiaomi_iv02_0138_filter_left_time
+                      name: Hobby room filter
+                      icon: mdi:air-filter
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Litter boxes
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: sensor.neakasa_m1_status
+                name: Master bedroom
+                icon: mdi:toilet
+                modules:
+                  - origami_base
+                origami_base:
+                  group: true
+                  tile: true
+                button_action:
+                  tap_action:
+                    action: more-info
+                sub_button:
+                  main:
+                    - icon: mdi:broom
+                      show_background: true
+                      tap_action:
+                        action: perform-action
+                        perform_action: button.press
+                        target:
+                          entity_id: button.neakasa_m1_clean_now
+                        confirmation:
+                          text: Clean the Master bedroom litter box now?
+                    - icon: mdi:wave
+                      show_background: true
+                      tap_action:
+                        action: perform-action
+                        perform_action: button.press
+                        target:
+                          entity_id: button.neakasa_m1_level_now
+                        confirmation:
+                          text: Level the Master bedroom litter box now?
+                  bottom:
+                    - entity: binary_sensor.neakasa_m1_waste_bucket_full
+                      icon: mdi:delete-outline
+                      show_state: true
+                      origami_base:
+                        name:
+                          'on': Bin full
+                          'off': Bin ok
+                        color:
+                          'on': var(--error-color)
+                    - entity: sensor.neakasa_m1_sand_level
+                      icon: mdi:grain
+                      show_state: true
+                    - entity: sensor.neakasa_m1_visits_today
+                      icon: mdi:paw
+                      show_state: true
+                state_content: state
+                rows: auto
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: sensor.neakasa_m1_status_2
+                name: Hallway
+                icon: mdi:toilet
+                modules:
+                  - origami_base
+                origami_base:
+                  group: true
+                  tile: true
+                button_action:
+                  tap_action:
+                    action: more-info
+                sub_button:
+                  main:
+                    - icon: mdi:broom
+                      show_background: true
+                      tap_action:
+                        action: perform-action
+                        perform_action: button.press
+                        target:
+                          entity_id: button.neakasa_m1_clean_now_2
+                        confirmation:
+                          text: Clean the Hallway litter box now?
+                    - icon: mdi:wave
+                      show_background: true
+                      tap_action:
+                        action: perform-action
+                        perform_action: button.press
+                        target:
+                          entity_id: button.neakasa_m1_level_now_2
+                        confirmation:
+                          text: Level the Hallway litter box now?
+                  bottom:
+                    - entity: binary_sensor.neakasa_m1_waste_bucket_full_2
+                      icon: mdi:delete-outline
+                      show_state: true
+                      origami_base:
+                        name:
+                          'on': Bin full
+                          'off': Bin ok
+                        color:
+                          'on': var(--error-color)
+                    - entity: sensor.neakasa_m1_sand_level_2
+                      icon: mdi:grain
+                      show_state: true
+                    - entity: sensor.neakasa_m1_visits_today_2
+                      icon: mdi:paw
+                      show_state: true
+                state_content: state
+                rows: auto
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_button
+            origami_button:
+              padding: 0 0 100px 0
+            sub_button:
+              main: []
+              bottom: []
+        grid_options:
+          columns: full
+          rows: auto
+      - !include /config/dashboards/origami/cards/navbar.yaml

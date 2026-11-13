@@ -1,57 +1,55 @@
 type: custom:navbar-card
 routes:
-  - label: Lights
-    icon: mdi:lightbulb
-    icon_selected: mdi:lightbulb-on
-    selected_color: var(--state-light-active-color)
-    selected: "[[[ return Object.values(states).some((s) => s.entity_id.startsWith('light.') && !s.entity_id.includes('indicator') && !s.entity_id.includes('ble_proxy') && !s.entity_id.startsWith('light.browser_mod') && s.state === 'on'); ]]]"
+  - url: /lovelace/home
+    label: Home
+    icon: mdi:home-variant-outline
+    icon_selected: mdi:home-variant
+  - url: /lovelace/rooms
+    label: Rooms
+    icon: mdi:view-grid-outline
+    icon_selected: mdi:view-grid
+    selected: '[[[ return window.location.pathname.startsWith("/lovelace/rooms") ]]]'
     badge:
-      show: "[[[ return Object.values(states).some((s) => s.entity_id.startsWith('light.') && !s.entity_id.includes('indicator') && !s.entity_id.includes('ble_proxy') && !s.entity_id.startsWith('light.browser_mod') && s.state === 'on'); ]]]"
-      count: "[[[ return Object.values(states).filter((s) => s.entity_id.startsWith('light.') && !s.entity_id.includes('indicator') && !s.entity_id.includes('ble_proxy') && !s.entity_id.startsWith('light.browser_mod') && s.state === 'on' && !s.attributes.entity_id).length; ]]]"
-    tap_action:
-      action: navigate
-      navigation_path: '#popup_lights'
+      show: "[[[ return ['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'].some((id) => !['off', 'unavailable', 'unknown'].includes(states[id]?.state)); ]]]"
+      count: "[[[ return ['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'].filter((id) => !['off', 'unavailable', 'unknown'].includes(states[id]?.state)).length; ]]]"
     hold_action:
       action: open-popup
     popup:
-      - label: Turn off
-        icon: mdi:lightbulb-group-off-outline
-        tap_action:
-          action: perform-action
-          perform_action: light.turn_off
-          target:
-            entity_id:
-              - light.master_bedroom_all_lights
-              - light.bedroom_all_lights
-              - light.hobby_room_all_lights
-              - light.master_bathroom_all_lights
-              - light.walk_in_closet_all_lights
-              - light.hallway_all_lights
-  - label: Cameras
-    icon: mdi:cctv
-    selected_color: var(--state-binary_sensor-active-color)
-    selected: "[[[ return states['binary_sensor.doorbell_visitor']?.state === 'on'; ]]]"
-    tap_action:
-      action: navigate
-      navigation_path: '#popup_cameras'
-    hold_action:
-      action: navigate
-      navigation_path: '#popup_gate'
-  - label: Pets
+      - url: /lovelace/rooms-living-room
+        icon: mdi:sofa
+        label: Living Room
+      - url: /lovelace/rooms-master-bedroom
+        icon: mdi:bed-king-outline
+        label: Master Bedroom
+      - url: /lovelace/rooms-master-bathroom
+        icon: mdi:shower-head
+        label: Master Bathroom
+      - url: /lovelace/rooms-bedroom
+        icon: mdi:bed-outline
+        label: Bedroom
+      - url: /lovelace/rooms-hobby-room
+        icon: mdi:desk
+        label: Hobby Room
+      - url: /lovelace/rooms-walk-in-closet
+        icon: mdi:hanger
+        label: Walk-in Closet
+      - url: /lovelace/rooms-hallway
+        icon: mdi:coat-rack
+        label: Hallway
+      - url: /lovelace/rooms-carport
+        icon: mdi:garage-variant
+        label: Carport
+  - url: /lovelace/pets
+    label: Pets
     icon: mdi:cat
-    selected_color: var(--error-color)
-    selected: "[[[ return ['binary_sensor.neakasa_m1_waste_bucket_full', 'binary_sensor.neakasa_m1_waste_bucket_full_2', 'binary_sensor.xiaomi_iv02_f7b6_water_shortage_status', 'binary_sensor.xiaomi_iv02_0138_water_shortage_status'].some((id) => states[id]?.state === 'on'); ]]]"
     badge:
       show: "[[[ return ['binary_sensor.neakasa_m1_waste_bucket_full', 'binary_sensor.neakasa_m1_waste_bucket_full_2', 'binary_sensor.xiaomi_iv02_f7b6_water_shortage_status', 'binary_sensor.xiaomi_iv02_0138_water_shortage_status'].some((id) => states[id]?.state === 'on'); ]]]"
-    tap_action:
-      action: navigate
-      navigation_path: '#popup_pets'
-  - label: Favorites
-    icon: mdi:star
-    tap_action:
-      action: navigate
-      navigation_path: '#popup_favorites'
-  - label: Menu
+  - url: /lovelace/cameras
+    label: Cameras
+    icon: mdi:cctv
+    badge:
+      show: "[[[ return states['binary_sensor.doorbell_visitor']?.state === 'on'; ]]]"
+  - label: More
     icon: mdi:dots-horizontal
     tap_action:
       action: fire-dom-event
@@ -71,7 +69,7 @@ media_player:
       show: "[[[ return ['playing', 'paused'].includes(states['media_player.living_room_tv_2']?.state); ]]]"
       tap_action:
         action: navigate
-        navigation_path: '#popup_living_room'
+        navigation_path: /lovelace/rooms-living-room
 desktop:
   position: right
   min_width: 700

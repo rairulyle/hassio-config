@@ -1,3 +1,0 @@
-title: Origami
-views:
-  - !include /config/dashboards/origami/home.yaml

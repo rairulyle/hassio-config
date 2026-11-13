@@ -44,12 +44,19 @@ cards:
                   entity_id: script.feed_cat
                 confirmation:
                   text: Feed the cats a meal now?
+            - name: Lights
+              icon: mdi:lightbulb-group-outline
+              origami_tiles:
+                state: Every room
+              tap_action:
+                action: navigate
+                navigation_path: '#popup_lights'
             - entity: sensor.pedestrian_gate
               name: Gate
               icon: mdi:gate
               tap_action:
                 action: navigate
-                navigation_path: '#popup_gate'
+                navigation_path: /lovelace/gate
             - entity: binary_sensor.doorbell_visitor
               name: Cameras
               icon: mdi:cctv
@@ -57,7 +64,7 @@ cards:
                 state: 9 cameras
               tap_action:
                 action: navigate
-                navigation_path: '#popup_cameras'
+                navigation_path: /lovelace/cameras
       - type: custom:bubble-card
         card_type: separator
         name: Devices
@@ -102,13 +109,13 @@ cards:
               state_content: preset_mode
               tap_action:
                 action: navigate
-                navigation_path: '#popup_living_room'
+                navigation_path: /lovelace/rooms-living-room
             - entity: vacuum.hallway_robot_vacuum
               name: Vacuum
               icon: mdi:robot-vacuum
               tap_action:
                 action: navigate
-                navigation_path: '#popup_hallway'
+                navigation_path: /lovelace/rooms-hallway
             - entity: switch.desktop1_pc_wake_on_lan
               name: Skullpluggery PC
               icon: mdi:desktop-tower-monitor
@@ -143,14 +150,14 @@ cards:
                 state: ${state} at home
               tap_action:
                 action: navigate
-                navigation_path: '#popup_people'
+                navigation_path: /lovelace/people
             - name: Pets
               icon: mdi:cat
               origami_tiles:
                 state: Food, water, litter
               tap_action:
                 action: navigate
-                navigation_path: '#popup_pets'
+                navigation_path: /lovelace/pets
             - name: Map
               icon: mdi:map-outline
               tap_action:
@@ -162,14 +169,9 @@ cards:
                 state: Overview
               tap_action:
                 action: navigate
-                navigation_path: '#popup_server'
+                navigation_path: /lovelace/system
             - name: All devices
               icon: mdi:devices
               tap_action:
                 action: navigate
                 navigation_path: /all-devices
-            - name: Classic dashboard
-              icon: mdi:view-dashboard-outline
-              tap_action:
-                action: navigate
-                navigation_path: /lovelace/home

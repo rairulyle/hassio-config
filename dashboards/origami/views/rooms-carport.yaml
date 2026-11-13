@@ -1,0 +1,87 @@
+title: Carport
+path: rooms-carport
+icon: mdi:garage-variant
+theme: Origami
+type: sections
+max_columns: 1
+subview: true
+sections:
+  - type: grid
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+      - type: custom:bubble-card
+        card_type: separator
+        name: Carport
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+        grid_options:
+          columns: full
+          rows: auto
+      - type: vertical-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: sensor.carport_gate_status
+            name: Gate
+            icon: mdi:gate
+            modules:
+              - origami_base
+            origami_base:
+              group: true
+              tile: true
+            button_action:
+              tap_action:
+                action: more-info
+            sub_button:
+              main:
+                - icon: mdi:lock-open-variant-outline
+                  show_background: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: script.carport_gate
+                    data:
+                      operation: unlock
+                    confirmation:
+                      text: Unlock the carport gate?
+                - icon: mdi:lock-outline
+                  show_background: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: script.carport_gate
+                    data:
+                      operation: lock
+            state_content: state
+            rows: 1.375
+          - type: custom:bubble-card
+            card_type: separator
+            name: Camera
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+          - type: picture-entity
+            entity: camera.carport_camera
+            camera_view: auto
+            show_name: false
+            show_state: false
+            tap_action:
+              action: more-info
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_button
+            origami_button:
+              padding: 0 0 100px 0
+            sub_button:
+              main: []
+              bottom: []
+        grid_options:
+          columns: full
+          rows: auto
+      - !include /config/dashboards/origami/cards/navbar.yaml

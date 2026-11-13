@@ -36,12 +36,6 @@ lovelace:
       title: Home
       icon: mdi:view-dashboard
       show_in_sidebar: true
-    dashboard-origami:
-      mode: yaml
-      filename: dashboards/origami/dashboard.yaml
-      title: Origami
-      icon: mdi:home-variant-outline
-      show_in_sidebar: true
 
 mqtt: !include mqtt.yaml
 

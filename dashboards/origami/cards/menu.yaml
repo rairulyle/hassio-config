@@ -4,16 +4,16 @@ position: top
 layout: grid
 all_users: true
 buttons:
-  - name: Settings
-    icon: mdi:cog-outline
+  - name: People
+    icon: mdi:account-multiple-outline
     tap_action:
       action: navigate
-      navigation_path: /config/dashboard
-  - name: Autom.
-    icon: mdi:robot-outline
+      navigation_path: /lovelace/people
+  - name: Gate
+    icon: mdi:gate
     tap_action:
       action: navigate
-      navigation_path: /config/automation/dashboard
+      navigation_path: /lovelace/gate
   - name: Menu
     icon: mdi:menu
     special: sidebar
@@ -27,41 +27,19 @@ cards:
   entity: sensor.system_monitor_last_boot
   icon: mdi:server
   name: >-
-    {%- set c = states('sensor.system_monitor_processor_use') | float(-1) -%}
-    {%- set r = states('sensor.system_monitor_memory_usage') | float(-1) -%}
-    {%- set s = states('sensor.system_monitor_disk_usage') | float(-1) -%}
-    {%- set b = as_timestamp(states('sensor.backup_last_successful_automatic_backup'), default=none) -%}
-    {%- set a = (now().timestamp() - b) if b is not none else 0 -%}
-    {%- set u = states.update | selectattr('state', 'eq', 'on') | list | count -%}
-    {%- if s > 90 -%}Disk almost full
-    {%- elif r > 95 -%}Memory low
-    {%- elif c > 95 -%}CPU high
-    {%- elif a > 259200 -%}Backup due
-    {%- elif s > 80 -%}Disk almost full
-    {%- elif r > 85 -%}Memory low
-    {%- elif c > 80 -%}CPU high
-    {%- elif c < 0 and r < 0 and s < 0 -%}No data
-    {%- elif u > 0 -%}{{ u }} {{ 'update' if u == 1 else 'updates' }}
-    {%- else -%}All good
-    {%- endif -%}
+    {%- set c = states('sensor.system_monitor_processor_use') | float(-1) -%} {%- set r = states('sensor.system_monitor_memory_usage') | float(-1) -%} {%- set s = states('sensor.system_monitor_disk_usage') | float(-1) -%} {%- set b = as_timestamp(states('sensor.backup_last_successful_automatic_backup'), default=none) -%} {%- set a = (now().timestamp() - b) if b is not none else 0 -%} {%- set u = states.update | selectattr('state', 'eq', 'on') | list | count -%} {%- if s > 90 -%}Disk almost full {%- elif r > 95 -%}Memory low {%- elif c > 95 -%}CPU high {%- elif a > 259200 -%}Backup due {%- elif s > 80 -%}Disk almost full {%- elif r > 85 -%}Memory low {%- elif c > 80 -%}CPU high {%- elif c < 0 and r < 0 and s < 0 -%}No data {%- elif u > 0 -%}{{ u }} {{ 'update' if u == 1 else 'updates' }} {%- else -%}All good {%- endif -%}
   state_content: >-
-    {%- set n = as_timestamp(states('sensor.system_monitor_last_boot'), default=none) -%}
-    {%- set d = [(now().timestamp() - n) | int, 0] | max if n is not none else -1 -%}
-    {%- if d < 0 -%}Uptime unknown
-    {%- elif d >= 86400 -%}Up {{ d // 86400 }} {{ 'day' if d < 172800 else 'days' }}
-    {%- elif d >= 3600 -%}Up {{ d // 3600 }} {{ 'hour' if d < 7200 else 'hours' }}
-    {%- else -%}Up {{ [d // 60, 1] | max }} {{ 'minute' if d < 120 else 'minutes' }}
-    {%- endif -%}
+    {%- set n = as_timestamp(states('sensor.system_monitor_last_boot'), default=none) -%} {%- set d = [(now().timestamp() - n) | int, 0] | max if n is not none else -1 -%} {%- if d < 0 -%}Uptime unknown {%- elif d >= 86400 -%}Up {{ d // 86400 }} {{ 'day' if d < 172800 else 'days' }} {%- elif d >= 3600 -%}Up {{ d // 3600 }} {{ 'hour' if d < 7200 else 'hours' }} {%- else -%}Up {{ [d // 60, 1] | max }} {{ 'minute' if d < 120 else 'minutes' }} {%- endif -%}
   scrolling_effect: false
   modules:
     - origami_base
   tap_action:
     action: navigate
-    navigation_path: '#popup_server'
+    navigation_path: /lovelace/system
   button_action:
     tap_action:
       action: navigate
-      navigation_path: '#popup_server'
+      navigation_path: /lovelace/system
   sub_button:
     main:
       - entity: sensor.system_monitor_processor_use

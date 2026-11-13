@@ -1,0 +1,126 @@
+title: Walk-in Closet
+path: rooms-walk-in-closet
+icon: mdi:hanger
+theme: Origami
+type: sections
+max_columns: 1
+subview: true
+sections:
+  - type: grid
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+      - type: custom:bubble-card
+        card_type: separator
+        name: Walk-in Closet
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+        grid_options:
+          columns: full
+          rows: auto
+      - type: vertical-stack
+        cards:
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+                  icon_size: var(--icon-size-s)
+                sub_button:
+                  main:
+                    - entity: light.walk_in_closet_all_lights
+                      show_icon: false
+                      show_name: true
+                      show_background: false
+                      origami_header:
+                        name: >-
+                          ${(ids => (n => n ? n + ' of ' + ids.length + ' on' : 'All off')(ids.filter((id) => states(id) === 'on').length))(['light.walk_in_closet_left_light', 'light.walk_in_closet_right_light'])}
+                      tap_action:
+                        action: more-info
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: light.walk_in_closet_all_lights
+                name: All
+                icon: mdi:lightbulb-multiple
+                modules:
+                  - origami_base
+                button_action:
+                  tap_action:
+                    action: more-info
+                sub_button:
+                  bottom_layout: rows
+                  main:
+                    - icon: mdi:power
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                  bottom:
+                    - name: All lamps
+                      group:
+                        - sub_button_type: slider
+                          always_visible: true
+                state_content: state
+                rows: auto
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_slider
+                sub_button:
+                  main: []
+                  bottom:
+                    - entity: light.walk_in_closet_left_light
+                      name: Left
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+                    - entity: light.walk_in_closet_right_light
+                      name: Right
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_tiles
+                origami_tiles:
+                  layout: list
+                  slim: true
+                  dividers: true
+                  pending: true
+                sub_button:
+                  main: []
+                  bottom:
+                    - entity: switch.walk_in_closet_adaptive_lighting
+                      name: Adaptive lighting
+                      icon: mdi:theme-light-dark
+                      tap_action:
+                        action: toggle
+                    - entity: switch.walk_in_closet_adaptive_lighting_sleep_mode
+                      name: Sleep mode
+                      icon: mdi:power-sleep
+                      tap_action:
+                        action: toggle
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_button
+            origami_button:
+              padding: 0 0 100px 0
+            sub_button:
+              main: []
+              bottom: []
+        grid_options:
+          columns: full
+          rows: auto
+      - !include /config/dashboards/origami/cards/navbar.yaml

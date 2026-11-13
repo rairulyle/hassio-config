@@ -27,7 +27,7 @@ sub_button:
           text: Feed the cats a meal now?
       hold_action:
         action: navigate
-        navigation_path: '#popup_pets'
+        navigation_path: /lovelace/pets
     - name: Gate
       entity: sensor.pedestrian_gate
       icon: mdi:gate
@@ -38,7 +38,7 @@ sub_button:
           open: var(--state-lock-open-color)
       tap_action:
         action: navigate
-        navigation_path: '#popup_gate'
+        navigation_path: /lovelace/gate
       hold_action:
         action: more-info
     - name: Master bedroom
@@ -57,7 +57,7 @@ sub_button:
             - unknown
       tap_action:
         action: navigate
-        navigation_path: '#popup_master_bedroom'
+        navigation_path: /lovelace/rooms-master-bedroom
       hold_action:
         action: more-info
     - name: Bedroom
@@ -76,7 +76,7 @@ sub_button:
             - unknown
       tap_action:
         action: navigate
-        navigation_path: '#popup_bedroom'
+        navigation_path: /lovelace/rooms-bedroom
       hold_action:
         action: more-info
     - name: Hobby room
@@ -95,7 +95,7 @@ sub_button:
             - unknown
       tap_action:
         action: navigate
-        navigation_path: '#popup_hobby_room'
+        navigation_path: /lovelace/rooms-hobby-room
       hold_action:
         action: more-info
     - name: Bedroom fan
@@ -132,7 +132,7 @@ sub_button:
         state: ${format('sensor.zhimi_vb4_00ae_pm25_density')}
       tap_action:
         action: navigate
-        navigation_path: '#popup_living_room'
+        navigation_path: /lovelace/rooms-living-room
       hold_action:
         action: more-info
     - name: Vacuum
@@ -166,7 +166,7 @@ sub_button:
           state: 'on'
       tap_action:
         action: navigate
-        navigation_path: '#popup_pets'
+        navigation_path: /lovelace/pets
     - name: Litter box
       entity: binary_sensor.neakasa_m1_waste_bucket_full_2
       icon: mdi:delete-alert-outline
@@ -181,4 +181,4 @@ sub_button:
           state: 'on'
       tap_action:
         action: navigate
-        navigation_path: '#popup_pets'
+        navigation_path: /lovelace/pets

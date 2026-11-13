@@ -116,34 +116,34 @@ cards:
               icon: mdi:bed-king-outline
               tap_action:
                 action: navigate
-                navigation_path: '#popup_master_bedroom'
+                navigation_path: /lovelace/rooms-master-bedroom
             - entity: light.bedroom_all_lights
               name: Bedroom
               icon: mdi:bed-outline
               tap_action:
                 action: navigate
-                navigation_path: '#popup_bedroom'
+                navigation_path: /lovelace/rooms-bedroom
             - entity: light.hobby_room_all_lights
               name: Hobby room
               icon: mdi:desk
               tap_action:
                 action: navigate
-                navigation_path: '#popup_hobby_room'
+                navigation_path: /lovelace/rooms-hobby-room
             - entity: light.master_bathroom_all_lights
               name: Bathroom
               icon: mdi:shower-head
               tap_action:
                 action: navigate
-                navigation_path: '#popup_master_bathroom'
+                navigation_path: /lovelace/rooms-master-bathroom
             - entity: light.walk_in_closet_all_lights
               name: Closet
               icon: mdi:hanger
               tap_action:
                 action: navigate
-                navigation_path: '#popup_walk_in_closet'
+                navigation_path: /lovelace/rooms-walk-in-closet
             - entity: light.hallway_all_lights
               name: Hallway
               icon: mdi:stairs
               tap_action:
                 action: navigate
-                navigation_path: '#popup_hallway'
+                navigation_path: /lovelace/rooms-hallway

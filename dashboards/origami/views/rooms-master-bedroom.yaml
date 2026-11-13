@@ -1,0 +1,450 @@
+title: Master Bedroom
+path: rooms-master-bedroom
+icon: mdi:bed-king-outline
+theme: Origami
+type: sections
+max_columns: 1
+subview: true
+sections:
+  - type: grid
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+      - type: custom:bubble-card
+        card_type: separator
+        name: Master Bedroom
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+        grid_options:
+          columns: full
+          rows: auto
+      - type: vertical-stack
+        cards:
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+                  icon_size: var(--icon-size-s)
+                sub_button:
+                  main:
+                    - entity: light.master_bedroom_all_lights
+                      show_icon: false
+                      show_name: true
+                      show_background: false
+                      origami_header:
+                        name: >-
+                          ${(ids => (n => n ? n + ' of ' + ids.length + ' on' : 'All off')(ids.filter((id) => states(id) === 'on').length))(['light.master_bedroom_main_left_light', 'light.master_bedroom_main_center_light', 'light.master_bedroom_main_right_light', 'light.master_bedroom_window_light'])}
+                      tap_action:
+                        action: more-info
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: light.master_bedroom_all_lights
+                name: All
+                icon: mdi:lightbulb-multiple
+                modules:
+                  - origami_base
+                button_action:
+                  tap_action:
+                    action: more-info
+                sub_button:
+                  bottom_layout: rows
+                  main:
+                    - icon: mdi:power
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                  bottom:
+                    - name: All lamps
+                      group:
+                        - sub_button_type: slider
+                          always_visible: true
+                state_content: state
+                rows: auto
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_slider
+                sub_button:
+                  main: []
+                  bottom:
+                    - entity: light.master_bedroom_main_left_light
+                      name: Main left
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+                    - entity: light.master_bedroom_main_center_light
+                      name: Main center
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+                    - entity: light.master_bedroom_main_right_light
+                      name: Main right
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+                    - entity: light.master_bedroom_window_light
+                      name: Window
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_tiles
+                origami_tiles:
+                  layout: list
+                  slim: true
+                  dividers: true
+                  pending: true
+                sub_button:
+                  main: []
+                  bottom:
+                    - entity: switch.master_bedroom_adaptive_lighting
+                      name: Adaptive lighting
+                      icon: mdi:theme-light-dark
+                      tap_action:
+                        action: toggle
+                    - entity: switch.master_bedroom_adaptive_lighting_sleep_mode
+                      name: Sleep mode
+                      icon: mdi:power-sleep
+                      tap_action:
+                        action: toggle
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Climate
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+                  icon_size: var(--icon-size-2xs)
+                sub_button:
+                  main:
+                    - entity: sensor.master_bedroom_climate_sensor_temperature
+                      icon: mdi:circle
+                      show_state: true
+                      show_background: false
+                      origami_header:
+                        name: ${num(state, 1)}° / ${num(states('sensor.master_bedroom_climate_sensor_humidity'), 0, '%')}
+                        color: >-
+                          ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'], [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'], [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'], [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: climate.master_bedroom_aircon
+                name: Aircon
+                icon: mdi:air-conditioner
+                modules:
+                  - origami_base
+                  - origami_climate
+                origami_base:
+                  group: true
+                  tile: true
+                origami_climate:
+                  icons:
+                    'off': mdi:air-conditioner
+                button_action:
+                  tap_action:
+                    action: more-info
+                sub_button:
+                  main:
+                    - icon: mdi:minus
+                      show_background: true
+                      tap_action:
+                        action: perform-action
+                        perform_action: script.thermostat_step
+                        data:
+                          thermostat: climate.master_bedroom_aircon
+                          step: -1
+                    - entity: climate.master_bedroom_aircon
+                      css_class: readout
+                      show_icon: false
+                      show_name: false
+                      show_background: false
+                      state_content: temperature
+                    - icon: mdi:plus
+                      show_background: true
+                      tap_action:
+                        action: perform-action
+                        perform_action: script.thermostat_step
+                        data:
+                          thermostat: climate.master_bedroom_aircon
+                          step: 1
+                rows: 1.375
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_button
+                origami_button:
+                  segmented: true
+                  label_size: normal
+                sub_button:
+                  main: []
+                  bottom:
+                    - name: Mode
+                      group:
+                        - entity: climate.master_bedroom_aircon
+                          name: Off
+                          show_name: true
+                          show_icon: false
+                          origami_button:
+                            'on': ${state === 'off'}
+                          tap_action:
+                            action: perform-action
+                            perform_action: climate.set_hvac_mode
+                            target:
+                              entity_id: climate.master_bedroom_aircon
+                            data:
+                              hvac_mode: off
+                        - entity: climate.master_bedroom_aircon
+                          name: Cool
+                          show_name: true
+                          show_icon: false
+                          origami_button:
+                            'on': ${state === 'cool'}
+                          tap_action:
+                            action: perform-action
+                            perform_action: climate.set_hvac_mode
+                            target:
+                              entity_id: climate.master_bedroom_aircon
+                            data:
+                              hvac_mode: cool
+                        - entity: climate.master_bedroom_aircon
+                          name: Dry
+                          show_name: true
+                          show_icon: false
+                          origami_button:
+                            'on': ${state === 'dry'}
+                          tap_action:
+                            action: perform-action
+                            perform_action: climate.set_hvac_mode
+                            target:
+                              entity_id: climate.master_bedroom_aircon
+                            data:
+                              hvac_mode: dry
+                        - entity: climate.master_bedroom_aircon
+                          name: Fan
+                          show_name: true
+                          show_icon: false
+                          origami_button:
+                            'on': ${state === 'fan_only'}
+                          tap_action:
+                            action: perform-action
+                            perform_action: climate.set_hvac_mode
+                            target:
+                              entity_id: climate.master_bedroom_aircon
+                            data:
+                              hvac_mode: fan_only
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: fan.dmaker_p15_03db_fan
+                    state_not:
+                      - unavailable
+                      - unknown
+                card:
+                  type: custom:bubble-card
+                  card_type: button
+                  button_type: switch
+                  entity: fan.dmaker_p15_03db_fan
+                  name: Fan
+                  icon: mdi:fan
+                  modules:
+                    - origami_base
+                    - origami_fan
+                  origami_base:
+                    group: true
+                    tile: true
+                  tap_action:
+                    action: navigate
+                    navigation_path: '#popup_fan_master_bedroom'
+                  button_action:
+                    tap_action:
+                      action: navigate
+                      navigation_path: '#popup_fan_master_bedroom'
+                  sub_button:
+                    main:
+                      - icon: mdi:power
+                        show_background: true
+                        tap_action:
+                          action: toggle
+                      - name: '1'
+                        show_icon: false
+                        show_name: true
+                        show_background: false
+                        tap_action:
+                          action: perform-action
+                          perform_action: fan.set_percentage
+                          target:
+                            entity_id: fan.dmaker_p15_03db_fan
+                          data:
+                            percentage: 25
+                      - name: '2'
+                        show_icon: false
+                        show_name: true
+                        show_background: false
+                        tap_action:
+                          action: perform-action
+                          perform_action: fan.set_percentage
+                          target:
+                            entity_id: fan.dmaker_p15_03db_fan
+                          data:
+                            percentage: 50
+                      - name: '3'
+                        show_icon: false
+                        show_name: true
+                        show_background: false
+                        tap_action:
+                          action: perform-action
+                          perform_action: fan.set_percentage
+                          target:
+                            entity_id: fan.dmaker_p15_03db_fan
+                          data:
+                            percentage: 75
+                      - name: '4'
+                        show_icon: false
+                        show_name: true
+                        show_background: false
+                        tap_action:
+                          action: perform-action
+                          perform_action: fan.set_percentage
+                          target:
+                            entity_id: fan.dmaker_p15_03db_fan
+                          data:
+                            percentage: 100
+                  state_content:
+                    - state
+                    - percentage
+                  rows: 1.375
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Room
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: cover.master_bedroom_blinds
+                name: Blinds
+                icon: mdi:blinds-horizontal
+                modules:
+                  - origami_base
+                origami_base:
+                  group: true
+                  tile: true
+                button_action:
+                  tap_action:
+                    action: more-info
+                sub_button:
+                  main:
+                    - icon: mdi:arrow-up
+                      show_background: true
+                      tap_action:
+                        action: perform-action
+                        perform_action: cover.open_cover
+                        target:
+                          entity_id: cover.master_bedroom_blinds
+                    - icon: mdi:blinds-horizontal
+                      show_background: true
+                      tap_action:
+                        action: perform-action
+                        perform_action: script.blinds_sheer
+                        data:
+                          blinds: cover.master_bedroom_blinds
+                    - icon: mdi:arrow-down
+                      show_background: true
+                      tap_action:
+                        action: perform-action
+                        perform_action: cover.close_cover
+                        target:
+                          entity_id: cover.master_bedroom_blinds
+                state_content:
+                  - state
+                  - current_position
+                rows: 1.375
+              - type: custom:bubble-card
+                card_type: button
+                button_type: state
+                entity: lock.master_bedroom_door
+                name: Door
+                icon: mdi:door-closed-lock
+                modules:
+                  - origami_base
+                origami_base:
+                  group: true
+                  tile: true
+                button_action:
+                  tap_action:
+                    action: more-info
+                sub_button:
+                  main:
+                    - icon: mdi:lock-open-variant-outline
+                      show_background: true
+                      origami_base:
+                        hidden: ${state !== 'locked'}
+                      tap_action:
+                        action: perform-action
+                        perform_action: lock.unlock
+                        target:
+                          entity_id: lock.master_bedroom_door
+                        confirmation:
+                          text: Unlock the master bedroom door?
+                    - icon: mdi:lock-outline
+                      show_background: true
+                      origami_base:
+                        hidden: ${state === 'locked'}
+                      tap_action:
+                        action: perform-action
+                        perform_action: lock.lock
+                        target:
+                          entity_id: lock.master_bedroom_door
+                state_content: state
+                rows: 1.375
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_button
+            origami_button:
+              background: false
+              align: center
+              muted: true
+              icon_size: var(--icon-size-xs)
+              padding: var(--ha-space-6) 0 100px 0
+            sub_button:
+              main: []
+              bottom:
+                - name: Everything off
+                  icon: mdi:power
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: homeassistant.turn_off
+                    target:
+                      entity_id:
+                        - light.master_bedroom_all_lights
+                        - fan.dmaker_p15_03db_fan
+        grid_options:
+          columns: full
+          rows: auto
+      - !include /config/dashboards/origami/cards/navbar.yaml
+      - !include /config/dashboards/origami/popups/fan_master_bedroom.yaml

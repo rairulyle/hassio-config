@@ -1,0 +1,17 @@
+title: Rooms
+path: rooms
+icon: mdi:view-grid
+theme: Origami
+type: sections
+max_columns: 1
+subview: true
+sections:
+  - type: grid
+    column_span: 1
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+  - !include /config/dashboards/origami/cards/rooms_all_section.yaml
+  - type: grid
+    column_span: 1
+    cards:
+      - !include /config/dashboards/origami/cards/navbar.yaml

@@ -1,0 +1,190 @@
+title: Master Bathroom
+path: rooms-master-bathroom
+icon: mdi:shower-head
+theme: Origami
+type: sections
+max_columns: 1
+subview: true
+sections:
+  - type: grid
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+      - type: custom:bubble-card
+        card_type: separator
+        name: Master Bathroom
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+        grid_options:
+          columns: full
+          rows: auto
+      - type: vertical-stack
+        cards:
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+                  icon_size: var(--icon-size-s)
+                sub_button:
+                  main:
+                    - entity: light.master_bathroom_all_lights
+                      show_icon: false
+                      show_name: true
+                      show_background: false
+                      origami_header:
+                        name: >-
+                          ${(ids => (n => n ? n + ' of ' + ids.length + ' on' : 'All off')(ids.filter((id) => states(id) === 'on').length))(['light.master_bathroom_shower_light', 'light.master_bathroom_door_light'])}
+                      tap_action:
+                        action: more-info
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: light.master_bathroom_all_lights
+                name: All
+                icon: mdi:lightbulb-multiple
+                modules:
+                  - origami_base
+                button_action:
+                  tap_action:
+                    action: more-info
+                sub_button:
+                  bottom_layout: rows
+                  main:
+                    - icon: mdi:power
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                  bottom:
+                    - name: All lamps
+                      group:
+                        - sub_button_type: slider
+                          always_visible: true
+                state_content: state
+                rows: auto
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_slider
+                sub_button:
+                  main: []
+                  bottom:
+                    - entity: light.master_bathroom_shower_light
+                      name: Shower
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+                    - entity: light.master_bathroom_door_light
+                      name: Door
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_tiles
+                origami_tiles:
+                  layout: list
+                  slim: true
+                  dividers: true
+                  pending: true
+                sub_button:
+                  main: []
+                  bottom:
+                    - entity: switch.master_bathroom_adaptive_lighting
+                      name: Adaptive lighting
+                      icon: mdi:theme-light-dark
+                      tap_action:
+                        action: toggle
+                    - entity: switch.master_bathroom_adaptive_lighting_sleep_mode
+                      name: Sleep mode
+                      icon: mdi:power-sleep
+                      tap_action:
+                        action: toggle
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Air
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: switch.master_bathroom_exhaust_fan
+                name: Exhaust fan
+                icon: mdi:fan
+                modules:
+                  - origami_base
+                origami_base:
+                  compact: true
+                  toggle: true
+                  tile: true
+                  join: first
+                sub_button:
+                  main:
+                    - icon: mdi:circle
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                rows: 1
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: automation.master_bathroom_run_the_exhaust_fan_with_the_lights
+                name: Runs with the lights
+                icon: mdi:fan-auto
+                modules:
+                  - origami_base
+                origami_base:
+                  compact: true
+                  toggle: true
+                  tile: true
+                  join: last
+                sub_button:
+                  main:
+                    - icon: mdi:circle
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                rows: 1
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_button
+            origami_button:
+              background: false
+              align: center
+              muted: true
+              icon_size: var(--icon-size-xs)
+              padding: var(--ha-space-6) 0 100px 0
+            sub_button:
+              main: []
+              bottom:
+                - name: Everything off
+                  icon: mdi:power
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: homeassistant.turn_off
+                    target:
+                      entity_id:
+                        - light.master_bathroom_all_lights
+                        - switch.master_bathroom_exhaust_fan
+        grid_options:
+          columns: full
+          rows: auto
+      - !include /config/dashboards/origami/cards/navbar.yaml

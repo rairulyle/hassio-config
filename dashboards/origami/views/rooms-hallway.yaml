@@ -1,0 +1,241 @@
+title: Hallway
+path: rooms-hallway
+icon: mdi:coat-rack
+theme: Origami
+type: sections
+max_columns: 1
+subview: true
+sections:
+  - type: grid
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+      - type: custom:bubble-card
+        card_type: separator
+        name: Hallway
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+        grid_options:
+          columns: full
+          rows: auto
+      - type: vertical-stack
+        cards:
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Lights
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+                  icon_size: var(--icon-size-s)
+                sub_button:
+                  main:
+                    - entity: light.hallway_all_lights
+                      show_icon: false
+                      show_name: true
+                      show_background: false
+                      origami_header:
+                        name: >-
+                          ${(ids => (n => n ? n + ' of ' + ids.length + ' on' : 'All off')(ids.filter((id) => states(id) === 'on').length))(['light.hallway_hobby_room_light', 'light.hallway_bedroom_light', 'light.hallway_stairs_light'])}
+                      tap_action:
+                        action: more-info
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: light.hallway_all_lights
+                name: All
+                icon: mdi:lightbulb-multiple
+                modules:
+                  - origami_base
+                button_action:
+                  tap_action:
+                    action: more-info
+                sub_button:
+                  bottom_layout: rows
+                  main:
+                    - icon: mdi:power
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                  bottom:
+                    - name: All lamps
+                      group:
+                        - sub_button_type: slider
+                          always_visible: true
+                state_content: state
+                rows: auto
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_slider
+                sub_button:
+                  main: []
+                  bottom:
+                    - entity: light.hallway_hobby_room_light
+                      name: Hobby room side
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+                    - entity: light.hallway_bedroom_light
+                      name: Bedroom side
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+                    - entity: light.hallway_stairs_light
+                      name: Stairs
+                      sub_button_type: slider
+                      always_visible: true
+                      allow_light_slider_to_0: true
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_tiles
+                origami_tiles:
+                  layout: list
+                  slim: true
+                  dividers: true
+                  pending: true
+                sub_button:
+                  main: []
+                  bottom:
+                    - entity: switch.hallway_adaptive_lighting
+                      name: Adaptive lighting
+                      icon: mdi:theme-light-dark
+                      tap_action:
+                        action: toggle
+                    - entity: switch.hallway_adaptive_lighting_sleep_mode
+                      name: Sleep mode
+                      icon: mdi:power-sleep
+                      tap_action:
+                        action: toggle
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Devices
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: switch.hallway_socket
+                name: Socket
+                icon: mdi:power-socket
+                modules:
+                  - origami_base
+                origami_base:
+                  compact: true
+                  toggle: true
+                  tile: true
+                sub_button:
+                  main:
+                    - icon: mdi:circle
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                rows: 1
+              - type: conditional
+                conditions:
+                  - condition: state
+                    entity: vacuum.hallway_robot_vacuum
+                    state_not:
+                      - unavailable
+                      - unknown
+                card:
+                  type: custom:bubble-card
+                  card_type: button
+                  button_type: state
+                  entity: vacuum.hallway_robot_vacuum
+                  name: Vacuum
+                  icon: mdi:robot-vacuum
+                  modules:
+                    - origami_base
+                  origami_base:
+                    group: true
+                    tile: true
+                  button_action:
+                    tap_action:
+                      action: more-info
+                  sub_button:
+                    main:
+                      - icon: mdi:play
+                        show_background: true
+                        origami_base:
+                          hidden: ${state === 'cleaning'}
+                        tap_action:
+                          action: perform-action
+                          perform_action: vacuum.start
+                          target:
+                            entity_id: vacuum.hallway_robot_vacuum
+                      - icon: mdi:pause
+                        show_background: true
+                        origami_base:
+                          hidden: ${state !== 'cleaning'}
+                        tap_action:
+                          action: perform-action
+                          perform_action: vacuum.pause
+                          target:
+                            entity_id: vacuum.hallway_robot_vacuum
+                      - icon: mdi:home-import-outline
+                        show_background: true
+                        tap_action:
+                          action: perform-action
+                          perform_action: vacuum.return_to_base
+                          target:
+                            entity_id: vacuum.hallway_robot_vacuum
+                  state_content: state
+                  rows: 1.375
+          - type: vertical-stack
+            cards:
+              - type: custom:bubble-card
+                card_type: separator
+                name: Camera
+                modules:
+                  - origami_base
+                  - origami_header
+                origami_header:
+                  weight: medium
+              - type: picture-entity
+                entity: camera.hallway_camera
+                camera_view: auto
+                show_name: false
+                show_state: false
+                tap_action:
+                  action: more-info
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_button
+            origami_button:
+              background: false
+              align: center
+              muted: true
+              icon_size: var(--icon-size-xs)
+              padding: var(--ha-space-6) 0 100px 0
+            sub_button:
+              main: []
+              bottom:
+                - name: Everything off
+                  icon: mdi:power
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: homeassistant.turn_off
+                    target:
+                      entity_id:
+                        - light.hallway_all_lights
+        grid_options:
+          columns: full
+          rows: auto
+      - !include /config/dashboards/origami/cards/navbar.yaml
