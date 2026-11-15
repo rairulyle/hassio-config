@@ -16,26 +16,6 @@ modules:
   - origami_popup
 origami_popup:
   gap: var(--ha-space-5)
-  mini_popups:
-    lamps:
-      - type: custom:bubble-card
-        card_type: sub-buttons
-        modules:
-          - origami_base
-          - origami_slider
-        sub_button:
-          main: []
-          bottom:
-            - entity: light.walk_in_closet_left_light
-              name: Left
-              sub_button_type: slider
-              always_visible: true
-              allow_light_slider_to_0: true
-            - entity: light.walk_in_closet_right_light
-              name: Right
-              sub_button_type: slider
-              always_visible: true
-              allow_light_slider_to_0: true
 sub_button:
   main: []
   bottom: []
@@ -71,12 +51,35 @@ cards:
               group:
                 - sub_button_type: slider
                   always_visible: true
-                - icon: mdi:chevron-down
-                  fill_width: false
-                  show_background: true
-                  tap_action:
-                    action: fire-dom-event
-                    mini_popup: lamps
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          sign: switch
+        sub_button:
+          main: []
+          bottom:
+            - entity: light.walk_in_closet_left_light
+              name: Left
+              icon: mdi:lightbulb-outline
+              origami_tiles:
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+            - entity: light.walk_in_closet_right_light
+              name: Right
+              icon: mdi:lightbulb-outline
+              origami_tiles:
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
       - type: custom:bubble-card
         card_type: sub-buttons
         modules:
