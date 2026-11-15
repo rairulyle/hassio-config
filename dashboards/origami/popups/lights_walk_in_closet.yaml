@@ -1,0 +1,113 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#lights_walk_in_closet'
+name: Lights
+show_header: true
+close_by_clicking_outside: true
+scrolling_effect: false
+margin: 7px
+margin_top_mobile: 22px
+margin_top_desktop: 30%
+button_type: name
+show_icon: false
+with_bottom_offset: true
+modules:
+  - origami_base
+  - origami_popup
+origami_popup:
+  gap: var(--ha-space-5)
+  mini_popups:
+    lamps:
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_slider
+        sub_button:
+          main: []
+          bottom:
+            - entity: light.walk_in_closet_left_light
+              name: Left
+              sub_button_type: slider
+              always_visible: true
+              allow_light_slider_to_0: true
+            - entity: light.walk_in_closet_right_light
+              name: Right
+              sub_button_type: slider
+              always_visible: true
+              allow_light_slider_to_0: true
+sub_button:
+  main: []
+  bottom: []
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: light.walk_in_closet_all_lights
+        name: >-
+          {%- set lamps = ['light.walk_in_closet_left_light', 'light.walk_in_closet_right_light'] -%} {%- set n = lamps | select('is_state', 'on') | list | count -%} {{ 'Lights Off' if n == 0 else n ~ ' of ' ~ lamps | count ~ ' On' }}
+        show_icon: false
+        state_content: >-
+          {%- set t = states.light.walk_in_closet_all_lights.last_changed | as_local -%} {{ 'Since ' ~ t.strftime('%H:%M' if t.date() == now().date() else '%b %-d') }}
+        modules:
+          - origami_base
+        origami_base:
+          large: true
+        button_action:
+          tap_action:
+            action: none
+        rows: auto
+        sub_button:
+          bottom_layout: rows
+          main:
+            - icon: mdi:power
+              show_background: true
+              tap_action:
+                action: toggle
+          bottom:
+            - name: All Lamps
+              group:
+                - sub_button_type: slider
+                  always_visible: true
+                - icon: mdi:chevron-down
+                  fill_width: false
+                  show_background: true
+                  tap_action:
+                    action: fire-dom-event
+                    mini_popup: lamps
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_button
+        origami_base:
+          frameless: true
+        origami_button:
+          scroll: true
+        sub_button:
+          main: []
+          bottom:
+            - name: Modes
+              group:
+                - entity: switch.walk_in_closet_adaptive_lighting
+                  name: Adaptive
+                  icon: mdi:theme-light-dark
+                  show_name: true
+                  content_layout: icon-top
+                  origami_button:
+                    field: 'linear-gradient(135deg, #f3e6cc, #e6c68a 50%, #a9c0cc)'
+                    label: "${states('switch.walk_in_closet_adaptive_lighting') === 'on' ? 'On' : 'Off'}"
+                  tap_action:
+                    action: toggle
+                - entity: switch.walk_in_closet_adaptive_lighting_sleep_mode
+                  name: Sleep
+                  icon: mdi:power-sleep
+                  show_name: true
+                  content_layout: icon-top
+                  origami_button:
+                    field: 'linear-gradient(135deg, #353a4e, #606883 55%, #8f6a55)'
+                    label: "${states('switch.walk_in_closet_adaptive_lighting_sleep_mode') === 'on' ? 'On' : 'Off'}"
+                  tap_action:
+                    action: toggle

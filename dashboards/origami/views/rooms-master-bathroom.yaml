@@ -54,14 +54,11 @@ sections:
                   - origami_base
                 button_action:
                   tap_action:
-                    action: more-info
+                    action: navigate
+                    navigation_path: '#lights_master_bathroom'
                 sub_button:
                   bottom_layout: rows
                   main:
-                    - icon: mdi:palette-outline
-                      tap_action:
-                        action: navigate
-                        navigation_path: '#lighting_master_bathroom'
                     - icon: mdi:power
                       show_background: true
                       tap_action:
@@ -76,7 +73,7 @@ sections:
                           show_background: true
                           tap_action:
                             action: navigate
-                            navigation_path: '#lamps_master_bathroom'
+                            navigation_path: '#lights_master_bathroom'
                 state_content: state
                 rows: auto
           - type: vertical-stack
@@ -159,5 +156,4 @@ sections:
       - !include /config/dashboards/origami/cards/navbar.yaml
       - !include /config/dashboards/origami/popups/favorites.yaml
       - !include /config/dashboards/origami/popups/lights.yaml
-      - !include /config/dashboards/origami/popups/lamps_master_bathroom.yaml
-      - !include /config/dashboards/origami/popups/lighting_master_bathroom.yaml
+      - !include /config/dashboards/origami/popups/lights_master_bathroom.yaml

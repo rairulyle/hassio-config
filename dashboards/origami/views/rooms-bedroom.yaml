@@ -54,14 +54,11 @@ sections:
                   - origami_base
                 button_action:
                   tap_action:
-                    action: more-info
+                    action: navigate
+                    navigation_path: '#lights_bedroom'
                 sub_button:
                   bottom_layout: rows
                   main:
-                    - icon: mdi:palette-outline
-                      tap_action:
-                        action: navigate
-                        navigation_path: '#lighting_bedroom'
                     - icon: mdi:power
                       show_background: true
                       tap_action:
@@ -76,7 +73,7 @@ sections:
                           show_background: true
                           tap_action:
                             action: navigate
-                            navigation_path: '#lamps_bedroom'
+                            navigation_path: '#lights_bedroom'
                 state_content: state
                 rows: auto
           - type: vertical-stack
@@ -307,5 +304,4 @@ sections:
       - !include /config/dashboards/origami/cards/navbar.yaml
       - !include /config/dashboards/origami/popups/favorites.yaml
       - !include /config/dashboards/origami/popups/lights.yaml
-      - !include /config/dashboards/origami/popups/lamps_bedroom.yaml
-      - !include /config/dashboards/origami/popups/lighting_bedroom.yaml
+      - !include /config/dashboards/origami/popups/lights_bedroom.yaml
