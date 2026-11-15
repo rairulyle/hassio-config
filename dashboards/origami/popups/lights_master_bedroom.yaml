@@ -102,19 +102,6 @@ cards:
         card_type: sub-buttons
         modules:
           - origami_base
-          - origami_slider
-        sub_button:
-          main: []
-          bottom:
-            - "entity": light.master_bedroom_main_lights
-              name: Main Lights
-              sub_button_type: slider
-              always_visible: true
-              allow_light_slider_to_0: true
-      - type: custom:bubble-card
-        card_type: sub-buttons
-        modules:
-          - origami_base
           - origami_button
         origami_base:
           frameless: true

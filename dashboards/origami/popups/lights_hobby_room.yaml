@@ -102,24 +102,6 @@ cards:
         card_type: sub-buttons
         modules:
           - origami_base
-          - origami_slider
-        sub_button:
-          main: []
-          bottom:
-            - "entity": light.hobby_room_person1_table_lights
-              name: Person 1's Table
-              sub_button_type: slider
-              always_visible: true
-              allow_light_slider_to_0: true
-            - "entity": light.hobby_room_person2_table_lights
-              name: Person 2's Table
-              sub_button_type: slider
-              always_visible: true
-              allow_light_slider_to_0: true
-      - type: custom:bubble-card
-        card_type: sub-buttons
-        modules:
-          - origami_base
           - origami_button
         origami_base:
           frameless: true
