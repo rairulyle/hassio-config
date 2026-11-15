@@ -54,7 +54,7 @@ cards:
               icon: mdi:gate
               tap_action:
                 action: navigate
-                navigation_path: /lovelace/gate
+                navigation_path: /lovelace/doorbell
               origami_tiles:
                 state: ${word(state).replace(/\b\w/g, (c) => c.toUpperCase())}
             - entity: binary_sensor.doorbell_visitor

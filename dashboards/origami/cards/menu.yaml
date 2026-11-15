@@ -9,11 +9,11 @@ buttons:
     tap_action:
       action: navigate
       navigation_path: /lovelace/people
-  - name: Gate
-    icon: mdi:gate
+  - name: Doorbell
+    icon: mdi:doorbell-video
     tap_action:
       action: navigate
-      navigation_path: /lovelace/gate
+      navigation_path: /lovelace/doorbell
   - name: Menu
     icon: mdi:menu
     special: sidebar

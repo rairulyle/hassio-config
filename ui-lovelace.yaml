@@ -2,6 +2,7 @@
 # View paths are fixed: the room follow automations and notifications navigate to them.
 # After editing any included file, run:  touch ui-lovelace.yaml
 title: Home
+button_card_templates: !include /config/dashboards/origami/templates/doorbell_call.yaml
 
 views:
   - !include /config/dashboards/origami/views/home.yaml
@@ -15,7 +16,7 @@ views:
   - !include /config/dashboards/origami/views/rooms-carport.yaml
   - !include /config/dashboards/origami/views/pets.yaml
   - !include /config/dashboards/origami/views/cameras.yaml
-  - !include /config/dashboards/origami/views/gate.yaml
+  - !include /config/dashboards/origami/views/doorbell.yaml
   - !include /config/dashboards/origami/views/people.yaml
   - !include /config/dashboards/origami/views/system.yaml
 

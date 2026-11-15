@@ -39,7 +39,7 @@ sub_button:
         state: ${word(state).replace(/\b\w/g, (c) => c.toUpperCase())}
       tap_action:
         action: navigate
-        navigation_path: /lovelace/gate
+        navigation_path: /lovelace/doorbell
       hold_action:
         action: more-info
     - name: Master

@@ -18,7 +18,7 @@ The default dashboard runs in YAML mode straight from the files under
 
 ```
 ui-lovelace.yaml              entry file (views)
-dashboards/origami/views/     home, rooms, one rooms-<room> view per room, pets, cameras, gate, people, system
+dashboards/origami/views/     home, rooms, one rooms-<room> view per room, pets, cameras, doorbell, people, system
 dashboards/origami/cards/     shared cards: menu, greeting, weather, favorites, rooms, climate table, navbar
 dashboards/origami/popups/    pop-ups on the home and room views: lights, fans, favorites
 bubble_card/modules/          the Origami modules, loaded by Bubble Card Tools

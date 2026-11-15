@@ -540,7 +540,7 @@
   alias: 'Gate: ring our phones on a doorbell press'
   description: The Reolink doorbell's Visitor button at the pedestrian gate rings
     Person 1's and Person 2's phones (high priority, "Doorbell" channel) with a snapshot.
-    Answer opens the Gate view (/lovelace/gate) for live video and two-way talk through
+    Answer opens the Doorbell view (/lovelace/doorbell) for live video and two-way talk through
     Frigate. Also announces on the Home Mini and both TVs. 30 s cooldown between rings.
   triggers:
   - trigger: state
@@ -553,7 +553,7 @@
       phones:
       - notify.mobile_app_person1_galaxy_z_fold8_ultra
       - notify.mobile_app_person2_galaxy_z_fold8
-      door_url: /lovelace/gate
+      door_url: /lovelace/doorbell
       speakers: '{{ [''media_player.google_home_mini'', ''media_player.living_room_tv_2'',
         ''media_player.bedroom_tv''] | reject(''is_state'', [''unavailable'', ''unknown''])
         | list }}'
