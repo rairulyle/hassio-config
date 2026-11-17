@@ -38,7 +38,8 @@ sections:
                   icon: mdi:cat
                   origami_tiles:
                     image: ${attr.entity_picture}
-                    state: ${states('sensor.cat1_tracker_area')}${(t => t ? ' · Toilet ' + t : '')(ago(states('sensor.cat1_last_visit')))}
+                    state: >-
+                      ${states('sensor.cat1_tracker_area')}${(t => t ? ' · Toilet ' + t : '')(ago(states('sensor.cat1_last_visit')))}
                   tap_action:
                     action: more-info
                 - name: Cat2
@@ -46,7 +47,8 @@ sections:
                   icon: mdi:cat
                   origami_tiles:
                     image: ${attr.entity_picture}
-                    state: ${states('sensor.cat2_tracker_area')}${(t => t ? ' · Toilet ' + t : '')(ago(states('sensor.cat2_last_visit')))}
+                    state: >-
+                      ${states('sensor.cat2_tracker_area')}${(t => t ? ' · Toilet ' + t : '')(ago(states('sensor.cat2_last_visit')))}
                   tap_action:
                     action: more-info
                 - name: Cat3
@@ -54,7 +56,8 @@ sections:
                   icon: mdi:cat
                   origami_tiles:
                     image: ${attr.entity_picture}
-                    state: ${states('sensor.cat3_tracker_area')}${(t => t ? ' · Toilet ' + t : '')(ago(states('sensor.cat3_last_visit')))}
+                    state: >-
+                      ${states('sensor.cat3_tracker_area')}${(t => t ? ' · Toilet ' + t : '')(ago(states('sensor.cat3_last_visit')))}
                   tap_action:
                     action: more-info
           - type: vertical-stack
