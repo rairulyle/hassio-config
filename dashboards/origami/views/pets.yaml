@@ -155,17 +155,11 @@ sections:
                       icon: mdi:food-drumstick-outline
                       origami_tiles:
                         state: ${word(state).replace(/\b\w/g, (c) => c.toUpperCase())}
-                    - entity: sensor.xiaomi_iv2001_dc59_desiccant_left_level
-                      name: Feeder 1 Desiccant
-                      icon: mdi:water-off-outline
                     - entity: sensor.xiaomi_iv2001_f93f_pet_food_left_level
                       name: Feeder 2 Food
                       icon: mdi:food-drumstick-outline
                       origami_tiles:
                         state: ${word(state).replace(/\b\w/g, (c) => c.toUpperCase())}
-                    - entity: sensor.xiaomi_iv2001_f93f_desiccant_left_level
-                      name: Feeder 2 Desiccant
-                      icon: mdi:water-off-outline
           - type: vertical-stack
             cards:
               - type: custom:bubble-card
