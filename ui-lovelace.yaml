@@ -11,7 +11,6 @@ views:
   - !include /config/dashboards/origami/views/rooms-master-bathroom.yaml
   - !include /config/dashboards/origami/views/rooms-bedroom.yaml
   - !include /config/dashboards/origami/views/rooms-hobby-room.yaml
-  - !include /config/dashboards/origami/views/rooms-walk-in-closet.yaml
   - !include /config/dashboards/origami/views/rooms-hallway.yaml
   - !include /config/dashboards/origami/views/rooms-carport.yaml
   - !include /config/dashboards/origami/views/pets.yaml

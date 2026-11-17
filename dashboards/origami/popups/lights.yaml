@@ -45,13 +45,13 @@ cards:
             - icon: mdi:power
               show_background: true
               origami_base:
-                hidden: ${!['light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.walk_in_closet_all_lights', 'light.hallway_all_lights'].some((id) => states(id) === 'on')}
+                hidden: ${!['light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.hallway_all_lights'].some((id) => states(id) === 'on')}
                 'on': true
               tap_action:
                 action: perform-action
                 perform_action: light.turn_off
                 target:
-                  entity_id: ['light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.walk_in_closet_all_lights', 'light.hallway_all_lights']
+                  entity_id: ['light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.hallway_all_lights']
       - type: custom:bubble-card
         card_type: sub-buttons
         modules:
@@ -76,12 +76,7 @@ cards:
               always_visible: true
               allow_light_slider_to_0: true
             - entity: light.master_bathroom_all_lights
-              name: Bathroom
-              sub_button_type: slider
-              always_visible: true
-              allow_light_slider_to_0: true
-            - entity: light.walk_in_closet_all_lights
-              name: Closet
+              name: Master Bathroom
               sub_button_type: slider
               always_visible: true
               allow_light_slider_to_0: true
@@ -130,17 +125,11 @@ cards:
                 action: navigate
                 navigation_path: /lovelace/rooms-hobby-room
             - entity: light.master_bathroom_all_lights
-              name: Bathroom
+              name: Master Bathroom
               icon: mdi:shower-head
               tap_action:
                 action: navigate
                 navigation_path: /lovelace/rooms-master-bathroom
-            - entity: light.walk_in_closet_all_lights
-              name: Closet
-              icon: mdi:hanger
-              tap_action:
-                action: navigate
-                navigation_path: /lovelace/rooms-walk-in-closet
             - entity: light.hallway_all_lights
               name: Hallway
               icon: mdi:stairs
