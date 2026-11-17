@@ -8,9 +8,13 @@ origami_tiles:
 grid_options:
   columns: full
   rows: auto
+styles: |-
+  .bubble-sub-button-group {
+    grid-auto-columns: minmax(calc(2 * var(--org-row-min)), max-content) !important;
+  }
 sub_button:
   bottom:
-    - name: Feed
+    - name: Feed Cats
       entity: script.feed_cat
       icon: mdi:food-drumstick-outline
       force_icon: true
@@ -42,7 +46,7 @@ sub_button:
         navigation_path: /lovelace/doorbell
       hold_action:
         action: more-info
-    - name: Master
+    - name: Master Bedroom
       entity: climate.master_bedroom_aircon
       icon: mdi:air-conditioner
       force_icon: true
@@ -61,7 +65,7 @@ sub_button:
         navigation_path: /lovelace/rooms-master-bedroom
       hold_action:
         action: more-info
-    - name: Bed
+    - name: Bedroom
       entity: climate.bedroom_aircon
       icon: mdi:air-conditioner
       force_icon: true
@@ -80,7 +84,7 @@ sub_button:
         navigation_path: /lovelace/rooms-bedroom
       hold_action:
         action: more-info
-    - name: Hobby
+    - name: Hobby Room
       entity: climate.hobby_room_aircon
       icon: mdi:air-conditioner
       force_icon: true
@@ -99,7 +103,7 @@ sub_button:
         navigation_path: /lovelace/rooms-hobby-room
       hold_action:
         action: more-info
-    - name: Master
+    - name: Bedroom Fan
       entity: fan.dmaker_p15_03db_fan
       icon: mdi:fan
       visibility:
@@ -113,7 +117,7 @@ sub_button:
         action: more-info
       origami_tiles:
         state: Fan · ${num(attr.percentage, 0, "%")}
-    - name: Hobby
+    - name: Hobby Fan
       entity: fan.dmaker_p33_c4d3_fan
       icon: mdi:fan
       visibility:
@@ -127,7 +131,7 @@ sub_button:
         action: more-info
       origami_tiles:
         state: Fan · ${num(attr.percentage, 0, "%")}
-    - name: Air
+    - name: Purifier
       entity: fan.zhimi_vb4_00ae_air_purifier
       icon: mdi:air-purifier
       force_icon: true
@@ -155,12 +159,12 @@ sub_button:
             - unknown
       tap_action:
         action: more-info
-    - name: Master
+    - name: Litter Box
       entity: binary_sensor.neakasa_m1_waste_bucket_full
       icon: mdi:delete-alert-outline
       force_icon: true
       origami_tiles:
-        state: Bin Full
+        state: Master Bedroom Full
         color: var(--error-color)
         order: -3
       visibility:
@@ -170,12 +174,12 @@ sub_button:
       tap_action:
         action: navigate
         navigation_path: /lovelace/pets
-    - name: Hallway
+    - name: Litter Box
       entity: binary_sensor.neakasa_m1_waste_bucket_full_2
       icon: mdi:delete-alert-outline
       force_icon: true
       origami_tiles:
-        state: Bin Full
+        state: Hallway Full
         color: var(--error-color)
         order: -3
       visibility:

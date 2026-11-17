@@ -70,7 +70,7 @@ sub_button:
     - name: Master Bedroom
       group:
         - entity: sensor.master_bedroom_climate_sensor_temperature
-          name: Master
+          name: Master Bedroom
           show_name: true
           css_class: room
         - entity: climate.master_bedroom_aircon
@@ -82,7 +82,7 @@ sub_button:
     - name: Bedroom
       group:
         - entity: sensor.bedroom_climate_sensor_temperature
-          name: Bed
+          name: Bedroom
           show_name: true
           css_class: room
         - entity: climate.bedroom_aircon
@@ -94,7 +94,7 @@ sub_button:
     - name: Hobby Room
       group:
         - entity: sensor.hobby_room_climate_sensor_temperature
-          name: Hobby
+          name: Hobby Room
           show_name: true
           css_class: room
         - entity: climate.hobby_room_aircon
