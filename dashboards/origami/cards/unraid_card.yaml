@@ -1,0 +1,80 @@
+type: custom:bubble-card
+card_type: button
+button_type: state
+entity: sensor.skullserver_up_since
+icon: mdi:nas
+name: >-
+  {%- set c = states('sensor.skullserver_cpu_usage') | float(-1) -%} {%- set r = states('sensor.skullserver_ram_usage') | float(-1) -%} {%- set a = states('sensor.skullserver_array_usage') | float(-1) -%} {%- set u = states('sensor.skullserver_container_updates_available') | int(0) -%} {%- set bad = states.binary_sensor | selectattr('entity_id', 'search', '^binary_sensor\.skullserver_(disk_.+_health|disks_(disabled|missing|invalid)|filesystems_unmountable)$') | selectattr('state', 'eq', 'on') | list | count -%} {%- if states('sensor.skullserver_array_state') in ['unavailable', 'unknown'] -%}Offline {%- elif not is_state('binary_sensor.skullserver_array_started', 'on') -%}Array Stopped {%- elif bad > 0 -%}Disk Problem {%- elif is_state('binary_sensor.skullserver_parity_check_running', 'on') -%}Parity {{ states('sensor.skullserver_parity_progress') }}% {%- elif a > 90 -%}Array Almost Full {%- elif r > 95 -%}Memory Low {%- elif c > 95 -%}CPU High {%- elif u > 0 -%}{{ u }} {{ 'Update' if u == 1 else 'Updates' }} {%- else -%}All Good {%- endif -%}
+state_content: >-
+  {%- set n = as_timestamp(states('sensor.skullserver_up_since'), default=none) -%} {%- set d = [(now().timestamp() - n) | int, 0] | max if n is not none else -1 -%} {%- if d < 0 -%}Uptime unknown {%- elif d >= 86400 -%}Up {{ d // 86400 }} {{ 'day' if d < 172800 else 'days' }} {%- elif d >= 3600 -%}Up {{ d // 3600 }} {{ 'hour' if d < 7200 else 'hours' }} {%- else -%}Up {{ [d // 60, 1] | max }} {{ 'minute' if d < 120 else 'minutes' }} {%- endif -%}
+scrolling_effect: false
+modules:
+  - origami_base
+rows: auto
+tap_action:
+  action: navigate
+  navigation_path: /lovelace/unraid
+button_action:
+  tap_action:
+    action: navigate
+    navigation_path: /lovelace/unraid
+sub_button:
+  bottom_layout: rows
+  main:
+    - entity: sensor.skullserver_cpu_usage
+      show_name: true
+      show_icon: false
+      show_background: false
+      origami_base:
+        name: ${num(state, 0, '%') || '–'}
+        label: CPU
+      tap_action:
+        action: more-info
+    - entity: sensor.skullserver_ram_usage
+      show_name: true
+      show_icon: false
+      show_background: false
+      origami_base:
+        name: ${num(state, 0, '%') || '–'}
+        label: RAM
+      tap_action:
+        action: more-info
+  bottom:
+    - name: Storage
+      group:
+        - entity: sensor.skullserver_array_usage
+          show_name: true
+          show_icon: false
+          show_background: false
+          origami_base:
+            name: >-
+              ${((b, k) => (r => r(b(attr.used) / k) + ' / ' + r(b(attr.total) / k) + (k === 1e12 ? ' TB' : ' GB'))((v) => isNaN(v) ? '–' : v >= 10 ? Math.round(v) : Math.round(v * 10) / 10))((s) => parseFloat(s) * 1000 ** ('KMGT'.indexOf(String(s).split(' ')[1]?.[0]) + 1), parseFloat(attr.total) * 1000 ** ('KMGT'.indexOf(String(attr.total).split(' ')[1]?.[0]) + 1) >= 1e12 ? 1e12 : 1e9)}
+            label: >-
+              ${(t => 'Array · ' + (t.length ? Math.max(...t) + '°' : 'Spun Down'))([hass.states['sensor.skullserver_disk_disk1_usage'], hass.states['sensor.skullserver_disk_disk2_usage'], hass.states['sensor.skullserver_disk_disk3_usage'], hass.states['sensor.skullserver_disk_disk4_usage'], hass.states['binary_sensor.skullserver_disk_parity_health']].map((x) => x?.attributes?.temperature_celsius ?? x?.attributes?.temperature).filter((x) => x != null))}
+          tap_action:
+            action: navigate
+            navigation_path: /lovelace/unraid
+        - entity: sensor.skullserver_disk_cache_usage
+          show_name: true
+          show_icon: false
+          show_background: false
+          origami_base:
+            name: >-
+              ${((b, k) => (r => r(b(attr.used) / k) + ' / ' + r(b(attr.total) / k) + (k === 1e12 ? ' TB' : ' GB'))((v) => isNaN(v) ? '–' : v >= 10 ? Math.round(v) : Math.round(v * 10) / 10))((s) => parseFloat(s) * 1000 ** ('KMGT'.indexOf(String(s).split(' ')[1]?.[0]) + 1), parseFloat(attr.total) * 1000 ** ('KMGT'.indexOf(String(attr.total).split(' ')[1]?.[0]) + 1) >= 1e12 ? 1e12 : 1e9)}
+            label: >-
+              ${(t => 'Cache · ' + (t.length ? Math.max(...t) + '°' : 'Spun Down'))([hass.states['sensor.skullserver_disk_cache_usage'], hass.states['sensor.skullserver_disk_cache2_usage']].map((x) => x?.attributes?.temperature_celsius ?? x?.attributes?.temperature).filter((x) => x != null))}
+          tap_action:
+            action: navigate
+            navigation_path: /lovelace/unraid
+        - entity: sensor.skullserver_disk_app_usage
+          show_name: true
+          show_icon: false
+          show_background: false
+          origami_base:
+            name: >-
+              ${((b, k) => (r => r(b(attr.used) / k) + ' / ' + r(b(attr.total) / k) + (k === 1e12 ? ' TB' : ' GB'))((v) => isNaN(v) ? '–' : v >= 10 ? Math.round(v) : Math.round(v * 10) / 10))((s) => parseFloat(s) * 1000 ** ('KMGT'.indexOf(String(s).split(' ')[1]?.[0]) + 1), parseFloat(attr.total) * 1000 ** ('KMGT'.indexOf(String(attr.total).split(' ')[1]?.[0]) + 1) >= 1e12 ? 1e12 : 1e9)}
+            label: >-
+              ${(t => 'App · ' + (t.length ? Math.max(...t) + '°' : 'Spun Down'))([hass.states['sensor.skullserver_disk_app_usage']].map((x) => x?.attributes?.temperature_celsius ?? x?.attributes?.temperature).filter((x) => x != null))}
+          tap_action:
+            action: navigate
+            navigation_path: /lovelace/unraid

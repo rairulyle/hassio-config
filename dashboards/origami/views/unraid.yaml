@@ -1,0 +1,223 @@
+title: Unraid
+path: unraid
+icon: mdi:nas
+theme: Origami
+type: sections
+max_columns: 1
+subview: true
+sections:
+  - type: grid
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+      - type: custom:bubble-card
+        card_type: separator
+        name: Unraid
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+        grid_options:
+          columns: full
+          rows: auto
+      - type: vertical-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: button
+            button_type: state
+            entity: sensor.skullserver_up_since
+            icon: mdi:nas
+            name: >-
+              {%- set c = states('sensor.skullserver_cpu_usage') | float(-1) -%} {%- set r = states('sensor.skullserver_ram_usage') | float(-1) -%} {%- set a = states('sensor.skullserver_array_usage') | float(-1) -%} {%- set u = states('sensor.skullserver_container_updates_available') | int(0) -%} {%- set bad = states.binary_sensor | selectattr('entity_id', 'search', '^binary_sensor\.skullserver_(disk_.+_health|disks_(disabled|missing|invalid)|filesystems_unmountable)$') | selectattr('state', 'eq', 'on') | list | count -%} {%- if states('sensor.skullserver_array_state') in ['unavailable', 'unknown'] -%}Offline {%- elif not is_state('binary_sensor.skullserver_array_started', 'on') -%}Array Stopped {%- elif bad > 0 -%}Disk Problem {%- elif is_state('binary_sensor.skullserver_parity_check_running', 'on') -%}Parity {{ states('sensor.skullserver_parity_progress') }}% {%- elif a > 90 -%}Array Almost Full {%- elif r > 95 -%}Memory Low {%- elif c > 95 -%}CPU High {%- elif u > 0 -%}{{ u }} {{ 'Update' if u == 1 else 'Updates' }} {%- else -%}All Good {%- endif -%}
+            state_content: >-
+              {%- set n = as_timestamp(states('sensor.skullserver_up_since'), default=none) -%} {%- set d = [(now().timestamp() - n) | int, 0] | max if n is not none else -1 -%} {%- if d < 0 -%}Uptime unknown {%- elif d >= 86400 -%}Up {{ d // 86400 }} {{ 'day' if d < 172800 else 'days' }} {%- elif d >= 3600 -%}Up {{ d // 3600 }} {{ 'hour' if d < 7200 else 'hours' }} {%- else -%}Up {{ [d // 60, 1] | max }} {{ 'minute' if d < 120 else 'minutes' }} {%- endif -%}
+            scrolling_effect: false
+            modules:
+              - origami_base
+            tap_action:
+              action: more-info
+            button_action:
+              tap_action:
+                action: more-info
+            rows: auto
+            sub_button:
+              bottom_layout: rows
+              main:
+                - entity: sensor.skullserver_cpu_usage
+                  show_name: true
+                  show_icon: false
+                  show_background: false
+                  origami_base:
+                    name: ${num(state, 0, '%') || '–'}
+                    label: CPU
+                  tap_action:
+                    action: more-info
+                - entity: sensor.skullserver_ram_usage
+                  show_name: true
+                  show_icon: false
+                  show_background: false
+                  origami_base:
+                    name: ${num(state, 0, '%') || '–'}
+                    label: RAM
+                  tap_action:
+                    action: more-info
+              bottom:
+                - name: Actions
+                  group:
+                    - name: Open Unraid
+                      icon: mdi:open-in-new
+                      show_name: true
+                      tap_action:
+                        action: url
+                        url_path: http://192.168.1.10:180/
+                    - entity: button.skullserver_check_container_updates
+                      name: Updates
+                      show_name: true
+                      icon: mdi:package-up
+                      tap_action:
+                        action: perform-action
+                        perform_action: button.press
+                        target:
+                          entity_id: button.skullserver_check_container_updates
+          - type: custom:bubble-card
+            card_type: separator
+            name: Array
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+            sub_button:
+              main:
+                - entity: sensor.skullserver_array_usage
+                  show_name: true
+                  show_icon: false
+                  show_background: false
+                  origami_header:
+                    name: "${attr.free ? attr.free + ' Free' : '–'}"
+                  tap_action:
+                    action: more-info
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              layout: list
+              sign: none
+            sub_button:
+              main: []
+              bottom:
+                - entity: binary_sensor.skullserver_disk_parity_health
+                  name: Parity
+                  icon: mdi:shield-check-outline
+                  origami_tiles:
+                    state: >-
+                      ${(states('binary_sensor.skullserver_parity_check_running') === 'on' ? 'Checking ' + states('sensor.skullserver_parity_progress') + '%' : states('binary_sensor.skullserver_parity_valid') === 'on' ? 'Invalid' : 'Valid') + ' · ' + (attr.standby ? 'Spun Down' : attr.temperature + '°')}
+                    state_color: >-
+                      ${state === 'on' || states('binary_sensor.skullserver_parity_valid') === 'on' && states('binary_sensor.skullserver_parity_check_running') !== 'on' ? 'var(--error-color)' : ''}
+                  tap_action:
+                    action: more-info
+                - entity: sensor.skullserver_disk_disk1_usage
+                  name: Disk 1
+                  icon: mdi:harddisk
+                  origami_tiles:
+                    state: >-
+                      ${(attr.total == null ? 'In Pool' : num(state, 0, '%') + ' · ' + attr.free + ' Free') + ' · ' + (attr.spin_state === 'standby' ? 'Spun Down' : attr.temperature_celsius + '°')}
+                    state_color: >-
+                      ${states('binary_sensor.skullserver_disk_disk1_health') === 'on' ? 'var(--error-color)' : parseFloat(state) >= 95 ? 'var(--heat-color)' : ''}
+                  tap_action:
+                    action: more-info
+                - entity: sensor.skullserver_disk_disk2_usage
+                  name: Disk 2
+                  icon: mdi:harddisk
+                  origami_tiles:
+                    state: >-
+                      ${(attr.total == null ? 'In Pool' : num(state, 0, '%') + ' · ' + attr.free + ' Free') + ' · ' + (attr.spin_state === 'standby' ? 'Spun Down' : attr.temperature_celsius + '°')}
+                    state_color: >-
+                      ${states('binary_sensor.skullserver_disk_disk2_health') === 'on' ? 'var(--error-color)' : parseFloat(state) >= 95 ? 'var(--heat-color)' : ''}
+                  tap_action:
+                    action: more-info
+                - entity: sensor.skullserver_disk_disk3_usage
+                  name: Disk 3
+                  icon: mdi:harddisk
+                  origami_tiles:
+                    state: >-
+                      ${(attr.total == null ? 'In Pool' : num(state, 0, '%') + ' · ' + attr.free + ' Free') + ' · ' + (attr.spin_state === 'standby' ? 'Spun Down' : attr.temperature_celsius + '°')}
+                    state_color: >-
+                      ${states('binary_sensor.skullserver_disk_disk3_health') === 'on' ? 'var(--error-color)' : parseFloat(state) >= 95 ? 'var(--heat-color)' : ''}
+                  tap_action:
+                    action: more-info
+                - entity: sensor.skullserver_disk_disk4_usage
+                  name: Disk 4
+                  icon: mdi:harddisk
+                  origami_tiles:
+                    state: >-
+                      ${(attr.total == null ? 'In Pool' : num(state, 0, '%') + ' · ' + attr.free + ' Free') + ' · ' + (attr.spin_state === 'standby' ? 'Spun Down' : attr.temperature_celsius + '°')}
+                    state_color: >-
+                      ${states('binary_sensor.skullserver_disk_disk4_health') === 'on' ? 'var(--error-color)' : parseFloat(state) >= 95 ? 'var(--heat-color)' : ''}
+                  tap_action:
+                    action: more-info
+          - type: custom:bubble-card
+            card_type: separator
+            name: Pool Devices
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              layout: list
+              sign: none
+            sub_button:
+              main: []
+              bottom:
+                - entity: sensor.skullserver_disk_app_usage
+                  name: App
+                  icon: mdi:expansion-card-variant
+                  origami_tiles:
+                    state: >-
+                      ${(attr.total == null ? 'In Pool' : num(state, 0, '%') + ' · ' + attr.free + ' Free') + ' · ' + (attr.spin_state === 'standby' ? 'Spun Down' : attr.temperature_celsius + '°')}
+                    state_color: >-
+                      ${states('binary_sensor.skullserver_disk_app_health') === 'on' ? 'var(--error-color)' : parseFloat(state) >= 95 ? 'var(--heat-color)' : ''}
+                  tap_action:
+                    action: more-info
+                - entity: sensor.skullserver_disk_cache_usage
+                  name: Cache
+                  icon: mdi:harddisk
+                  origami_tiles:
+                    state: >-
+                      ${(attr.total == null ? 'In Pool' : num(state, 0, '%') + ' · ' + attr.free + ' Free') + ' · ' + (attr.spin_state === 'standby' ? 'Spun Down' : attr.temperature_celsius + '°')}
+                    state_color: >-
+                      ${states('binary_sensor.skullserver_disk_cache_health') === 'on' ? 'var(--error-color)' : parseFloat(state) >= 95 ? 'var(--heat-color)' : ''}
+                  tap_action:
+                    action: more-info
+                - entity: sensor.skullserver_disk_cache2_usage
+                  name: Cache 2
+                  icon: mdi:harddisk
+                  origami_tiles:
+                    state: >-
+                      ${(attr.total == null ? 'In Pool' : num(state, 0, '%') + ' · ' + attr.free + ' Free') + ' · ' + (attr.spin_state === 'standby' ? 'Spun Down' : attr.temperature_celsius + '°')}
+                    state_color: >-
+                      ${states('binary_sensor.skullserver_disk_cache2_health') === 'on' ? 'var(--error-color)' : parseFloat(state) >= 95 ? 'var(--heat-color)' : ''}
+                  tap_action:
+                    action: more-info
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_button
+            origami_button:
+              padding: 0 0 100px 0
+            sub_button:
+              main: []
+              bottom: []
+        grid_options:
+          columns: full
+          rows: auto
+      - !include /config/dashboards/origami/cards/navbar.yaml

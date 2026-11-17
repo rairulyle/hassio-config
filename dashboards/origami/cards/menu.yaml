@@ -18,45 +18,48 @@ buttons:
     icon: mdi:menu
     special: sidebar
 cards:
-  type: custom:bubble-card
-  card_type: button
-  button_type: state
-  entity: sensor.system_monitor_last_boot
-  icon: mdi:server
-  name: >-
-    {%- set c = states('sensor.system_monitor_processor_use') | float(-1) -%} {%- set r = states('sensor.system_monitor_memory_usage') | float(-1) -%} {%- set s = states('sensor.system_monitor_disk_usage') | float(-1) -%} {%- set b = as_timestamp(states('sensor.backup_last_successful_automatic_backup'), default=none) -%} {%- set a = (now().timestamp() - b) if b is not none else 0 -%} {%- set u = states.update | selectattr('state', 'eq', 'on') | list | count -%} {%- if s > 90 -%}Disk almost full {%- elif r > 95 -%}Memory low {%- elif c > 95 -%}CPU high {%- elif a > 259200 -%}Backup due {%- elif s > 80 -%}Disk almost full {%- elif r > 85 -%}Memory low {%- elif c > 80 -%}CPU high {%- elif c < 0 and r < 0 and s < 0 -%}No data {%- elif u > 0 -%}{{ u }} {{ 'update' if u == 1 else 'updates' }} {%- else -%}All good {%- endif -%}
-  state_content: >-
-    {%- set n = as_timestamp(states('sensor.system_monitor_last_boot'), default=none) -%} {%- set d = [(now().timestamp() - n) | int, 0] | max if n is not none else -1 -%} {%- if d < 0 -%}Uptime unknown {%- elif d >= 86400 -%}Up {{ d // 86400 }} {{ 'day' if d < 172800 else 'days' }} {%- elif d >= 3600 -%}Up {{ d // 3600 }} {{ 'hour' if d < 7200 else 'hours' }} {%- else -%}Up {{ [d // 60, 1] | max }} {{ 'minute' if d < 120 else 'minutes' }} {%- endif -%}
-  scrolling_effect: false
-  modules:
-    - origami_base
-  tap_action:
-    action: navigate
-    navigation_path: /lovelace/system
-  button_action:
-    tap_action:
-      action: navigate
-      navigation_path: /lovelace/system
-  sub_button:
-    main:
-      - entity: sensor.system_monitor_processor_use
-        show_name: true
-        show_icon: false
-        show_background: false
-        origami_base:
-          name: ${num(state, 0, '%') || '–'}
-          label: CPU
+  type: vertical-stack
+  cards:
+    - type: custom:bubble-card
+      card_type: button
+      button_type: state
+      entity: sensor.system_monitor_last_boot
+      icon: mdi:home-assistant
+      name: >-
+        {%- set c = states('sensor.system_monitor_processor_use') | float(-1) -%} {%- set r = states('sensor.system_monitor_memory_usage') | float(-1) -%} {%- set s = states('sensor.system_monitor_disk_usage') | float(-1) -%} {%- set b = as_timestamp(states('sensor.backup_last_successful_automatic_backup'), default=none) -%} {%- set a = (now().timestamp() - b) if b is not none else 0 -%} {%- set u = states.update | selectattr('state', 'eq', 'on') | list | count -%} {%- if s > 90 -%}Disk Almost Full {%- elif r > 95 -%}Memory Low {%- elif c > 95 -%}CPU High {%- elif a > 259200 -%}Backup Due {%- elif s > 80 -%}Disk Almost Full {%- elif r > 85 -%}Memory Low {%- elif c > 80 -%}CPU High {%- elif c < 0 and r < 0 and s < 0 -%}No Data {%- elif u > 0 -%}{{ u }} {{ 'Update' if u == 1 else 'Updates' }} {%- else -%}All Good {%- endif -%}
+      state_content: >-
+        {%- set n = as_timestamp(states('sensor.system_monitor_last_boot'), default=none) -%} {%- set d = [(now().timestamp() - n) | int, 0] | max if n is not none else -1 -%} {%- if d < 0 -%}Uptime unknown {%- elif d >= 86400 -%}Up {{ d // 86400 }} {{ 'day' if d < 172800 else 'days' }} {%- elif d >= 3600 -%}Up {{ d // 3600 }} {{ 'hour' if d < 7200 else 'hours' }} {%- else -%}Up {{ [d // 60, 1] | max }} {{ 'minute' if d < 120 else 'minutes' }} {%- endif -%}
+      scrolling_effect: false
+      modules:
+        - origami_base
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/system
+      button_action:
         tap_action:
-          action: more-info
-      - entity: sensor.system_monitor_memory_usage
-        show_name: true
-        show_icon: false
-        show_background: false
-        origami_base:
-          name: ${num(state, 0, '%') || '–'}
-          label: RAM
-        tap_action:
-          action: more-info
+          action: navigate
+          navigation_path: /lovelace/system
+      sub_button:
+        main:
+          - entity: sensor.system_monitor_processor_use
+            show_name: true
+            show_icon: false
+            show_background: false
+            origami_base:
+              name: ${num(state, 0, '%') || '–'}
+              label: CPU
+            tap_action:
+              action: more-info
+          - entity: sensor.system_monitor_memory_usage
+            show_name: true
+            show_icon: false
+            show_background: false
+            origami_base:
+              name: ${num(state, 0, '%') || '–'}
+              label: RAM
+            tap_action:
+              action: more-info
+    - !include /config/dashboards/origami/cards/unraid_card.yaml
 css: |-
   .scrim {
     -webkit-backdrop-filter: blur(10px);
