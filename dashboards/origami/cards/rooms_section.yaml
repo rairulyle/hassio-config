@@ -14,6 +14,23 @@ cards:
     origami_base:
       tile: true
       vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
     grid_options:
       columns: 6
       rows: auto
@@ -51,6 +68,23 @@ cards:
     origami_base:
       tile: true
       vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
     grid_options:
       columns: 6
       rows: auto
@@ -85,8 +119,6 @@ cards:
           show_icon: false
           origami_base:
             name: ${num(state, 0, '%')}
-    scrolling_effect: false
-    styles: '.bubble-name { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.2 !important; }'
   - type: custom:bubble-card
     card_type: button
     button_type: name
@@ -98,6 +130,23 @@ cards:
     origami_base:
       tile: true
       vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
     grid_options:
       columns: 6
       rows: auto
@@ -139,6 +188,23 @@ cards:
     origami_base:
       tile: true
       vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
     grid_options:
       columns: 6
       rows: auto
@@ -184,6 +250,23 @@ cards:
     origami_base:
       tile: true
       vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
     grid_options:
       columns: 6
       rows: auto
@@ -212,6 +295,23 @@ cards:
     origami_base:
       tile: true
       vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
     grid_options:
       columns: 6
       rows: auto
@@ -240,6 +340,23 @@ cards:
     origami_base:
       tile: true
       vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
     grid_options:
       columns: 6
       rows: auto
