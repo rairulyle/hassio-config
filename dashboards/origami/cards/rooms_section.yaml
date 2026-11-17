@@ -2,10 +2,37 @@ type: grid
 column_span: 1
 cards:
   - !include /config/dashboards/origami/cards/rooms_header.yaml
-  - !include /config/dashboards/origami/cards/climate_table.yaml
   - type: custom:bubble-card
     card_type: separator
     name: Second Floor
+    origami_header:
+      weight: medium
+    sub_button:
+      main:
+        - name: Temperature
+          icon: mdi:thermometer
+          origami_header:
+            name: >-
+              ${(t => t.length ? num(t.reduce((a, b) => a + b, 0) / t.length, 0) + '°' : '–')(
+              ['sensor.master_bedroom_climate_sensor_temperature', 'sensor.bedroom_climate_sensor_temperature', 'sensor.hobby_room_climate_sensor_temperature']
+              .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+          tap_action:
+            action: perform-action
+            perform_action: input_boolean.toggle
+            target:
+              entity_id: input_boolean.climate_table
+        - name: Humidity
+          icon: mdi:water-percent
+          origami_header:
+            name: >-
+              ${(t => t.length ? num(t.reduce((a, b) => a + b, 0) / t.length, 0, '%') : '–')(
+              ['sensor.master_bedroom_climate_sensor_humidity', 'sensor.bedroom_climate_sensor_humidity', 'sensor.hobby_room_climate_sensor_humidity']
+              .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+          tap_action:
+            action: perform-action
+            perform_action: input_boolean.toggle
+            target:
+              entity_id: input_boolean.climate_table
     modules:
       - origami_base
       - origami_header
@@ -18,6 +45,7 @@ cards:
         font-weight: var(--ha-font-weight-medium) !important;
         color: var(--secondary-text-color) !important;
       }
+  - !include /config/dashboards/origami/cards/climate_table.yaml
   - type: custom:bubble-card
     card_type: button
     button_type: name
@@ -293,6 +321,34 @@ cards:
   - type: custom:bubble-card
     card_type: separator
     name: Ground Floor
+    origami_header:
+      weight: medium
+    sub_button:
+      main:
+        - name: Temperature
+          icon: mdi:thermometer
+          origami_header:
+            name: >-
+              ${(t => t.length ? num(t.reduce((a, b) => a + b, 0) / t.length, 0) + '°' : '–')(
+              ['sensor.zhimi_vb4_00ae_temperature']
+              .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+          tap_action:
+            action: perform-action
+            perform_action: input_boolean.toggle
+            target:
+              entity_id: input_boolean.climate_table
+        - name: Humidity
+          icon: mdi:water-percent
+          origami_header:
+            name: >-
+              ${(t => t.length ? num(t.reduce((a, b) => a + b, 0) / t.length, 0, '%') : '–')(
+              ['sensor.zhimi_vb4_00ae_relative_humidity']
+              .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+          tap_action:
+            action: perform-action
+            perform_action: input_boolean.toggle
+            target:
+              entity_id: input_boolean.climate_table
     modules:
       - origami_base
       - origami_header
