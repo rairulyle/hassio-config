@@ -21,6 +21,7 @@ deps/
 tts/
 image/
 zigbee2mqtt/
+zigbee2mqtt_*/
 zigbee2mqtt.old-*/
 zha_snapshot_*.json
 zha_backup_*.json
