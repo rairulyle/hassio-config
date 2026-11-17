@@ -229,7 +229,8 @@ sections:
                   tile: true
                 button_action:
                   tap_action:
-                    action: more-info
+                    action: navigate
+                    navigation_path: '#blinds_bedroom'
                 sub_button:
                   main:
                     - icon: mdi:arrow-up
@@ -263,6 +264,9 @@ sections:
                   - state
                   - current_position
                 rows: 1.375
+                tap_action:
+                  action: navigate
+                  navigation_path: '#blinds_bedroom'
               - type: custom:bubble-card
                 card_type: button
                 button_type: switch
@@ -312,3 +316,4 @@ sections:
       - !include /config/dashboards/origami/popups/favorites.yaml
       - !include /config/dashboards/origami/popups/lights.yaml
       - !include /config/dashboards/origami/popups/lights_bedroom.yaml
+      - !include /config/dashboards/origami/popups/blinds_bedroom.yaml

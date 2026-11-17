@@ -1,0 +1,185 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#blinds_master_bedroom'
+name: Blinds
+show_header: true
+close_by_clicking_outside: true
+scrolling_effect: false
+margin: 7px
+margin_top_mobile: 22px
+margin_top_desktop: 30%
+button_type: name
+show_icon: false
+with_bottom_offset: true
+modules:
+  - origami_base
+  - origami_popup
+origami_popup:
+  gap: var(--ha-space-5)
+sub_button:
+  main: []
+  bottom: []
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: cover.master_bedroom_blinds
+        name: >-
+          {%- set blinds = ['cover.master_bedroom_main_blinds_curtain', 'cover.master_bedroom_bedside_blinds_curtain'] -%} {%- set n = blinds | reject('is_state', 'closed') | list | count -%} {{ 'Blinds Closed' if n == 0 else ('Blinds Open' if blinds | count == 1 else n ~ ' of ' ~ blinds | count ~ ' Open') }}
+        show_icon: false
+        scrolling_effect: false
+        state_content: >-
+          {%- set t = states.cover.master_bedroom_blinds.last_changed | as_local -%} {{ 'Since ' ~ t.strftime('%H:%M' if t.date() == now().date() else '%b %-d') }}
+        modules:
+          - origami_base
+        origami_base:
+          large: true
+        button_action:
+          tap_action:
+            action: none
+        rows: auto
+        sub_button:
+          bottom_layout: rows
+          main: []
+          bottom:
+            - name: Move
+              group:
+                - icon: mdi:arrow-up
+                  show_background: true
+                  origami_base:
+                    'on': ${states("cover.master_bedroom_blinds") === "opening"}
+                  tap_action:
+                    action: perform-action
+                    perform_action: cover.open_cover
+                    target:
+                      entity_id: cover.master_bedroom_blinds
+                - icon: mdi:weather-sunny
+                  show_background: true
+                  origami_base:
+                    'on': false
+                  tap_action:
+                    action: perform-action
+                    perform_action: script.blinds_sheer
+                    data:
+                      blinds: cover.master_bedroom_blinds
+                - icon: mdi:arrow-down
+                  show_background: true
+                  origami_base:
+                    'on': ${states("cover.master_bedroom_blinds") === "closing"}
+                  tap_action:
+                    action: perform-action
+                    perform_action: cover.close_cover
+                    target:
+                      entity_id: cover.master_bedroom_blinds
+            - name: All Blinds
+              group:
+                - sub_button_type: slider
+                  always_visible: true
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: cover.master_bedroom_main_blinds_curtain
+        name: Main
+        icon: mdi:blinds-horizontal
+        scrolling_effect: false
+        state_content:
+          - state
+          - current_position
+        modules:
+          - origami_base
+        origami_base:
+          group: true
+        button_action:
+          tap_action:
+            action: none
+        rows: auto
+        sub_button:
+          bottom_layout: rows
+          main:
+            - icon: mdi:arrow-up
+              show_background: true
+              origami_base:
+                'on': ${states("cover.master_bedroom_main_blinds_curtain") === "opening"}
+              tap_action:
+                action: perform-action
+                perform_action: cover.open_cover
+                target:
+                  entity_id: cover.master_bedroom_main_blinds_curtain
+            - icon: mdi:weather-sunny
+              show_background: true
+              origami_base:
+                'on': false
+              tap_action:
+                action: perform-action
+                perform_action: script.blinds_sheer
+                data:
+                  blinds: cover.master_bedroom_main_blinds_curtain
+            - icon: mdi:arrow-down
+              show_background: true
+              origami_base:
+                'on': ${states("cover.master_bedroom_main_blinds_curtain") === "closing"}
+              tap_action:
+                action: perform-action
+                perform_action: cover.close_cover
+                target:
+                  entity_id: cover.master_bedroom_main_blinds_curtain
+          bottom:
+            - name: Position
+              group:
+                - sub_button_type: slider
+                  always_visible: true
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: cover.master_bedroom_bedside_blinds_curtain
+        name: Bedside
+        icon: mdi:blinds-horizontal
+        scrolling_effect: false
+        state_content:
+          - state
+          - current_position
+        modules:
+          - origami_base
+        origami_base:
+          group: true
+        button_action:
+          tap_action:
+            action: none
+        rows: auto
+        sub_button:
+          bottom_layout: rows
+          main:
+            - icon: mdi:arrow-up
+              show_background: true
+              origami_base:
+                'on': ${states("cover.master_bedroom_bedside_blinds_curtain") === "opening"}
+              tap_action:
+                action: perform-action
+                perform_action: cover.open_cover
+                target:
+                  entity_id: cover.master_bedroom_bedside_blinds_curtain
+            - icon: mdi:weather-sunny
+              show_background: true
+              origami_base:
+                'on': false
+              tap_action:
+                action: perform-action
+                perform_action: script.blinds_sheer
+                data:
+                  blinds: cover.master_bedroom_bedside_blinds_curtain
+            - icon: mdi:arrow-down
+              show_background: true
+              origami_base:
+                'on': ${states("cover.master_bedroom_bedside_blinds_curtain") === "closing"}
+              tap_action:
+                action: perform-action
+                perform_action: cover.close_cover
+                target:
+                  entity_id: cover.master_bedroom_bedside_blinds_curtain
+          bottom:
+            - name: Position
+              group:
+                - sub_button_type: slider
+                  always_visible: true

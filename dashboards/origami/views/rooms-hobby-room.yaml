@@ -303,7 +303,8 @@ sections:
                   tile: true
                 button_action:
                   tap_action:
-                    action: more-info
+                    action: navigate
+                    navigation_path: '#blinds_hobby_room'
                 sub_button:
                   main:
                     - icon: mdi:arrow-up
@@ -337,6 +338,9 @@ sections:
                   - state
                   - current_position
                 rows: 1.375
+                tap_action:
+                  action: navigate
+                  navigation_path: '#blinds_hobby_room'
               - type: custom:bubble-card
                 card_type: button
                 button_type: state
@@ -426,3 +430,4 @@ sections:
       - !include /config/dashboards/origami/popups/lights.yaml
       - !include /config/dashboards/origami/popups/fan_hobby_room.yaml
       - !include /config/dashboards/origami/popups/lights_hobby_room.yaml
+      - !include /config/dashboards/origami/popups/blinds_hobby_room.yaml
