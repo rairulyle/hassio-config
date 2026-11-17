@@ -4,59 +4,20 @@ cards:
   - !include /config/dashboards/origami/cards/rooms_header.yaml
   - !include /config/dashboards/origami/cards/climate_table.yaml
   - type: custom:bubble-card
-    card_type: button
-    button_type: name
-    entity: fan.zhimi_vb4_00ae_air_purifier
-    name: Living Room
-    icon: mdi:sofa
+    card_type: separator
+    name: Second Floor
     modules:
       - origami_base
-    origami_base:
-      tile: true
-      vertical: true
-    scrolling_effect: false
-    styles: |-
-      ha-card .bubble-name-container {
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-end !important;
-        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
-      }
-      .bubble-name {
-        display: -webkit-box !important;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        white-space: normal !important;
-        overflow: hidden !important;
-        text-overflow: clip !important;
-        line-height: 1.2 !important;
-      }
+      - origami_header
     grid_options:
-      columns: 6
+      columns: full
       rows: auto
-    button_action:
-      tap_action:
-        action: navigate
-        navigation_path: /lovelace/rooms-living-room
-      hold_action:
-        action: more-info
-    sub_button:
-      main:
-        - icon: mdi:chevron-right
-      bottom:
-        - entity: sensor.zhimi_vb4_00ae_temperature
-          icon: mdi:circle
-          origami_base:
-            color: >-
-              ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'], [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'], [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'], [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
-        - entity: sensor.zhimi_vb4_00ae_temperature
-          show_icon: false
-          origami_base:
-            name: ${num(state, 0)}° |
-        - entity: sensor.zhimi_vb4_00ae_relative_humidity
-          show_icon: false
-          origami_base:
-            name: ${num(state, 0, '%')}
+    styles: |-
+      ha-card .bubble-container > .bubble-name {
+        font-size: var(--ha-font-size-m) !important;
+        font-weight: var(--ha-font-weight-medium) !important;
+        color: var(--secondary-text-color) !important;
+      }
   - type: custom:bubble-card
     card_type: button
     button_type: name
@@ -116,64 +77,6 @@ cards:
           origami_base:
             name: ${num(state, 0)}° |
         - entity: sensor.master_bedroom_climate_sensor_humidity
-          show_icon: false
-          origami_base:
-            name: ${num(state, 0, '%')}
-  - type: custom:bubble-card
-    card_type: button
-    button_type: name
-    entity: light.bedroom_all_lights
-    name: Bedroom
-    icon: mdi:bed-outline
-    modules:
-      - origami_base
-    origami_base:
-      tile: true
-      vertical: true
-    scrolling_effect: false
-    styles: |-
-      ha-card .bubble-name-container {
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-end !important;
-        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
-      }
-      .bubble-name {
-        display: -webkit-box !important;
-        -webkit-box-orient: vertical;
-        -webkit-line-clamp: 2;
-        white-space: normal !important;
-        overflow: hidden !important;
-        text-overflow: clip !important;
-        line-height: 1.2 !important;
-      }
-    grid_options:
-      columns: 6
-      rows: auto
-    button_action:
-      tap_action:
-        action: navigate
-        navigation_path: /lovelace/rooms-bedroom
-      hold_action:
-        action: more-info
-    sub_button:
-      main:
-        - icon: mdi:chevron-right
-      bottom:
-        - entity: sensor.bedroom_climate_sensor_temperature
-          icon: mdi:circle
-          origami_base:
-            color: >-
-              ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'], [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'], [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'], [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
-        - entity: climate.bedroom_aircon
-          icon: mdi:snowflake
-          origami_base:
-            hidden: ${['off', 'unavailable', 'unknown'].includes(state)}
-        - entity: sensor.bedroom_climate_sensor_temperature
-          show_icon: false
-          origami_base:
-            name: ${num(state, 0)}° |
-        - entity: sensor.bedroom_climate_sensor_humidity
           show_icon: false
           origami_base:
             name: ${num(state, 0, '%')}
@@ -242,9 +145,9 @@ cards:
   - type: custom:bubble-card
     card_type: button
     button_type: name
-    entity: light.master_bathroom_all_lights
-    name: Master Bathroom
-    icon: mdi:shower-head
+    entity: light.bedroom_all_lights
+    name: Bedroom
+    icon: mdi:bed-outline
     modules:
       - origami_base
     origami_base:
@@ -273,17 +176,30 @@ cards:
     button_action:
       tap_action:
         action: navigate
-        navigation_path: /lovelace/rooms-master-bathroom
+        navigation_path: /lovelace/rooms-bedroom
       hold_action:
         action: more-info
     sub_button:
       main:
         - icon: mdi:chevron-right
       bottom:
-        - entity: light.master_bathroom_all_lights
+        - entity: sensor.bedroom_climate_sensor_temperature
+          icon: mdi:circle
+          origami_base:
+            color: >-
+              ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'], [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'], [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'], [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
+        - entity: climate.bedroom_aircon
+          icon: mdi:snowflake
+          origami_base:
+            hidden: ${['off', 'unavailable', 'unknown'].includes(state)}
+        - entity: sensor.bedroom_climate_sensor_temperature
           show_icon: false
           origami_base:
-            name: "${(n => n ? n + \" On\" : \"Off\")(['light.master_bathroom_shower_light', 'light.master_bathroom_door_light', 'light.walk_in_closet_left_light', 'light.walk_in_closet_right_light'].filter((id) => states(id) === \"on\").length)}"
+            name: ${num(state, 0)}° |
+        - entity: sensor.bedroom_climate_sensor_humidity
+          show_icon: false
+          origami_base:
+            name: ${num(state, 0, '%')}
   - type: custom:bubble-card
     card_type: button
     button_type: name
@@ -329,6 +245,120 @@ cards:
           show_icon: false
           origami_base:
             name: "${(n => n ? n + \" On\" : \"Off\")(['light.hallway_hobby_room_light', 'light.hallway_bedroom_light', 'light.hallway_stairs_light'].filter((id) => states(id) === \"on\").length)}"
+  - type: custom:bubble-card
+    card_type: button
+    button_type: name
+    entity: light.master_bathroom_all_lights
+    name: Master Bathroom
+    icon: mdi:shower-head
+    modules:
+      - origami_base
+    origami_base:
+      tile: true
+      vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
+    grid_options:
+      columns: 6
+      rows: auto
+    button_action:
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/rooms-master-bathroom
+      hold_action:
+        action: more-info
+    sub_button:
+      main:
+        - icon: mdi:chevron-right
+      bottom:
+        - entity: light.master_bathroom_all_lights
+          show_icon: false
+          origami_base:
+            name: "${(n => n ? n + \" On\" : \"Off\")(['light.master_bathroom_shower_light', 'light.master_bathroom_door_light', 'light.walk_in_closet_left_light', 'light.walk_in_closet_right_light'].filter((id) => states(id) === \"on\").length)}"
+  - type: custom:bubble-card
+    card_type: separator
+    name: First Floor
+    modules:
+      - origami_base
+      - origami_header
+    grid_options:
+      columns: full
+      rows: auto
+    styles: |-
+      ha-card .bubble-container > .bubble-name {
+        font-size: var(--ha-font-size-m) !important;
+        font-weight: var(--ha-font-weight-medium) !important;
+        color: var(--secondary-text-color) !important;
+      }
+  - type: custom:bubble-card
+    card_type: button
+    button_type: name
+    entity: fan.zhimi_vb4_00ae_air_purifier
+    name: Living Room
+    icon: mdi:sofa
+    modules:
+      - origami_base
+    origami_base:
+      tile: true
+      vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
+    grid_options:
+      columns: 6
+      rows: auto
+    button_action:
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/rooms-living-room
+      hold_action:
+        action: more-info
+    sub_button:
+      main:
+        - icon: mdi:chevron-right
+      bottom:
+        - entity: sensor.zhimi_vb4_00ae_temperature
+          icon: mdi:circle
+          origami_base:
+            color: >-
+              ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'], [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'], [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'], [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
+        - entity: sensor.zhimi_vb4_00ae_temperature
+          show_icon: false
+          origami_base:
+            name: ${num(state, 0)}° |
+        - entity: sensor.zhimi_vb4_00ae_relative_humidity
+          show_icon: false
+          origami_base:
+            name: ${num(state, 0, '%')}
   - type: custom:bubble-card
     card_type: button
     button_type: name
