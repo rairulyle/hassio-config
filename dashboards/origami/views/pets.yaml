@@ -30,6 +30,10 @@ sections:
             origami_tiles:
               layout: list
               sign: open
+            styles: |-
+              .bubble-sub-button-name-container::after {
+                white-space: pre !important;
+              }
             sub_button:
               main: []
               bottom:
@@ -39,7 +43,7 @@ sections:
                   origami_tiles:
                     image: ${attr.entity_picture}
                     state: >-
-                      ${states('sensor.cat1_tracker_area')}${(t => t ? ' · Toilet ' + t : '')(ago(states('sensor.cat1_last_visit')))}
+                      ${states('sensor.cat1_tracker_area')}${(t => t ? '\nToilet ' + t : '')(ago(states('sensor.cat1_last_visit')))}
                   tap_action:
                     action: more-info
                 - name: Cat2
@@ -48,7 +52,7 @@ sections:
                   origami_tiles:
                     image: ${attr.entity_picture}
                     state: >-
-                      ${states('sensor.cat2_tracker_area')}${(t => t ? ' · Toilet ' + t : '')(ago(states('sensor.cat2_last_visit')))}
+                      ${states('sensor.cat2_tracker_area')}${(t => t ? '\nToilet ' + t : '')(ago(states('sensor.cat2_last_visit')))}
                   tap_action:
                     action: more-info
                 - name: Cat3
@@ -57,7 +61,7 @@ sections:
                   origami_tiles:
                     image: ${attr.entity_picture}
                     state: >-
-                      ${states('sensor.cat3_tracker_area')}${(t => t ? ' · Toilet ' + t : '')(ago(states('sensor.cat3_last_visit')))}
+                      ${states('sensor.cat3_tracker_area')}${(t => t ? '\nToilet ' + t : '')(ago(states('sensor.cat3_last_visit')))}
                   tap_action:
                     action: more-info
           - type: vertical-stack
