@@ -314,7 +314,7 @@ sections:
                         target:
                           entity_id: cover.hobby_room_blinds
                       origami_base:
-                        'on': false
+                        'on': ${states("cover.hobby_room_blinds") === "opening"}
                     - icon: mdi:weather-sunny
                       show_background: true
                       tap_action:
@@ -332,7 +332,7 @@ sections:
                         target:
                           entity_id: cover.hobby_room_blinds
                       origami_base:
-                        'on': false
+                        'on': ${states("cover.hobby_room_blinds") === "closing"}
                 state_content:
                   - state
                   - current_position

@@ -240,7 +240,7 @@ sections:
                         target:
                           entity_id: cover.bedroom_blinds_curtain
                       origami_base:
-                        'on': false
+                        'on': ${states("cover.bedroom_blinds_curtain") === "opening"}
                     - icon: mdi:weather-sunny
                       show_background: true
                       tap_action:
@@ -258,7 +258,7 @@ sections:
                         target:
                           entity_id: cover.bedroom_blinds_curtain
                       origami_base:
-                        'on': false
+                        'on': ${states("cover.bedroom_blinds_curtain") === "closing"}
                 state_content:
                   - state
                   - current_position
