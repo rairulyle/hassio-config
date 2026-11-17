@@ -52,6 +52,39 @@ cards:
                 - sub_button_type: slider
                   always_visible: true
       - type: custom:bubble-card
+        card_type: separator
+        name: Person 1's Table
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+          value_style: switch
+        sub_button:
+          main:
+            - entity: light.hobby_room_person1_table_lights
+              name: 'Off'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.hobby_room_person1_table_lights') !== 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_off
+                target:
+                  entity_id: light.hobby_room_person1_table_lights
+            - entity: light.hobby_room_person1_table_lights
+              name: 'On'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.hobby_room_person1_table_lights') === 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_on
+                target:
+                  entity_id: light.hobby_room_person1_table_lights
+      - type: custom:bubble-card
         card_type: sub-buttons
         modules:
           - origami_base
@@ -63,7 +96,7 @@ cards:
           main: []
           bottom:
             - entity: light.hobby_room_person1_table_left_light
-              name: Person 1 Left
+              name: Left
               icon: mdi:lightbulb-outline
               origami_tiles:
                 state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
@@ -72,7 +105,7 @@ cards:
               hold_action:
                 action: more-info
             - entity: light.hobby_room_person1_table_right_light
-              name: Person 1 Right
+              name: Right
               icon: mdi:lightbulb-outline
               origami_tiles:
                 state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
@@ -80,8 +113,52 @@ cards:
                 action: toggle
               hold_action:
                 action: more-info
+      - type: custom:bubble-card
+        card_type: separator
+        name: Person 2's Table
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+          value_style: switch
+        sub_button:
+          main:
+            - entity: light.hobby_room_person2_table_lights
+              name: 'Off'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.hobby_room_person2_table_lights') !== 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_off
+                target:
+                  entity_id: light.hobby_room_person2_table_lights
+            - entity: light.hobby_room_person2_table_lights
+              name: 'On'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.hobby_room_person2_table_lights') === 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_on
+                target:
+                  entity_id: light.hobby_room_person2_table_lights
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          sign: switch
+        sub_button:
+          main: []
+          bottom:
             - entity: light.hobby_room_person2_table_left_light
-              name: Person 2 Left
+              name: Left
               icon: mdi:lightbulb-outline
               origami_tiles:
                 state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
@@ -90,7 +167,7 @@ cards:
               hold_action:
                 action: more-info
             - entity: light.hobby_room_person2_table_right_light
-              name: Person 2 Right
+              name: Right
               icon: mdi:lightbulb-outline
               origami_tiles:
                 state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
