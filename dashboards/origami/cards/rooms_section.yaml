@@ -292,7 +292,7 @@ cards:
             name: "${(n => n ? n + \" On\" : \"Off\")(['light.master_bathroom_shower_light', 'light.master_bathroom_door_light', 'light.walk_in_closet_left_light', 'light.walk_in_closet_right_light'].filter((id) => states(id) === \"on\").length)}"
   - type: custom:bubble-card
     card_type: separator
-    name: First Floor
+    name: Ground Floor
     modules:
       - origami_base
       - origami_header
