@@ -238,6 +238,8 @@ sections:
                         perform_action: cover.open_cover
                         target:
                           entity_id: cover.bedroom_blinds_curtain
+                      origami_base:
+                        'on': false
                     - icon: mdi:weather-sunny
                       show_background: true
                       tap_action:
@@ -245,6 +247,8 @@ sections:
                         perform_action: script.blinds_sheer
                         data:
                           blinds: cover.bedroom_blinds_curtain
+                      origami_base:
+                        'on': false
                     - icon: mdi:arrow-down
                       show_background: true
                       tap_action:
@@ -252,6 +256,8 @@ sections:
                         perform_action: cover.close_cover
                         target:
                           entity_id: cover.bedroom_blinds_curtain
+                      origami_base:
+                        'on': false
                 state_content:
                   - state
                   - current_position
