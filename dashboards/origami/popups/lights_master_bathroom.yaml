@@ -52,6 +52,39 @@ cards:
                 - sub_button_type: slider
                   always_visible: true
       - type: custom:bubble-card
+        card_type: separator
+        name: Bathroom Lights
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+          value_style: switch
+        sub_button:
+          main:
+            - entity: light.master_bathroom_bathroom_lights
+              name: 'Off'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.master_bathroom_bathroom_lights') !== 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_off
+                target:
+                  entity_id: light.master_bathroom_bathroom_lights
+            - entity: light.master_bathroom_bathroom_lights
+              name: 'On'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.master_bathroom_bathroom_lights') === 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_on
+                target:
+                  entity_id: light.master_bathroom_bathroom_lights
+      - type: custom:bubble-card
         card_type: sub-buttons
         modules:
           - origami_base
@@ -80,8 +113,52 @@ cards:
                 action: toggle
               hold_action:
                 action: more-info
+      - type: custom:bubble-card
+        card_type: separator
+        name: Closet Lights
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+          value_style: switch
+        sub_button:
+          main:
+            - entity: light.walk_in_closet_all_lights
+              name: 'Off'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.walk_in_closet_all_lights') !== 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_off
+                target:
+                  entity_id: light.walk_in_closet_all_lights
+            - entity: light.walk_in_closet_all_lights
+              name: 'On'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.walk_in_closet_all_lights') === 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_on
+                target:
+                  entity_id: light.walk_in_closet_all_lights
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          sign: switch
+        sub_button:
+          main: []
+          bottom:
             - entity: light.walk_in_closet_left_light
-              name: Closet Left
+              name: Left
               icon: mdi:lightbulb-outline
               origami_tiles:
                 state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
@@ -90,7 +167,7 @@ cards:
               hold_action:
                 action: more-info
             - entity: light.walk_in_closet_right_light
-              name: Closet Right
+              name: Right
               icon: mdi:lightbulb-outline
               origami_tiles:
                 state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
