@@ -179,7 +179,7 @@ sections:
               - type: custom:bubble-card
                 card_type: button
                 button_type: switch
-                entity: switch.xiaomi_iv02_f7b6_pet_drinking_fountain
+                entity: switch.xiaomi_iv02_0138_pet_drinking_fountain
                 name: Master Bedroom
                 icon: mdi:fountain
                 modules:
@@ -199,7 +199,7 @@ sections:
               - type: custom:bubble-card
                 card_type: button
                 button_type: switch
-                entity: switch.xiaomi_iv02_0138_pet_drinking_fountain
+                entity: switch.xiaomi_iv02_f7b6_pet_drinking_fountain
                 name: Hobby Room
                 icon: mdi:fountain
                 modules:
@@ -229,7 +229,7 @@ sections:
                 sub_button:
                   main: []
                   bottom:
-                    - entity: binary_sensor.xiaomi_iv02_f7b6_water_shortage_status
+                    - entity: binary_sensor.xiaomi_iv02_0138_water_shortage_status
                       name: Master Bedroom Water
                       icon: mdi:water-outline
                       origami_tiles:
@@ -238,10 +238,10 @@ sections:
                           'off': Full
                         state_color:
                           'on': var(--error-color)
-                    - entity: sensor.xiaomi_iv02_f7b6_filter_left_time
+                    - entity: sensor.xiaomi_iv02_0138_filter_left_time
                       name: Master Bedroom Filter
                       icon: mdi:air-filter
-                    - entity: binary_sensor.xiaomi_iv02_0138_water_shortage_status
+                    - entity: binary_sensor.xiaomi_iv02_f7b6_water_shortage_status
                       name: Hobby Room Water
                       icon: mdi:water-outline
                       origami_tiles:
@@ -250,7 +250,7 @@ sections:
                           'off': Full
                         state_color:
                           'on': var(--error-color)
-                    - entity: sensor.xiaomi_iv02_0138_filter_left_time
+                    - entity: sensor.xiaomi_iv02_f7b6_filter_left_time
                       name: Hobby Room Filter
                       icon: mdi:air-filter
           - type: vertical-stack

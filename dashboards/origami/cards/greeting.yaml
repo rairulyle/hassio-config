@@ -29,9 +29,9 @@ cards:
         name: Master Bedroom Litter Box
       - entity: binary_sensor.neakasa_m1_waste_bucket_full_2
         name: Hallway Litter Box
-      - entity: binary_sensor.xiaomi_iv02_f7b6_water_shortage_status
-        name: Master Bedroom Fountain
       - entity: binary_sensor.xiaomi_iv02_0138_water_shortage_status
+        name: Master Bedroom Fountain
+      - entity: binary_sensor.xiaomi_iv02_f7b6_water_shortage_status
         name: Hobby Room Fountain
       - entity: binary_sensor.doorbell_visitor
         name: Doorbell
