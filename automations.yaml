@@ -180,17 +180,19 @@
   mode: parallel
 - id: master_bathroom_exhaust_fan_with_lights
   alias: 'Master bathroom: run the exhaust fan with the lights'
-  description: Run the exhaust fan (wall switch L3) while any bathroom light is on,
-    and for 5 minutes after they all go off.
+  description: Run the exhaust fan (wall switch L3) while the shower or door light
+    is on, and for 5 minutes after both go off. The closet lamps share the room but
+    don't run the fan.
   triggers:
   - trigger: state
-    entity_id: light.master_bathroom_all_lights
+    entity_id:
+    - light.master_bathroom_shower_light
+    - light.master_bathroom_door_light
     to: 'on'
     id: lights_on
-  - trigger: state
-    entity_id: light.master_bathroom_all_lights
-    from: 'on'
-    to: 'off'
+  - trigger: template
+    value_template: '{{ is_state(''light.master_bathroom_shower_light'', ''off'')
+      and is_state(''light.master_bathroom_door_light'', ''off'') }}'
     for:
       minutes: 5
     id: lights_off
