@@ -106,6 +106,7 @@ sections:
                 modules:
                   - origami_base
                   - origami_climate
+                  - thermostat_stepper
                 origami_base:
                   group: true
                   tile: true

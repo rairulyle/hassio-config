@@ -1,0 +1,50 @@
+thermostat_stepper:
+  name: "Thermostat Stepper"
+  version: "1.0.0"
+  supported:
+    - button
+  description: "Makes sub-buttons that run script.thermostat_step respond at once: the readout shows the new target on every tap, and one climate.set_temperature goes out after the last tap. Put it after origami_climate."
+  code: |-
+    ${(() => {
+      const st = card._stepper ?? (card._stepper = { pending: null, timer: null });
+      st.hass = hass;
+      const items = this.config.sub_button?.main ?? (Array.isArray(this.config.sub_button) ? this.config.sub_button : []);
+      st.items = items;
+      const target = (h, id) => h.states[id]?.attributes?.temperature;
+      const show = (v) => card.querySelectorAll(".bubble-sub-button").forEach((el) => {
+        const n = Number(el.className.match(/bubble-sub-button-(\d+)/)?.[1]);
+        const item = st.items[n - 1];
+        if (item?.css_class !== "readout") return;
+        const box = el.querySelector(".bubble-sub-button-name-container");
+        const text = (card._org?.num ? card._org.num(st.hass, v) : String(v)) + "°";
+        if (box && box.textContent !== text) box.textContent = text;
+      });
+      const p = st.pending;
+      if (p && (target(hass, p.entity) === p.value || Date.now() > p.until)) st.pending = null;
+      else if (p) show(p.value);
+      if (!st.listen) {
+        st.listen = true;
+        card.addEventListener("hass-action", (e) => {
+          if (e.detail?.action !== "tap") return;
+          const el = e.composedPath().find((x) => x.classList?.contains("bubble-sub-button"));
+          const n = Number(el?.className.match(/bubble-sub-button-(\d+)/)?.[1]);
+          const act = st.items[n - 1]?.tap_action;
+          if (act?.perform_action !== "script.thermostat_step") return;
+          const id = act.data?.thermostat;
+          const a = st.hass.states[id]?.attributes ?? {};
+          const base = st.pending?.entity === id ? st.pending.value : a.temperature;
+          if (typeof base !== "number") return;
+          e.stopPropagation();
+          const step = Number(act.data?.step) || 0;
+          const value = Math.min(a.max_temp ?? Infinity, Math.max(a.min_temp ?? -Infinity, Math.round((base + step) * 10) / 10));
+          st.pending = { entity: id, value, until: Date.now() + 10000 };
+          show(value);
+          clearTimeout(st.timer);
+          st.timer = setTimeout(() => {
+            if (st.pending) st.pending.until = Date.now() + 10000;
+            st.hass.callService("climate", "set_temperature", { entity_id: id, temperature: value });
+          }, 700);
+        }, true);
+      }
+      return "";
+    })()}
