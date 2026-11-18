@@ -383,7 +383,7 @@ sections:
                 card_type: button
                 button_type: switch
                 entity: switch.hobby_room_person1_shelve_socket
-                name: PC Socket
+                name: Shelve Socket
                 icon: mdi:desktop-tower-monitor
                 modules:
                   - origami_base
