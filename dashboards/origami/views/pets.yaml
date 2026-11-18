@@ -93,8 +93,6 @@ sections:
                       icon: mdi:food-drumstick-outline
                       show_name: true
                       show_background: true
-                      origami_base:
-                        'on': true
                       tap_action:
                         action: perform-action
                         perform_action: script.turn_on

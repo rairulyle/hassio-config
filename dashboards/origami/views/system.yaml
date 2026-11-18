@@ -67,7 +67,7 @@ sections:
                       origami_base:
                         name: "${state === 'create_backup' ? 'Backing up' : 'Back up'}"
                         icon: "${state === 'create_backup' ? 'mdi:timer-sand' : ''}"
-                        'on': true
+                        'on': ${state === 'create_backup'}
                       tap_action:
                         action: perform-action
                         perform_action: backup.create_automatic
