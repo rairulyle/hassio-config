@@ -382,8 +382,8 @@ sections:
               - type: custom:bubble-card
                 card_type: button
                 button_type: switch
-                entity: switch.hobby_room_person1_pc_socket
-                name: PC socket
+                entity: switch.hobby_room_person1_shelve_socket
+                name: PC Socket
                 icon: mdi:desktop-tower-monitor
                 modules:
                   - origami_base
