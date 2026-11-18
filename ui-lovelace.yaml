@@ -14,7 +14,6 @@ views:
   - !include /config/dashboards/origami/views/rooms-hallway.yaml
   - !include /config/dashboards/origami/views/rooms-carport.yaml
   - !include /config/dashboards/origami/views/pets.yaml
-  - !include /config/dashboards/origami/views/cameras.yaml
   - !include /config/dashboards/origami/views/doorbell.yaml
   - !include /config/dashboards/origami/views/people.yaml
   - !include /config/dashboards/origami/views/system.yaml

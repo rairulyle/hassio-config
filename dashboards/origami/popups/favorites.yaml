@@ -61,10 +61,10 @@ cards:
               name: Cameras
               icon: mdi:cctv
               origami_tiles:
-                state: 9 cameras
+                state: 9 Cameras
               tap_action:
                 action: navigate
-                navigation_path: /lovelace/cameras
+                navigation_path: /ccab4aaf_frigate-proxy
       - type: custom:bubble-card
         card_type: separator
         name: Devices
