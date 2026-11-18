@@ -384,7 +384,7 @@ sections:
                 button_type: switch
                 entity: switch.hobby_room_person1_shelve_socket
                 name: Shelve Socket
-                icon: mdi:desktop-tower-monitor
+                icon: mdi:power-socket
                 modules:
                   - origami_base
                 origami_base:
