@@ -1179,3 +1179,242 @@
             event_data:
               entity_id: '{{ ac }}'
   mode: parallel
+- id: gate_alert_on_open
+  alias: 'Gate: alert when a gate opens'
+  description: High-importance push to Person 1 and Person 2 when the Pedestrian Gate has
+    been open for 15 seconds (Frigate's gate classifier, so a brief misread sends
+    nothing) or reports jammed, and when the Carport Gate unlocks. The Pedestrian
+    Gate push carries a Main Door camera snapshot and opens the Doorbell view. The
+    push clears from both phones once that gate is locked again.
+  triggers:
+  - trigger: state
+    entity_id: sensor.pedestrian_gate
+    to: open
+    for:
+      seconds: 15
+    id: open
+  - trigger: state
+    entity_id: sensor.pedestrian_gate
+    to: jammed
+    id: jammed
+  - trigger: state
+    entity_id: lock.carport_gate
+    not_from:
+    - unavailable
+    - unknown
+    to:
+    - unlocked
+    - open
+    id: open
+  - trigger: state
+    entity_id:
+    - sensor.pedestrian_gate
+    - lock.carport_gate
+    to: locked
+    id: locked
+  conditions: []
+  actions:
+  - variables:
+      phones:
+      - notify.mobile_app_person1_galaxy_z_fold8_ultra
+      - notify.mobile_app_person2_galaxy_z_fold8
+      pedestrian: '{{ trigger.entity_id == ''sensor.pedestrian_gate'' }}'
+      gate: '{{ ''Pedestrian Gate'' if pedestrian else ''Carport Gate'' }}'
+      tag: gate-{{ trigger.entity_id.split('.')[1] | replace('_', '-') }}
+      push: '{% set base = {''importance'': ''high'', ''priority'': ''high'', ''ttl'':
+        0, ''channel'': ''Gate'', ''tag'': tag, ''clickAction'': ''/lovelace/doorbell''
+        if pedestrian else ''/lovelace/rooms-carport''} %} {{ dict(base, image=''/api/camera_proxy/camera.porch_main_door_camera'')
+        if pedestrian else base }}'
+  - repeat:
+      for_each: '{{ phones }}'
+      sequence:
+      - if:
+        - condition: trigger
+          id: locked
+        then:
+        - action: '{{ repeat.item }}'
+          continue_on_error: true
+          data:
+            message: clear_notification
+            data:
+              tag: '{{ tag }}'
+        else:
+        - action: '{{ repeat.item }}'
+          continue_on_error: true
+          data:
+            title: "{{ '⚠️ ' ~ gate ~ ' is jammed' if trigger.id == 'jammed' else
+              '🚪 ' ~ gate ~ ' is ' ~ ('open' if pedestrian else 'unlocked') }}"
+            message: Since {{ now().strftime('%-I:%M %p') }}
+            data: '{{ push }}'
+  mode: queued
+  max: 10
+- id: home_alert_device_care
+  alias: 'Home: alert when a device needs care'
+  description: Push to Person 1 and Person 2 when a device needs a hand. At 9 AM, a list of
+    batteries below 20 % (every battery sensor in %, minus phones, watches, Browser
+    Mod browsers and the Xiaomi appliances, named area + device, as the old System
+    view filtered them). Any time, a fountain low on water for 15 minutes or with
+    3 days of filter left, a litter box with a full waste bin, asking to be cleaned
+    or under 20 % sand, a feeder low on food, and the purifier filter with a week
+    left. Each push has its own tag and clears from both phones when the device is
+    fine again. Low importance, "Home care" channel.
+  triggers:
+  - trigger: time
+    at: '09:00:00'
+    id: battery
+  - trigger: state
+    entity_id:
+    - binary_sensor.xiaomi_iv02_f7b6_water_shortage_status
+    - binary_sensor.xiaomi_iv02_0138_water_shortage_status
+    to: 'on'
+    for:
+      minutes: 15
+    id: fountain_water
+  - trigger: numeric_state
+    entity_id:
+    - sensor.xiaomi_iv02_f7b6_filter_left_time
+    - sensor.xiaomi_iv02_0138_filter_left_time
+    below: 4
+    id: fountain_filter
+  - trigger: state
+    entity_id:
+    - binary_sensor.neakasa_m1_waste_bucket_full
+    - binary_sensor.neakasa_m1_waste_bucket_full_2
+    to: 'on'
+    id: litter_full
+  - trigger: state
+    entity_id:
+    - binary_sensor.neakasa_m1_needs_cleaning
+    - binary_sensor.neakasa_m1_needs_cleaning_2
+    to: 'on'
+    id: litter_dirty
+  - trigger: numeric_state
+    entity_id:
+    - sensor.neakasa_m1_sand_level
+    - sensor.neakasa_m1_sand_level_2
+    below: 20
+    id: litter_sand
+  - trigger: state
+    entity_id:
+    - sensor.xiaomi_iv2001_dc59_pet_food_left_level
+    - sensor.xiaomi_iv2001_f93f_pet_food_left_level
+    from: normal
+    not_to:
+    - unavailable
+    - unknown
+    id: feeder_food
+  - trigger: numeric_state
+    entity_id: sensor.zhimi_vb4_00ae_filter_left_time
+    below: 8
+    id: purifier_filter
+  - trigger: state
+    entity_id:
+    - binary_sensor.xiaomi_iv02_f7b6_water_shortage_status
+    - binary_sensor.xiaomi_iv02_0138_water_shortage_status
+    - binary_sensor.neakasa_m1_waste_bucket_full
+    - binary_sensor.neakasa_m1_waste_bucket_full_2
+    - binary_sensor.neakasa_m1_needs_cleaning
+    - binary_sensor.neakasa_m1_needs_cleaning_2
+    from: 'on'
+    to: 'off'
+    id: clear
+  - trigger: state
+    entity_id:
+    - sensor.xiaomi_iv2001_dc59_pet_food_left_level
+    - sensor.xiaomi_iv2001_f93f_pet_food_left_level
+    to: normal
+    not_from:
+    - unavailable
+    - unknown
+    id: clear
+  - trigger: numeric_state
+    entity_id:
+    - sensor.xiaomi_iv02_f7b6_filter_left_time
+    - sensor.xiaomi_iv02_0138_filter_left_time
+    - sensor.zhimi_vb4_00ae_filter_left_time
+    above: 20
+    id: clear
+  - trigger: numeric_state
+    entity_id:
+    - sensor.neakasa_m1_sand_level
+    - sensor.neakasa_m1_sand_level_2
+    above: 40
+    id: clear
+  conditions: []
+  actions:
+  - variables:
+      phones:
+      - notify.mobile_app_person1_galaxy_z_fold8_ultra
+      - notify.mobile_app_person2_galaxy_z_fold8
+      entity: '{{ trigger.entity_id | default('''') }}'
+      area: '{{ area_name(entity) if entity else '''' }}'
+      value: '{{ trigger.to_state.state if trigger.to_state is defined and trigger.to_state
+        else '''' }}'
+      low: >-
+        {% set ns = namespace(l=[]) %} {% for s in states.sensor
+             | selectattr('attributes.device_class', 'eq', 'battery')
+             | selectattr('attributes.unit_of_measurement', 'eq', '%')
+             | rejectattr('entity_id', 'in', integration_entities('mobile_app'))
+             | rejectattr('entity_id', 'in', integration_entities('browser_mod'))
+             | rejectattr('entity_id', 'in', integration_entities('xiaomi_miot'))
+             | rejectattr('attributes.restored', 'defined')
+             if is_number(s.state) and s.state | float < 20 %}
+          {% set name = s.name | regex_replace('(?i)\s*battery( level)?$', '') %}
+          {% set a = area_name(s.entity_id) %}
+          {% set name = a ~ ' ' ~ name if a and a not in name else name %}
+          {% set ns.l = ns.l + [name ~ ' · ' ~ s.state | float | round(0) | int ~ '%'] %}
+        {% endfor %} {{ ns.l }}
+      tag: '{{ ''care-batteries'' if trigger.id == ''battery'' else ''care-'' ~ entity
+        | replace(''.'', ''-'') | replace(''_'', ''-'') }}'
+      clearing: '{{ trigger.id == ''clear'' or (trigger.id == ''battery'' and low |
+        count == 0) }}'
+      title: >-
+        {% set t = trigger.id %} {% if t == 'battery' %}🔋 Replace {{ low | count }} {{ 'battery'
+        if low | count == 1 else 'batteries' }} {% elif t == 'fountain_water' %}💧 Refill
+        the {{ area }} fountain {% elif t == 'fountain_filter' %}🔄 Change the {{ area
+        }} fountain filter {% elif t == 'litter_full' %}🗑️ Empty the {{ area }} litter
+        box {% elif t == 'litter_dirty' %}🧹 Clean the {{ area }} litter box {% elif
+        t == 'litter_sand' %}🏖️ Top up the {{ area }} litter box {% elif t == 'feeder_food'
+        %}🍗 Refill {{ device_attr(entity, 'name_by_user') or device_attr(entity,
+        'name') }} {% elif t == 'purifier_filter' %}🌬️ Get a new purifier filter {% endif
+        %}
+      message: >-
+        {% set t = trigger.id %} {% if t == 'battery' %}{{ low | join('\n') }} {% elif
+        t == 'fountain_water' %}Its water has been low since {{ (now() - timedelta(minutes=15)).strftime('%-I:%M
+        %p') }}. {% elif t == 'fountain_filter' %}{{ value | int(0) }} {{ 'day' if
+        value | int(0) == 1 else 'days' }} of filter left. {% elif t == 'litter_full'
+        %}Its waste bin is full. {% elif t == 'litter_dirty' %}It says it needs cleaning.
+        {% elif t == 'litter_sand' %}Sand is at {{ value | int(0) }}%. {% elif t ==
+        'feeder_food' %}{{ area }} · Food is {{ value | replace('_', ' ') | title }}.
+        {% elif t == 'purifier_filter' %}The {{ area }} Air Purifier has {{ value | int(0)
+        }} {{ 'day' if value | int(0) == 1 else 'days' }} of filter left. {% endif %}
+  - condition: template
+    value_template: '{{ clearing or title | trim != '''' }}'
+  - repeat:
+      for_each: '{{ phones }}'
+      sequence:
+      - if:
+        - condition: template
+          value_template: '{{ clearing }}'
+        then:
+        - action: '{{ repeat.item }}'
+          continue_on_error: true
+          data:
+            message: clear_notification
+            data:
+              tag: '{{ tag }}'
+        else:
+        - action: '{{ repeat.item }}'
+          continue_on_error: true
+          data:
+            title: '{{ title | trim }}'
+            message: '{{ message | trim }}'
+            data:
+              importance: low
+              channel: Home care
+              group: home-care
+              tag: '{{ tag }}'
+              clickAction: "{{ '/lovelace/system' if trigger.id == 'battery' else '/lovelace/pets'
+                if trigger.id != 'purifier_filter' else '/lovelace/rooms-living-room' }}"
+  mode: queued
+  max: 20
