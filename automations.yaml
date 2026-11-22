@@ -756,10 +756,10 @@
   max: 10
 - id: hallway_lights_on_person
   alias: 'Hallway: turn on the lights when a person is seen'
-  description: When Frigate sees a person in the hallway once it's dark (sun below
-    -6°, the end of civil dusk), turn on whichever of the hallway and walk-in closet
-    lights are off. Only those are turned off again, once no person has been seen
-    for 15 minutes, so lights switched on by hand are left alone.
+  description: When Frigate sees a person in the hallway once it's getting dark (sun
+    below 3°, about 15 minutes before sunset), turn on whichever of the hallway and
+    walk-in closet lights are off. Only those are turned off again, once no person
+    has been seen for 15 minutes, so lights switched on by hand are left alone.
   triggers:
   - trigger: state
     entity_id: binary_sensor.hallway_camera_person_occupancy
@@ -769,7 +769,7 @@
   - condition: numeric_state
     entity_id: sun.sun
     attribute: elevation
-    below: -6
+    below: 3
   actions:
   - variables:
       lights: '{{ [''light.hallway_all_lights'', ''light.walk_in_closet_all_lights'']
