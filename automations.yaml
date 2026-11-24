@@ -1418,3 +1418,68 @@
                 if trigger.id != 'purifier_filter' else '/lovelace/rooms-living-room' }}"
   mode: queued
   max: 20
+- id: home_mirror_phone_alerts
+  alias: 'Home: mirror phone alerts into HA notifications'
+  description: Copies every alert pushed to Person 1's phone into Home Assistant's notification
+    panel, keyed by the push's tag, and dismisses it when the phone alert is cleared,
+    acknowledged or ignored. Listens for the notify call itself, so any automation
+    that pushes to Person 1's phone shows up here without changes. Skips litter box visits
+    and the "back online" confirmations, which are routine.
+  triggers:
+  - trigger: event
+    event_type: call_service
+    event_data:
+      domain: notify
+      service: mobile_app_person1_galaxy_z_fold8_ultra
+    id: push
+  - trigger: event
+    event_type: mobile_app_notification_action
+    id: action
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: push
+      sequence:
+      - variables:
+          sent: '{{ trigger.event.data.service_data | default({}, true) }}'
+          push: '{{ sent.data | default({}, true) }}'
+          message: '{{ sent.message | default('''') | string }}'
+          note_id: phone-{{ push.tag | default(now().timestamp() | int, true) }}
+          url: '{{ push.clickAction | default('''') }}'
+          link: '{{ (push.actions | default([], true) | selectattr(''action'', ''eq'',
+            ''URI'') | map(attribute=''title'') | first) | default(''Open'', true) }}'
+      - choose:
+        - conditions:
+          - condition: template
+            value_template: '{{ message == ''clear_notification'' }}'
+          sequence:
+          - action: persistent_notification.dismiss
+            data:
+              notification_id: '{{ note_id }}'
+        - conditions:
+          - condition: template
+            value_template: '{{ message != '''' and not message.startswith(''command_'')
+              and message not in [''TTS'', ''remove_channel'', ''request_location_update'']
+              and push.channel | default('''') not in [''Litter box'', ''Camera status'',
+              ''Zigbee coordinator status''] }}'
+          sequence:
+          - action: persistent_notification.create
+            data:
+              notification_id: '{{ note_id }}'
+              title: '{{ sent.title | default(''Home Assistant'', true) }}'
+              message: "{{ message }}{{ '\n\n[' ~ link ~ '](' ~ url ~ ')' if url }}"
+    - conditions:
+      - condition: trigger
+        id: action
+      - condition: template
+        value_template: '{{ trigger.event.data.action | default('''') is match(''FRIGATE_ACK_|DOORBELL_IGNORE$'')
+          }}'
+      sequence:
+      - action: persistent_notification.dismiss
+        data:
+          notification_id: '{% set a = trigger.event.data.action %}{{ ''phone-doorbell''
+            if a == ''DOORBELL_IGNORE'' else ''phone-frigate-urgent-'' ~ a[12:] }}'
+  mode: parallel
+  max: 50
