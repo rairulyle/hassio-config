@@ -23,6 +23,41 @@ cards:
     - type: custom:bubble-card
       card_type: button
       button_type: state
+      entity: sensor.hobby_room_server_rack_climate_sensor_temperature
+      icon: mdi:server
+      name: >-
+        {%- set t = states('sensor.hobby_room_server_rack_climate_sensor_temperature') | float(-1) -%} {%- set h = states('sensor.hobby_room_server_rack_climate_sensor_humidity') | float(-1) -%} {%- if t < 0 -%}No Data {%- elif t >= 35 -%}Too Hot {%- elif t >= 32 -%}Running Warm {%- elif h > 70 -%}Too Humid {%- else -%}All Good {%- endif -%}
+      state_content: "{{ 'Server Rack' }}"
+      scrolling_effect: false
+      modules:
+        - origami_base
+      button_action:
+        tap_action:
+          action: more-info
+      sub_button:
+        main:
+          - entity: sensor.hobby_room_server_rack_climate_sensor_temperature
+            show_name: true
+            show_icon: false
+            show_background: false
+            origami_base:
+              name: >-
+                ${num(state, 0) ? num(state, 0) + '°' : '–'}
+              label: Temp
+            tap_action:
+              action: more-info
+          - entity: sensor.hobby_room_server_rack_climate_sensor_humidity
+            show_name: true
+            show_icon: false
+            show_background: false
+            origami_base:
+              name: ${num(state, 0, '%') || '–'}
+              label: Humidity
+            tap_action:
+              action: more-info
+    - type: custom:bubble-card
+      card_type: button
+      button_type: state
       entity: sensor.system_monitor_last_boot
       icon: mdi:home-assistant
       name: >-
