@@ -140,7 +140,7 @@ sections:
                 card_type: button
                 button_type: switch
                 entity: automation.master_bathroom_run_the_exhaust_fan_with_the_lights
-                name: Runs with the Lights
+                name: Runs Automatically
                 icon: mdi:fan-auto
                 modules:
                   - origami_base
