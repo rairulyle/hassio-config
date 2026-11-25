@@ -181,15 +181,11 @@
 - id: master_bathroom_exhaust_fan_with_lights
   alias: 'Master bathroom: run the exhaust fan while in use or humid'
   description: Run the exhaust fan (wall switch L3) while the presence sensor sees
-    someone, the shower or door light is on, or the humidity is above 75%. Turn it
-    off once all three have been clear for 5 minutes (nobody there, both lights off,
-    humidity below 70%). The closet lamps share the room but don't run the fan.
+    someone or the humidity is above 75%. Turn it off once nobody has been there and
+    the humidity has been below 70% for 5 minutes.
   triggers:
   - trigger: state
-    entity_id:
-    - binary_sensor.master_bathroom_presence_sensor_occupancy
-    - light.master_bathroom_shower_light
-    - light.master_bathroom_door_light
+    entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
     to: 'on'
     id: in_use
   - trigger: numeric_state
@@ -198,9 +194,8 @@
     id: in_use
   - trigger: template
     value_template: '{{ not is_state(''binary_sensor.master_bathroom_presence_sensor_occupancy'',
-      ''on'') and not is_state(''light.master_bathroom_shower_light'', ''on'') and
-      not is_state(''light.master_bathroom_door_light'', ''on'') and states(''sensor.master_bathroom_climate_sensor_humidity'')
-      | float(0) < 70 }}'
+      ''on'') and states(''sensor.master_bathroom_climate_sensor_humidity'') | float(0)
+      < 70 }}'
     for:
       minutes: 5
     id: idle
@@ -229,7 +224,6 @@
         id: startup
       sequence:
       - action: '{{ ''switch.turn_on'' if is_state(''binary_sensor.master_bathroom_presence_sensor_occupancy'',
-          ''on'') or is_state(''light.master_bathroom_shower_light'', ''on'') or is_state(''light.master_bathroom_door_light'',
           ''on'') or states(''sensor.master_bathroom_climate_sensor_humidity'') |
           float(0) >= 70 else ''switch.turn_off'' }}'
         target:
