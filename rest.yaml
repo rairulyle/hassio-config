@@ -16,7 +16,7 @@
       device_class: 'data_rate'
       value_template: '{{ value_json.data.upload | round(2) }}'
 
-- resource: !secret upsnap_device_url
+- resource: !secret upsnap_person1_pc_device_url
   headers:
     Authorization: !secret upsnap_token
   scan_interval: 30
@@ -28,5 +28,20 @@
     - name: 'Person 1 PC MAC'
       value_template: '{{ value_json.mac }}'
     - name: 'Person 1 PC Last Updated'
+      value_template: '{{ value_json.updated }}'
+      device_class: 'timestamp'
+
+- resource: !secret upsnap_person2_pc_device_url
+  headers:
+    Authorization: !secret upsnap_token
+  scan_interval: 30
+  sensor:
+    - name: 'Person 2 PC Status'
+      value_template: '{{ value_json.status }}'
+    - name: 'Person 2 PC IP'
+      value_template: '{{ value_json.ip }}'
+    - name: 'Person 2 PC MAC'
+      value_template: '{{ value_json.mac }}'
+    - name: 'Person 2 PC Last Updated'
       value_template: '{{ value_json.updated }}'
       device_class: 'timestamp'

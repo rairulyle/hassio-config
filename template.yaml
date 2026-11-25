@@ -145,3 +145,26 @@
       state: "{{ saved | count }}"
       attributes:
         saved: "{{ saved }}"
+
+# The PCs block ping from HA, so their on/off state comes from UpSnap on the Unraid server, which can see them.
+- switch:
+    - name: Person 1 PC
+      unique_id: person1_pc
+      default_entity_id: switch.person1_pc
+      icon: mdi:desktop-tower-monitor
+      availability: "{{ has_value('sensor.person1_pc_status') }}"
+      state: "{{ is_state('sensor.person1_pc_status', 'online') }}"
+      turn_on:
+        - action: rest_command.wake_person1_pc
+      turn_off:
+        - action: script.turn_off_person1_pc
+    - name: Person 2 PC
+      unique_id: person2_pc
+      default_entity_id: switch.person2_pc
+      icon: mdi:desktop-tower-monitor
+      availability: "{{ has_value('sensor.person2_pc_status') }}"
+      state: "{{ is_state('sensor.person2_pc_status', 'online') }}"
+      turn_on:
+        - action: rest_command.wake_person2_pc
+      turn_off:
+        - action: script.turn_off_person2_pc

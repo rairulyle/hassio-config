@@ -23,7 +23,6 @@ wake_on_lan:
 rest: !include rest.yaml
 rest_command: !include rest_command.yaml
 sensor: !include sensor.yaml
-switch: !include switch.yaml
 template: !include template.yaml
 automation: !include automations.yaml
 script: !include scripts.yaml

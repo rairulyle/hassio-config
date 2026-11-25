@@ -1,5 +1,11 @@
 wake_person1_pc:
-  url: !secret upsnap_wake_url
+  url: !secret upsnap_person1_pc_wake_url
+  method: GET
+  headers:
+    Authorization: !secret upsnap_token
+
+wake_person2_pc:
+  url: !secret upsnap_person2_pc_wake_url
   method: GET
   headers:
     Authorization: !secret upsnap_token
