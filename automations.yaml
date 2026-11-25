@@ -179,45 +179,63 @@
       swing_mode: '{{ swing }}'
   mode: parallel
 - id: master_bathroom_exhaust_fan_with_lights
-  alias: 'Master bathroom: run the exhaust fan with the lights'
-  description: Run the exhaust fan (wall switch L3) while the shower or door light
-    is on, and for 5 minutes after both go off. The closet lamps share the room but
-    don't run the fan.
+  alias: 'Master bathroom: run the exhaust fan while in use or humid'
+  description: Run the exhaust fan (wall switch L3) while the presence sensor sees
+    someone, the shower or door light is on, or the humidity is above 75%. Turn it
+    off once all three have been clear for 5 minutes (nobody there, both lights off,
+    humidity below 70%). The closet lamps share the room but don't run the fan.
   triggers:
   - trigger: state
     entity_id:
+    - binary_sensor.master_bathroom_presence_sensor_occupancy
     - light.master_bathroom_shower_light
     - light.master_bathroom_door_light
     to: 'on'
-    id: lights_on
+    id: in_use
+  - trigger: numeric_state
+    entity_id: sensor.master_bathroom_climate_sensor_humidity
+    above: 75
+    id: in_use
   - trigger: template
-    value_template: '{{ is_state(''light.master_bathroom_shower_light'', ''off'')
-      and is_state(''light.master_bathroom_door_light'', ''off'') }}'
+    value_template: '{{ not is_state(''binary_sensor.master_bathroom_presence_sensor_occupancy'',
+      ''on'') and not is_state(''light.master_bathroom_shower_light'', ''on'') and
+      not is_state(''light.master_bathroom_door_light'', ''on'') and states(''sensor.master_bathroom_climate_sensor_humidity'')
+      | float(0) < 70 }}'
     for:
       minutes: 5
-    id: lights_off
+    id: idle
+  - trigger: homeassistant
+    event: start
+    id: startup
   conditions: []
   actions:
   - choose:
     - conditions:
       - condition: trigger
-        id: lights_on
+        id: in_use
       sequence:
       - action: switch.turn_on
-        metadata: {}
         target:
           entity_id: switch.master_bathroom_exhaust_fan
-        data: {}
     - conditions:
       - condition: trigger
-        id: lights_off
+        id: idle
       sequence:
       - action: switch.turn_off
-        metadata: {}
         target:
           entity_id: switch.master_bathroom_exhaust_fan
-        data: {}
-  mode: single
+    - conditions:
+      - condition: trigger
+        id: startup
+      sequence:
+      - action: '{{ ''switch.turn_on'' if is_state(''binary_sensor.master_bathroom_presence_sensor_occupancy'',
+          ''on'') or is_state(''light.master_bathroom_shower_light'', ''on'') or is_state(''light.master_bathroom_door_light'',
+          ''on'') or states(''sensor.master_bathroom_climate_sensor_humidity'') |
+          float(0) >= 70 else ''switch.turn_off'' }}'
+        target:
+          entity_id: switch.master_bathroom_exhaust_fan
+  mode: queued
+  max: 10
 - id: carport_start_gate_cooldown
   alias: 'Carport: start the gate cooldown'
   description: Records which gate relay fired and starts the cooldown, including presses
