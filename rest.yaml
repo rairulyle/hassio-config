@@ -21,12 +21,12 @@
     Authorization: !secret upsnap_token
   scan_interval: 30
   sensor:
-    - name: 'DESKTOP1 PC - Status'
+    - name: 'Person 1 PC Status'
       value_template: '{{ value_json.status }}'
-    - name: 'DESKTOP1 PC - IP'
+    - name: 'Person 1 PC IP'
       value_template: '{{ value_json.ip }}'
-    - name: 'DESKTOP1 PC - MAC'
+    - name: 'Person 1 PC MAC'
       value_template: '{{ value_json.mac }}'
-    - name: 'DESKTOP1 PC - Last Updated'
+    - name: 'Person 1 PC Last Updated'
       value_template: '{{ value_json.updated }}'
       device_class: 'timestamp'

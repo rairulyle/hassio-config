@@ -69,8 +69,8 @@ cards:
               icon: mdi:desk-lamp
               tap_action:
                 action: toggle
-            - entity: switch.desktop1_pc_wake_on_lan
-              name: Skullpluggery PC
+            - entity: switch.person1_pc
+              name: Person 1 PC
               icon: mdi:desktop-tower-monitor
               tap_action:
                 action: toggle

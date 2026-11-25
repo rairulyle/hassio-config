@@ -69,8 +69,8 @@ cards:
               icon: mdi:desk-lamp
               tap_action:
                 action: toggle
-            - entity: switch.desktop2_pc_wake_on_lan
-              name: Mosou PC
+            - entity: switch.person2_pc
+              name: Person 2 PC
               icon: mdi:desktop-tower-monitor
               tap_action:
                 action: toggle

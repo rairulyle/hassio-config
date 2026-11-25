@@ -123,8 +123,8 @@ sections:
           - type: custom:bubble-card
             card_type: button
             button_type: switch
-            entity: switch.desktop2_pc_wake_on_lan
-            name: Mosou PC
+            entity: switch.person2_pc
+            name: Person 2 PC
             icon: mdi:desktop-tower-monitor
             modules:
               - origami_base

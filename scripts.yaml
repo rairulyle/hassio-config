@@ -1,5 +1,5 @@
-turn_off_gaming_pc:
-  alias: Turn OFF DESKTOP1 PC
+turn_off_person1_pc:
+  alias: Turn Off Person 1 PC
   sequence:
   - service: hassio.addon_stdin
     data:
@@ -24,8 +24,8 @@ feed_cat:
       - 5
   mode: single
   icon: mdi:cat
-turn_off_desktop2_pc:
-  alias: Turn OFF DESKTOP2 PC
+turn_off_person2_pc:
+  alias: Turn Off Person 2 PC
   sequence:
   - service: hassio.addon_stdin
     data:
