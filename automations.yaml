@@ -1,5 +1,5 @@
 - id: pets_feed_cats_noon
-  alias: 'Pets: feed the cats at noon'
+  alias: 'Pets: Feed the cats at noon'
   description: ''
   triggers:
   - at: '12:00:00'
@@ -12,7 +12,7 @@
     data: {}
   mode: single
 - id: system_theme_on_startup
-  alias: 'System: set the theme on startup'
+  alias: 'System: Set the theme on startup'
   description: ''
   triggers:
   - trigger: homeassistant
@@ -31,7 +31,7 @@
       name: Origami
   mode: single
 - id: pets_feed_reminder
-  alias: 'Pets: remind us to feed the cats'
+  alias: 'Pets: Remind us to feed the cats'
   description: ''
   triggers:
   - at: '22:30:00'
@@ -75,7 +75,7 @@
       entity_id: media_player.google_home_mini
   mode: single
 - id: home_weather_greeting
-  alias: 'Home: greet us with the weather'
+  alias: 'Notifications: Greet us with the weather'
   description: ''
   triggers:
   - at: 07:30:00
@@ -146,7 +146,7 @@
       language: en-gb
   mode: single
 - id: climate_keep_aircon_swing
-  alias: 'Climate: keep the aircon swing on mode change'
+  alias: 'Climate: Keep the aircon swing on mode change'
   description: A mode change only sends the mode to the Faikin, so the Daikin can
     fall back to its own swing for that mode. If the reported swing changes within
     10 seconds of a mode change, send back the swing it had just before.
@@ -179,7 +179,7 @@
       swing_mode: '{{ swing }}'
   mode: parallel
 - id: master_bathroom_exhaust_fan_with_lights
-  alias: 'Master bathroom: run the exhaust fan while in use or humid'
+  alias: 'Climate: Run the master bathroom exhaust fan while in use or humid'
   description: Run the exhaust fan (wall switch L3) while the presence sensor sees
     someone or the humidity is above 75%. Turn it off once nobody has been there and
     the humidity has been below 70% for 5 minutes.
@@ -231,7 +231,7 @@
           entity_id: switch.master_bathroom_exhaust_fan
   mode: single
 - id: carport_start_gate_cooldown
-  alias: 'Carport: start the gate cooldown'
+  alias: 'Security: Start the gate cooldown'
   description: Records which gate relay fired and starts the cooldown, including presses
     from the Tuya app.
   triggers:
@@ -254,7 +254,7 @@
       entity_id: timer.carport_gate_cooldown
   mode: single
 - id: carport_gate_locked_when_online
-  alias: 'Carport: mark the gate locked when back online'
+  alias: 'Security: Mark the gate locked when back online'
   description: When the gate relay comes back online (or HA starts), assume the gate
     is locked.
   triggers:
@@ -272,7 +272,7 @@
       option: Lock
   mode: single
 - id: cameras_offline_alert
-  alias: 'Cameras: alert when a camera goes offline'
+  alias: 'Security: Alert when a camera goes offline'
   description: High-priority push to Person 1 and Person 2 when a Frigate camera has been
     unavailable for 2 minutes, one "Frigate offline" alert (camera alerts paused)
     when Frigate itself is down, and a quiet note when things come back.
@@ -483,7 +483,7 @@
   mode: parallel
   max: 25
 - id: gate_doorbell_ring
-  alias: 'Gate: ring our phones on a doorbell press'
+  alias: 'Security: Ring our phones on a doorbell press'
   description: The Reolink doorbell's Visitor button at the pedestrian gate rings
     Person 1's and Person 2's phones (high priority, "Doorbell" channel) with a snapshot.
     Answer opens the Doorbell view (/lovelace/doorbell) for live video and two-way
@@ -536,7 +536,7 @@
   mode: single
   max_exceeded: silent
 - id: cameras_threat_alert
-  alias: 'Cameras: alert on a potential threat'
+  alias: 'Security: Alert on a potential threat'
   description: Push to Person 1 and Person 2 when Frigate's GenAI (Gemini) review summary
     rates an alert as potential_threat_level 1 (high-priority "Frigate review" notification)
     or 2 (URGENT alarm_stream notification, TTS on speakers, re-sent once if nobody
@@ -682,7 +682,7 @@
   mode: parallel
   max: 10
 - id: motion_lights_hallway_closet
-  alias: 'Lights: turn on the hallway and closet lights on motion'
+  alias: 'Lights: Turn on the hallway and closet lights on motion'
   description: When it reads dim or the sun is below 3° (about 15 minutes before sunset),
     hallway motion turns on the hallway lights, and master bathroom motion turns on
     both the hallway and closet lights. While the master bathroom presence sensor sees
@@ -785,7 +785,7 @@
             entity_id: light.hallway_all_lights
   mode: queued
 - id: presence_lights_master_bathroom
-  alias: 'Lights: turn on the master bathroom lights on presence'
+  alias: 'Lights: Turn on the master bathroom lights on presence'
   description: Turn on the shower and door lights when the presence sensor sees someone
     and the sun is below 3° (about 15 minutes before sunset). Turn them off once nobody
     has been there for 2 minutes.
@@ -823,7 +823,7 @@
           entity_id: light.master_bathroom_bathroom_lights
   mode: single
 - id: zigbee_coordinator_left_ethernet
-  alias: 'Zigbee: alert when the coordinator leaves Ethernet'
+  alias: 'System: Alert when the Zigbee coordinator leaves Ethernet'
   description: High-priority alert on Person 1's phone when the SLZB-MR4U leaves Ethernet
     mode (USB or Wi-Fi). Zigbee2MQTT can't reach tcp://192.168.10.20:6638 then, so
     every Zigbee device is down. The SMLIGHT integration polls slowly, so a Zigbee2MQTT
@@ -904,7 +904,7 @@
             clickAction: '{{ slzb_url }}'
   mode: queued
 - id: zigbee2mqtt_restart_when_offline
-  alias: 'Zigbee: restart Zigbee2MQTT when its bridge stays offline'
+  alias: 'System: Restart Zigbee2MQTT when its bridge stays offline'
   description: Starts the Zigbee2MQTT app when its bridge has been offline for 2 minutes.
     The Supervisor watchdog gives up after about 30 seconds of failed starts, so a
     short network drop (like the UniFi switch restarting overnight) used to leave
@@ -956,7 +956,7 @@
   mode: parallel
   max: 2
 - id: pets_litter_box_visit
-  alias: 'Pets: notify on a litter box visit'
+  alias: 'Pets: Notify on a litter box visit'
   description: Push to Person 1 and Person 2 when a cat uses a Neakasa M1 litter box, naming
     the cat, the box and its weight. Triggered by the per-box cat sensors (sensor.<cat>_last_visit_<box>),
     so a visit the box didn't match to a cat sends nothing. The Neakasa cloud records
@@ -1015,7 +1015,7 @@
   mode: queued
   max: 10
 - id: dashboard_follow_person_room
-  alias: 'Dashboard: follow the person to their room'
+  alias: 'Dashboard: Follow the person to their room'
   description: 'Moves a person''s open dashboards (browsers registered in Browser
     Mod) to the page of the room Bermuda puts them in, or back to the overview once
     it loses them. Only screens on the overview or a room page move. "Dashboard: open
@@ -1060,7 +1060,7 @@
   mode: queued
   max: 10
 - id: dashboard_open_person_room
-  alias: 'Dashboard: open on the person''s room'
+  alias: 'Dashboard: Open on the person''s room'
   description: 'When a dashboard comes to the foreground after the page was loaded,
     the app was opened or reconnected, or it was hidden for 5+ minutes, moves it from
     the overview or a room page to the page of the room its user is in (dashboard_view
@@ -1111,7 +1111,7 @@
   mode: parallel
   max: 10
 - id: blinds_close_at_sunset
-  alias: 'Blinds: close every blind at sunset'
+  alias: 'Blinds: Close every blind at sunset'
   description: Fully closes every blind in the house when the sun sets. Offline blinds
     are skipped.
   triggers:
@@ -1129,7 +1129,7 @@
       - cover.hobby_room_nook_blinds_curtain
   mode: single
 - id: blinds_sheer_at_sunrise
-  alias: 'Blinds: set the hobby room and master bedroom blinds to sheer at sunrise'
+  alias: 'Blinds: Set the hobby room and master bedroom blinds to sheer at sunrise'
   description: Lowers every hobby room and master bedroom blind to sheer (down, but
     letting light through) when the sun rises.
   triggers:
@@ -1144,7 +1144,7 @@
       - cover.master_bedroom_blinds
   mode: single
 - id: climate_dry_when_humid
-  alias: 'Climate: dry a humid room, then go back to cooling'
+  alias: 'Climate: Dry a humid room, then go back to cooling'
   description: While an aircon is cooling and its room has been above 60% humidity
     for 10 minutes, switch it to dry, keeping its cooling target and fan speed in
     sensor.aircon_dry_restore. Once the room has been below 55% for 10 minutes and
@@ -1257,7 +1257,7 @@
               entity_id: '{{ ac }}'
   mode: parallel
 - id: gate_alert_on_open
-  alias: 'Gate: alert when a gate opens'
+  alias: 'Security: Alert when a gate opens'
   description: High-importance push to Person 1 and Person 2 when the Pedestrian Gate has
     been open for 15 seconds (Frigate's gate classifier, so a brief misread sends
     nothing) or reports jammed, and when the Carport Gate unlocks. The Pedestrian
@@ -1321,7 +1321,7 @@
   mode: queued
   max: 10
 - id: home_alert_device_care
-  alias: 'Home: alert when a device needs care'
+  alias: 'Notifications: Alert when a device needs care'
   description: Push to Person 1 and Person 2 when a device needs a hand. At 9 AM, a list
     of batteries below 20 % (every battery sensor in %, minus phones, watches, Browser
     Mod browsers and the Xiaomi appliances, named area + device, as the old System
@@ -1483,7 +1483,7 @@
   mode: queued
   max: 20
 - id: home_mirror_phone_alerts
-  alias: 'Home: mirror phone alerts into HA notifications'
+  alias: 'Notifications: Mirror phone alerts into HA notifications'
   description: Copies every alert pushed to Person 1's phone into Home Assistant's notification
     panel, keyed by the push's tag, and dismisses it when the phone alert is cleared,
     acknowledged or ignored. Listens for the notify call itself, so any automation
