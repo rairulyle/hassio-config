@@ -120,25 +120,6 @@ sections:
                     sub_button_type: slider
                     always_visible: true
               rows: '2.2'
-          - type: custom:bubble-card
-            card_type: button
-            button_type: switch
-            entity: switch.person2_pc
-            name: Person 2 PC
-            icon: mdi:desktop-tower-monitor
-            modules:
-              - origami_base
-            origami_base:
-              compact: true
-              toggle: true
-              tile: true
-            sub_button:
-              main:
-                - icon: mdi:circle
-                  show_background: true
-                  tap_action:
-                    action: toggle
-            rows: 1
           - type: vertical-stack
             cards:
               - type: custom:bubble-card
