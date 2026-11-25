@@ -774,7 +774,7 @@
     variables:
       occupancy: binary_sensor.master_bathroom_closet_pir_sensor_occupancy
       illumination: sensor.master_bathroom_closet_pir_sensor_illumination
-      light: light.walk_in_closet_all_lights
+      light: light.master_bathroom_closet_lights
   conditions:
   - condition: template
     value_template: '{{ is_state(light, ''off'') }}'
