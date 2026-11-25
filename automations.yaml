@@ -683,9 +683,11 @@
   max: 10
 - id: motion_lights_hallway_closet
   alias: 'Lights: turn on the hallway and closet lights on motion'
-  description: Turn on both the hallway and closet lights when either motion sensor
-    sees motion and that sensor reads dim or the sun is below 3° (about 15 minutes
-    before sunset). Turn both off once neither sensor has seen motion for 15 minutes.
+  description: When it reads dim or the sun is below 3° (about 15 minutes before sunset),
+    hallway motion turns on the hallway lights, and master bathroom motion turns on
+    both the hallway and closet lights. The closet lights turn off after 15 minutes
+    without master bathroom motion, the hallway lights once neither sensor has seen
+    motion for 15 minutes.
   triggers:
   - trigger: state
     entity_id: binary_sensor.hallway_motion_sensor_occupancy
@@ -721,9 +723,7 @@
       sequence:
       - action: light.turn_on
         target:
-          entity_id:
-          - light.hallway_all_lights
-          - light.master_bathroom_closet_lights
+          entity_id: light.hallway_all_lights
     - conditions:
       - condition: trigger
         id: closet_motion
@@ -745,22 +745,32 @@
     - conditions:
       - condition: trigger
         id: still
-      - condition: state
-        entity_id: binary_sensor.hallway_motion_sensor_occupancy
-        state: 'off'
-        for:
-          minutes: 15
-      - condition: state
-        entity_id: binary_sensor.master_bathroom_motion_sensor_occupancy
-        state: 'off'
-        for:
-          minutes: 15
       sequence:
-      - action: light.turn_off
-        target:
-          entity_id:
-          - light.hallway_all_lights
-          - light.master_bathroom_closet_lights
+      - if:
+        - condition: state
+          entity_id: binary_sensor.master_bathroom_motion_sensor_occupancy
+          state: 'off'
+          for:
+            minutes: 15
+        then:
+        - action: light.turn_off
+          target:
+            entity_id: light.master_bathroom_closet_lights
+      - if:
+        - condition: state
+          entity_id: binary_sensor.hallway_motion_sensor_occupancy
+          state: 'off'
+          for:
+            minutes: 15
+        - condition: state
+          entity_id: binary_sensor.master_bathroom_motion_sensor_occupancy
+          state: 'off'
+          for:
+            minutes: 15
+        then:
+        - action: light.turn_off
+          target:
+            entity_id: light.hallway_all_lights
   mode: queued
 - id: presence_lights_master_bathroom
   alias: 'Lights: turn on the master bathroom lights on presence'
