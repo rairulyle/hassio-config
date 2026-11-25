@@ -314,10 +314,19 @@ cards:
       main:
         - icon: mdi:chevron-right
       bottom:
-        - entity: light.master_bathroom_all_lights
+        - entity: sensor.master_bathroom_climate_sensor_temperature
+          icon: mdi:circle
+          origami_base:
+            color: >-
+              ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'], [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'], [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'], [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
+        - entity: sensor.master_bathroom_climate_sensor_temperature
           show_icon: false
           origami_base:
-            name: "${(n => n ? n + \" On\" : \"Off\")(['light.master_bathroom_shower_light', 'light.master_bathroom_door_light', 'light.master_bathroom_closet_left_light', 'light.master_bathroom_closet_right_light'].filter((id) => states(id) === \"on\").length)}"
+            name: ${num(state, 0)}° |
+        - entity: sensor.master_bathroom_climate_sensor_humidity
+          show_icon: false
+          origami_base:
+            name: ${num(state, 0, '%')}
   - type: custom:bubble-card
     card_type: separator
     name: Ground Floor
