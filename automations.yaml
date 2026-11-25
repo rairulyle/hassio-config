@@ -754,42 +754,52 @@
                     title: Acknowledge
   mode: parallel
   max: 10
-- id: hallway_lights_on_person
-  alias: 'Hallway: turn on the lights when a person is seen'
-  description: When Frigate sees a person in the hallway once it's getting dark (sun
-    below 3°, about 15 minutes before sunset), turn on whichever of the hallway and
-    walk-in closet lights are off. Only those are turned off again, once no person
-    has been seen for 15 minutes, so lights switched on by hand are left alone.
+- id: motion_lights_hallway_closet
+  alias: 'Lights: turn on the hallway and closet lights on motion'
+  description: When the hallway or closet PIR sensor detects motion and that room's
+    lights are off, turn them on if the sensor reads dim or the sun is below 3° (about
+    15 minutes before sunset). They are turned off again once that sensor has seen
+    no motion for 15 minutes, so lights switched on by hand are left alone.
   triggers:
   - trigger: state
-    entity_id: binary_sensor.hallway_camera_person_occupancy
-    from: 'off'
+    entity_id: binary_sensor.hallway_pir_sensor_occupancy
     to: 'on'
+    variables:
+      occupancy: binary_sensor.hallway_pir_sensor_occupancy
+      illumination: sensor.hallway_pir_sensor_illumination
+      light: light.hallway_all_lights
+  - trigger: state
+    entity_id: binary_sensor.master_bathroom_closet_pir_sensor_occupancy
+    to: 'on'
+    variables:
+      occupancy: binary_sensor.master_bathroom_closet_pir_sensor_occupancy
+      illumination: sensor.master_bathroom_closet_pir_sensor_illumination
+      light: light.walk_in_closet_all_lights
   conditions:
-  - condition: numeric_state
-    entity_id: sun.sun
-    attribute: elevation
-    below: 3
-  actions:
-  - variables:
-      lights: '{{ [''light.hallway_all_lights'', ''light.walk_in_closet_all_lights'']
-        | select(''is_state'', ''off'') | list }}'
   - condition: template
-    value_template: '{{ lights | count > 0 }}'
+    value_template: '{{ is_state(light, ''off'') }}'
+  - condition: or
+    conditions:
+    - condition: template
+      value_template: '{{ is_state(illumination, ''dim'') }}'
+    - condition: numeric_state
+      entity_id: sun.sun
+      attribute: elevation
+      below: 3
+  actions:
   - action: light.turn_on
     target:
-      entity_id: '{{ lights }}'
+      entity_id: '{{ light }}'
   - wait_for_trigger:
-    - trigger: state
-      entity_id: binary_sensor.hallway_camera_person_occupancy
-      to: 'off'
+    - trigger: template
+      value_template: '{{ is_state(occupancy, ''off'') }}'
       for:
         minutes: 15
   - action: light.turn_off
     target:
-      entity_id: '{{ lights }}'
-  mode: single
-  max_exceeded: silent
+      entity_id: '{{ light }}'
+  mode: parallel
+  max: 4
 - id: zigbee_coordinator_left_ethernet
   alias: 'Zigbee: alert when the coordinator leaves Ethernet'
   description: High-priority alert on Person 1's phone when the SLZB-MR4U leaves Ethernet
