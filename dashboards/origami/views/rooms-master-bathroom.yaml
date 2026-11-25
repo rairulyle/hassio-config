@@ -80,7 +80,7 @@ sections:
             cards:
               - type: custom:bubble-card
                 card_type: separator
-                name: Air
+                name: Climate
                 modules:
                   - origami_base
                   - origami_header
