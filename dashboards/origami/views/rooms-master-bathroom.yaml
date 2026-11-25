@@ -76,6 +76,25 @@ sections:
                             navigation_path: '#lights_master_bathroom'
                 state_content: state
                 rows: auto
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: automation.lights_turn_on_the_master_bathroom_lights_on_presence
+                name: Lights on Presence
+                icon: mdi:motion-sensor
+                modules:
+                  - origami_base
+                origami_base:
+                  compact: true
+                  toggle: true
+                  tile: true
+                sub_button:
+                  main:
+                    - icon: mdi:circle
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                rows: 1
           - type: vertical-stack
             cards:
               - type: custom:bubble-card
