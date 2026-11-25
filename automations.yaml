@@ -882,6 +882,58 @@
             tag: slzb-mode-restored
             clickAction: '{{ slzb_url }}'
   mode: queued
+- id: zigbee2mqtt_restart_when_offline
+  alias: 'Zigbee: restart Zigbee2MQTT when its bridge stays offline'
+  description: Starts the Zigbee2MQTT app when its bridge has been offline for 2 minutes.
+    The Supervisor watchdog gives up after about 30 seconds of failed starts, so a
+    short network drop (like the UniFi switch restarting overnight) used to leave
+    Zigbee down until someone started it by hand. Retries every 3 minutes for 30 minutes,
+    then alerts Person 1's phone.
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.zigbee2mqtt_bridge_connection_state
+    - binary_sensor.zigbee2mqtt_gf_bridge_connection_state
+    to: 'off'
+    for:
+      minutes: 2
+  conditions: []
+  actions:
+  - variables:
+      bridge: '{{ trigger.entity_id }}'
+      app: "{{ {'binary_sensor.zigbee2mqtt_bridge_connection_state': '45df7312_zigbee2mqtt',
+        'binary_sensor.zigbee2mqtt_gf_bridge_connection_state': '8c77aaed_zigbee2mqtt'}[bridge]
+        }}"
+      network: "{{ 'GF' if '_gf_' in bridge else '2F' }}"
+  - repeat:
+      sequence:
+      - action: hassio.app_start
+        data:
+          app: '{{ app }}'
+        continue_on_error: true
+      - wait_template: "{{ is_state(bridge, 'on') }}"
+        timeout:
+          minutes: 3
+      until:
+      - condition: template
+        value_template: "{{ is_state(bridge, 'on') or repeat.index >= 10 }}"
+  - if:
+    - condition: template
+      value_template: "{{ not is_state(bridge, 'on') }}"
+    then:
+    - action: notify.mobile_app_person1_galaxy_z_fold8_ultra
+      data:
+        title: "\U0001F6A8 Zigbee2MQTT {{ network }} won't start"
+        message: Tried to start it for 30 minutes and its bridge is still offline.
+          Check the app log and the coordinator.
+        data:
+          priority: high
+          ttl: 0
+          importance: high
+          channel: Zigbee coordinator
+          tag: z2m-{{ network | lower }}-down
+  mode: parallel
+  max: 2
 - id: pets_litter_box_visit
   alias: 'Pets: notify on a litter box visit'
   description: Push to Person 1 and Person 2 when a cat uses a Neakasa M1 litter box, naming
