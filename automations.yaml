@@ -818,6 +818,39 @@
       entity_id: '{{ light }}'
   mode: parallel
   max: 4
+- id: presence_lights_master_bathroom
+  alias: 'Lights: turn on the master bathroom lights on presence'
+  description: When the master bathroom presence sensor sees someone, the shower and
+    door lights are off and the sun is below 3° (about 15 minutes before sunset), turn
+    them on. They are turned off again once nobody has been there for 2 minutes, so
+    lights switched on by hand are left alone.
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: light.master_bathroom_bathroom_lights
+    state: 'off'
+  - condition: numeric_state
+    entity_id: sun.sun
+    attribute: elevation
+    below: 3
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.master_bathroom_bathroom_lights
+  - wait_for_trigger:
+    - trigger: state
+      entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
+      to: 'off'
+      for:
+        minutes: 2
+  - action: light.turn_off
+    target:
+      entity_id: light.master_bathroom_bathroom_lights
+  mode: single
+  max_exceeded: silent
 - id: zigbee_coordinator_left_ethernet
   alias: 'Zigbee: alert when the coordinator leaves Ethernet'
   description: High-priority alert on Person 1's phone when the SLZB-MR4U leaves Ethernet
