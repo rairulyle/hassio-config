@@ -27,7 +27,7 @@ cards:
         button_type: state
         entity: light.master_bathroom_all_lights
         name: >-
-          {%- set lamps = ['light.master_bathroom_shower_light', 'light.master_bathroom_door_light', 'light.walk_in_closet_left_light', 'light.walk_in_closet_right_light'] -%} {%- set n = lamps | select('is_state', 'on') | list | count -%} {{ 'Lights Off' if n == 0 else n ~ ' of ' ~ lamps | count ~ ' On' }}
+          {%- set lamps = ['light.master_bathroom_shower_light', 'light.master_bathroom_door_light', 'light.master_bathroom_closet_left_light', 'light.master_bathroom_closet_right_light'] -%} {%- set n = lamps | select('is_state', 'on') | list | count -%} {{ 'Lights Off' if n == 0 else n ~ ' of ' ~ lamps | count ~ ' On' }}
         show_icon: false
         state_content: >-
           {%- set t = states.light.master_bathroom_all_lights.last_changed | as_local -%} {{ 'Since ' ~ t.strftime('%H:%M' if t.date() == now().date() else '%b %-d') }}
@@ -157,7 +157,7 @@ cards:
         sub_button:
           main: []
           bottom:
-            - entity: light.walk_in_closet_left_light
+            - entity: light.master_bathroom_closet_left_light
               name: Left
               icon: mdi:lightbulb-outline
               origami_tiles:
@@ -166,7 +166,7 @@ cards:
                 action: toggle
               hold_action:
                 action: more-info
-            - entity: light.walk_in_closet_right_light
+            - entity: light.master_bathroom_closet_right_light
               name: Right
               icon: mdi:lightbulb-outline
               origami_tiles:
