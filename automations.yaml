@@ -366,9 +366,6 @@
   conditions: []
   actions:
   - variables:
-      phones:
-      - notify.mobile_app_person1_galaxy_z_fold8_ultra
-      - notify.mobile_app_person2_galaxy_z_fold8
       frigate_url: /ccab4aaf_frigate-proxy
       cameras:
         doorbell: camera.doorbell_camera
@@ -403,159 +400,129 @@
       - condition: template
         value_template: '{{ camera != '''' and not frigate_down }}'
       sequence:
-      - repeat:
-          for_each: '{{ phones }}'
-          sequence:
-          - action: '{{ repeat.item }}'
-            continue_on_error: true
-            data:
-              title: "\U0001F4F7 Camera offline: {{ name }}"
-              message: '{{ name }} has had no video for 2 minutes (since {{ since
-                }}).'
-              data:
-                priority: high
-                ttl: 0
-                importance: high
-                channel: Camera offline
-                tag: camera-offline-{{ camera }}
-                sticky: 'true'
-                alert_once: true
-                image: /api/camera_proxy/{{ camera_entity }}
-                clickAction: '{{ frigate_url }}'
-                actions:
-                - action: URI
-                  title: Open Frigate
-                  uri: '{{ frigate_url }}'
+      - action: notify.phones
+        continue_on_error: true
+        data:
+          title: "\U0001F4F7 Camera offline: {{ name }}"
+          message: '{{ name }} has had no video for 2 minutes (since {{ since }}).'
+          data:
+            priority: high
+            ttl: 0
+            importance: high
+            channel: Camera offline
+            tag: camera-offline-{{ camera }}
+            sticky: 'true'
+            alert_once: true
+            image: /api/camera_proxy/{{ camera_entity }}
+            clickAction: '{{ frigate_url }}'
+            actions:
+            - action: URI
+              title: Open Frigate
+              uri: '{{ frigate_url }}'
     - conditions:
       - condition: trigger
         id: camera_online
       - condition: template
         value_template: '{{ camera != '''' and outage_minutes | float(0) >= 2 }}'
       sequence:
-      - repeat:
-          for_each: '{{ phones }}'
-          sequence:
-          - action: '{{ repeat.item }}'
-            continue_on_error: true
+      - action: notify.phones
+        continue_on_error: true
+        data:
+          message: clear_notification
+          data:
+            tag: camera-offline-{{ camera }}
+      - if:
+        - condition: template
+          value_template: '{{ not mass_recovery and not frigate_down }}'
+        then:
+        - action: notify.phones
+          continue_on_error: true
+          data:
+            title: '✅ Camera back online: {{ name }}'
+            message: '{{ name }} is streaming again (since {{ since }}).'
             data:
-              message: clear_notification
-              data:
-                tag: camera-offline-{{ camera }}
-          - if:
-            - condition: template
-              value_template: '{{ not mass_recovery and not frigate_down }}'
-            then:
-            - action: '{{ repeat.item }}'
-              continue_on_error: true
-              data:
-                title: '✅ Camera back online: {{ name }}'
-                message: '{{ name }} is streaming again (since {{ since }}).'
-                data:
-                  importance: low
-                  channel: Camera status
-                  tag: camera-online-{{ camera }}
-                  alert_once: true
-                  clickAction: '{{ frigate_url }}'
+              importance: low
+              channel: Camera status
+              tag: camera-online-{{ camera }}
+              alert_once: true
+              clickAction: '{{ frigate_url }}'
     - conditions:
       - condition: trigger
-        id: frigate_mqtt_offline
+        id:
+        - frigate_offline
+        - frigate_mqtt_offline
       sequence:
-      - wait_for_trigger:
-        - trigger: mqtt
-          topic: frigate/available
-          payload: online
-        timeout:
-          minutes: 2
-        continue_on_timeout: true
+      - if:
+        - condition: trigger
+          id: frigate_mqtt_offline
+        then:
+        - wait_for_trigger:
+          - trigger: mqtt
+            topic: frigate/available
+            payload: online
+          timeout:
+            minutes: 2
+          continue_on_timeout: true
       - condition: template
-        value_template: '{{ wait.trigger is none }}'
-      - repeat:
-          for_each: '{{ phones }}'
-          sequence:
-          - action: '{{ repeat.item }}'
-            continue_on_error: true
-            data:
-              title: "\U0001F4F7 Frigate offline"
-              message: Frigate has been offline for 2 minutes (since {{ since }}).
-                Per-camera alerts are paused until it's back.
-              data:
-                priority: high
-                ttl: 0
-                importance: high
-                channel: Camera offline
-                tag: frigate-offline
-                sticky: 'true'
-                alert_once: true
-                clickAction: '{{ frigate_url }}'
-                actions:
-                - action: URI
-                  title: Open Frigate
-                  uri: '{{ frigate_url }}'
-    - conditions:
-      - condition: trigger
-        id: frigate_offline
-      sequence:
-      - repeat:
-          for_each: '{{ phones }}'
-          sequence:
-          - action: '{{ repeat.item }}'
-            continue_on_error: true
-            data:
-              title: "\U0001F4F7 Frigate offline"
-              message: Frigate has been offline for 2 minutes (since {{ since }}).
-                Per-camera alerts are paused until it's back.
-              data:
-                priority: high
-                ttl: 0
-                importance: high
-                channel: Camera offline
-                tag: frigate-offline
-                sticky: 'true'
-                alert_once: true
-                clickAction: '{{ frigate_url }}'
-                actions:
-                - action: URI
-                  title: Open Frigate
-                  uri: '{{ frigate_url }}'
+        value_template: '{{ trigger.id == ''frigate_offline'' or wait.trigger is none
+          }}'
+      - action: notify.phones
+        continue_on_error: true
+        data:
+          title: "\U0001F4F7 Frigate offline"
+          message: Frigate has been offline for 2 minutes (since {{ since }}). Per-camera
+            alerts are paused until it's back.
+          data:
+            priority: high
+            ttl: 0
+            importance: high
+            channel: Camera offline
+            tag: frigate-offline
+            sticky: 'true'
+            alert_once: true
+            clickAction: '{{ frigate_url }}'
+            actions:
+            - action: URI
+              title: Open Frigate
+              uri: '{{ frigate_url }}'
     - conditions:
       - condition: trigger
         id:
         - frigate_online
         - frigate_mqtt_online
       sequence:
-      - repeat:
-          for_each: '{{ phones }}'
-          sequence:
-          - action: '{{ repeat.item }}'
-            continue_on_error: true
+      - action: notify.phones
+        continue_on_error: true
+        data:
+          message: clear_notification
+          data:
+            tag: frigate-offline
+      - if:
+        - condition: trigger
+          id: frigate_online
+        - condition: template
+          value_template: '{{ outage_minutes | float(0) >= 2 }}'
+        then:
+        - action: notify.phones
+          continue_on_error: true
+          data:
+            title: ✅ Frigate back online
+            message: Frigate is running again (since {{ since }}).
             data:
-              message: clear_notification
-              data:
-                tag: frigate-offline
-          - if:
-            - condition: template
-              value_template: '{{ trigger.id == ''frigate_online'' and outage_minutes
-                | float(0) >= 2 }}'
-            then:
-            - action: '{{ repeat.item }}'
-              continue_on_error: true
-              data:
-                title: ✅ Frigate back online
-                message: Frigate is running again (since {{ since }}).
-                data:
-                  importance: low
-                  channel: Camera status
-                  tag: frigate-online
-                  alert_once: true
-                  clickAction: '{{ frigate_url }}'
+              importance: low
+              channel: Camera status
+              tag: frigate-online
+              alert_once: true
+              clickAction: '{{ frigate_url }}'
   mode: parallel
   max: 25
 - id: gate_doorbell_ring
   alias: 'Gate: ring our phones on a doorbell press'
   description: The Reolink doorbell's Visitor button at the pedestrian gate rings
     Person 1's and Person 2's phones (high priority, "Doorbell" channel) with a snapshot.
-    Answer opens the Doorbell view (/lovelace/doorbell) for live video and two-way talk through
-    Frigate. Also announces on the Home Mini and both TVs. 30 s cooldown between rings.
+    Answer opens the Doorbell view (/lovelace/doorbell) for live video and two-way
+    talk through Frigate. Also announces on the Home Mini and both TVs. 30 s cooldown
+    between rings.
   triggers:
   - trigger: state
     entity_id: binary_sensor.doorbell_visitor
@@ -564,35 +531,29 @@
   conditions: []
   actions:
   - variables:
-      phones:
-      - notify.mobile_app_person1_galaxy_z_fold8_ultra
-      - notify.mobile_app_person2_galaxy_z_fold8
       door_url: /lovelace/doorbell
       speakers: '{{ [''media_player.google_home_mini'', ''media_player.living_room_tv_2'',
         ''media_player.bedroom_tv''] | reject(''is_state'', [''unavailable'', ''unknown''])
         | list }}'
-  - repeat:
-      for_each: '{{ phones }}'
-      sequence:
-      - action: '{{ repeat.item }}'
-        continue_on_error: true
-        data:
-          title: "\U0001F514 Someone's at the gate"
-          message: The gate doorbell was pressed.
-          data:
-            priority: high
-            ttl: 0
-            importance: high
-            channel: Doorbell
-            tag: doorbell
-            image: /api/camera_proxy/camera.doorbell_camera
-            clickAction: '{{ door_url }}'
-            actions:
-            - action: URI
-              title: Answer
-              uri: '{{ door_url }}'
-            - action: DOORBELL_IGNORE
-              title: Ignore
+  - action: notify.phones
+    continue_on_error: true
+    data:
+      title: "\U0001F514 Someone's at the gate"
+      message: The gate doorbell was pressed.
+      data:
+        priority: high
+        ttl: 0
+        importance: high
+        channel: Doorbell
+        tag: doorbell
+        image: /api/camera_proxy/camera.doorbell_camera
+        clickAction: '{{ door_url }}'
+        actions:
+        - action: URI
+          title: Answer
+          uri: '{{ door_url }}'
+        - action: DOORBELL_IGNORE
+          title: Ignore
   - if:
     - condition: template
       value_template: '{{ speakers | count > 0 }}'
@@ -630,9 +591,6 @@
       | default(none) -%} {{ lvl in [1, 2] and lvl != prev }}'
   actions:
   - variables:
-      phones:
-      - notify.mobile_app_person1_galaxy_z_fold8_ultra
-      - notify.mobile_app_person2_galaxy_z_fold8
       speakers: '{{ [''media_player.google_home_mini'', ''media_player.living_room_tv_2'',
         ''media_player.bedroom_tv''] | reject(''is_state'', [''unavailable'', ''unknown''])
         | list }}'
@@ -667,55 +625,49 @@
       - condition: template
         value_template: '{{ level == 1 }}'
       sequence:
-      - repeat:
-          for_each: '{{ phones }}'
-          sequence:
-          - action: '{{ repeat.item }}'
-            continue_on_error: true
-            data:
-              title: '⚠️ {{ name }}: {{ title }}'
-              message: '{{ summary }}'
-              data:
-                priority: high
-                ttl: 0
-                importance: high
-                channel: Frigate review
-                tag: frigate-{{ review_id }}
-                image: '{{ image }}'
-                clickAction: '{{ frigate_url }}'
-                actions:
-                - action: URI
-                  title: Open Frigate
-                  uri: '{{ frigate_url }}'
+      - action: notify.phones
+        continue_on_error: true
+        data:
+          title: '⚠️ {{ name }}: {{ title }}'
+          message: '{{ summary }}'
+          data:
+            priority: high
+            ttl: 0
+            importance: high
+            channel: Frigate review
+            tag: frigate-{{ review_id }}
+            image: '{{ image }}'
+            clickAction: '{{ frigate_url }}'
+            actions:
+            - action: URI
+              title: Open Frigate
+              uri: '{{ frigate_url }}'
     - conditions:
       - condition: template
         value_template: '{{ level == 2 }}'
       sequence:
-      - repeat:
-          for_each: '{{ phones }}'
-          sequence:
-          - action: '{{ repeat.item }}'
-            continue_on_error: true
-            data:
-              title: "\U0001F6A8 SECURITY: {{ name }}: {{ title }}"
-              message: '{{ summary }}{{ ''
+      - action: notify.phones
+        continue_on_error: true
+        data:
+          title: "\U0001F6A8 SECURITY: {{ name }}: {{ title }}"
+          message: '{{ summary }}{{ ''
 
-                '' ~ first_observation if first_observation else '''' }}'
-              data:
-                priority: high
-                ttl: 0
-                channel: alarm_stream
-                importance: max
-                sticky: 'true'
-                tag: frigate-urgent-{{ review_id }}
-                image: '{{ image }}'
-                clickAction: '{{ frigate_url }}'
-                actions:
-                - action: URI
-                  title: Open Frigate
-                  uri: '{{ frigate_url }}'
-                - action: '{{ ack_action }}'
-                  title: Acknowledge
+            '' ~ first_observation if first_observation else '''' }}'
+          data:
+            priority: high
+            ttl: 0
+            channel: alarm_stream
+            importance: max
+            sticky: 'true'
+            tag: frigate-urgent-{{ review_id }}
+            image: '{{ image }}'
+            clickAction: '{{ frigate_url }}'
+            actions:
+            - action: URI
+              title: Open Frigate
+              uri: '{{ frigate_url }}'
+            - action: '{{ ack_action }}'
+              title: Acknowledge
       - if:
         - condition: template
           value_template: '{{ speakers | count > 0 }}'
@@ -739,31 +691,28 @@
         - condition: template
           value_template: '{{ wait.trigger is none }}'
         then:
-        - repeat:
-            for_each: '{{ phones }}'
-            sequence:
-            - action: '{{ repeat.item }}'
-              continue_on_error: true
-              data:
-                title: "\U0001F6A8 SECURITY: {{ name }}: {{ title }}"
-                message: '{{ summary }}{{ ''
+        - action: notify.phones
+          continue_on_error: true
+          data:
+            title: "\U0001F6A8 SECURITY: {{ name }}: {{ title }}"
+            message: '{{ summary }}{{ ''
 
-                  '' ~ first_observation if first_observation else '''' }}'
-                data:
-                  priority: high
-                  ttl: 0
-                  channel: alarm_stream
-                  importance: max
-                  sticky: 'true'
-                  tag: frigate-urgent-{{ review_id }}
-                  image: '{{ image }}'
-                  clickAction: '{{ frigate_url }}'
-                  actions:
-                  - action: URI
-                    title: Open Frigate
-                    uri: '{{ frigate_url }}'
-                  - action: '{{ ack_action }}'
-                    title: Acknowledge
+              '' ~ first_observation if first_observation else '''' }}'
+            data:
+              priority: high
+              ttl: 0
+              channel: alarm_stream
+              importance: max
+              sticky: 'true'
+              tag: frigate-urgent-{{ review_id }}
+              image: '{{ image }}'
+              clickAction: '{{ frigate_url }}'
+              actions:
+              - action: URI
+                title: Open Frigate
+                uri: '{{ frigate_url }}'
+              - action: '{{ ack_action }}'
+                title: Acknowledge
   mode: parallel
   max: 10
 - id: motion_lights_hallway_closet
@@ -915,7 +864,6 @@
   conditions: []
   actions:
   - variables:
-      phone: notify.mobile_app_person1_galaxy_z_fold8_ultra
       slzb_url: http://192.168.10.20
       mode_name: '{{ {''usb'': ''USB'', ''wifi'': ''Wi-Fi''}.get(states(''sensor.slzb_mr4u_connection_mode''),
         states(''sensor.slzb_mr4u_connection_mode'')) }}'
@@ -931,7 +879,7 @@
       - condition: trigger
         id: mode_changed
       sequence:
-      - action: '{{ phone }}'
+      - action: notify.mobile_app_person1_galaxy_z_fold8_ultra
         data:
           title: "\U0001F6A8 Zigbee down, SLZB-MR4U in {{ mode_name }} mode"
           message: The coordinator left Ethernet mode, so every Zigbee device is offline.
@@ -952,12 +900,12 @@
       - condition: trigger
         id: mode_restored
       sequence:
-      - action: '{{ phone }}'
+      - action: notify.mobile_app_person1_galaxy_z_fold8_ultra
         data:
           message: clear_notification
           data:
             tag: slzb-mode
-      - action: '{{ phone }}'
+      - action: notify.mobile_app_person1_galaxy_z_fold8_ultra
         data:
           title: ✅ SLZB-MR4U back on Ethernet
           message: Zigbee2MQTT can reach the coordinator again.
@@ -1046,9 +994,6 @@
       now() - new < timedelta(hours=1) }}\n"
   actions:
   - variables:
-      phones:
-      - notify.mobile_app_person1_galaxy_z_fold8_ultra
-      - notify.mobile_app_person2_galaxy_z_fold8
       boxes:
         master_bedroom: Master Bedroom
         hallway: Hallway
@@ -1072,16 +1017,13 @@
         if sighting else base }}
 
         '
-  - repeat:
-      for_each: '{{ phones }}'
-      sequence:
-      - action: '{{ repeat.item }}'
-        continue_on_error: true
-        data:
-          title: "\U0001F431 {{ cat | title }} used the {{ boxes[box] }} litter box"
-          message: At {{ visit_time }}{{ ' · ' ~ weight ~ ' kg' if is_number(weight)
-            }}
-          data: '{{ push }}'
+  - action: notify.phones
+    continue_on_error: true
+    data:
+      title: "\U0001F431 {{ cat | title }} used the {{ boxes[box] }} litter box"
+      message: At {{ visit_time }}{{ ' · ' ~ weight ~ ' kg' if is_number(weight)
+        }}
+      data: '{{ push }}'
   mode: queued
   max: 10
 - id: dashboard_follow_person_room
@@ -1362,9 +1304,6 @@
   conditions: []
   actions:
   - variables:
-      phones:
-      - notify.mobile_app_person1_galaxy_z_fold8_ultra
-      - notify.mobile_app_person2_galaxy_z_fold8
       pedestrian: '{{ trigger.entity_id == ''sensor.pedestrian_gate'' }}'
       gate: '{{ ''Pedestrian Gate'' if pedestrian else ''Carport Gate'' }}'
       tag: gate-{{ trigger.entity_id.split('.')[1] | replace('_', '-') }}
@@ -1372,33 +1311,31 @@
         0, ''channel'': ''Gate'', ''tag'': tag, ''clickAction'': ''/lovelace/doorbell''
         if pedestrian else ''/lovelace/rooms-carport''} %} {{ dict(base, image=''/api/camera_proxy/camera.porch_main_door_camera'')
         if pedestrian else base }}'
-  - repeat:
-      for_each: '{{ phones }}'
-      sequence:
-      - if:
-        - condition: trigger
-          id: locked
-        then:
-        - action: '{{ repeat.item }}'
-          continue_on_error: true
-          data:
-            message: clear_notification
-            data:
-              tag: '{{ tag }}'
-        else:
-        - action: '{{ repeat.item }}'
-          continue_on_error: true
-          data:
-            title: "{{ '⚠️ ' ~ gate ~ ' is jammed' if trigger.id == 'jammed' else
-              '🚪 ' ~ gate ~ ' is ' ~ ('open' if pedestrian else 'unlocked') }}"
-            message: Since {{ now().strftime('%-I:%M %p') }}
-            data: '{{ push }}'
+  - if:
+    - condition: trigger
+      id: locked
+    then:
+    - action: notify.phones
+      continue_on_error: true
+      data:
+        message: clear_notification
+        data:
+          tag: '{{ tag }}'
+    else:
+    - action: notify.phones
+      continue_on_error: true
+      data:
+        title: "{{ '⚠️ ' ~ gate ~ ' is jammed' if trigger.id == 'jammed' else
+          '\U0001F6AA ' ~ gate ~ ' is ' ~ ('open' if pedestrian else 'unlocked')
+          }}"
+        message: Since {{ now().strftime('%-I:%M %p') }}
+        data: '{{ push }}'
   mode: queued
   max: 10
 - id: home_alert_device_care
   alias: 'Home: alert when a device needs care'
-  description: Push to Person 1 and Person 2 when a device needs a hand. At 9 AM, a list of
-    batteries below 20 % (every battery sensor in %, minus phones, watches, Browser
+  description: Push to Person 1 and Person 2 when a device needs a hand. At 9 AM, a list
+    of batteries below 20 % (every battery sensor in %, minus phones, watches, Browser
     Mod browsers and the Xiaomi appliances, named area + device, as the old System
     view filtered them). Any time, a fountain low on water for 15 minutes or with
     3 days of filter left, a litter box with a full waste bin, asking to be cleaned
@@ -1407,7 +1344,7 @@
     fine again. Low importance, "Home care" channel.
   triggers:
   - trigger: time
-    at: '09:00:00'
+    at: 09:00:00
     id: battery
   - trigger: state
     entity_id:
@@ -1490,79 +1427,71 @@
   conditions: []
   actions:
   - variables:
-      phones:
-      - notify.mobile_app_person1_galaxy_z_fold8_ultra
-      - notify.mobile_app_person2_galaxy_z_fold8
       entity: '{{ trigger.entity_id | default('''') }}'
       area: '{{ area_name(entity) if entity else '''' }}'
       value: '{{ trigger.to_state.state if trigger.to_state is defined and trigger.to_state
         else '''' }}'
-      low: >-
-        {% set ns = namespace(l=[]) %} {% for s in states.sensor
-             | selectattr('attributes.device_class', 'eq', 'battery')
-             | selectattr('attributes.unit_of_measurement', 'eq', '%')
-             | rejectattr('entity_id', 'in', integration_entities('mobile_app'))
-             | rejectattr('entity_id', 'in', integration_entities('browser_mod'))
-             | rejectattr('entity_id', 'in', integration_entities('xiaomi_miot'))
-             | rejectattr('attributes.restored', 'defined')
-             if is_number(s.state) and s.state | float < 20 %}
-          {% set name = s.name | regex_replace('(?i)\s*battery( level)?$', '') %}
-          {% set a = area_name(s.entity_id) %}
-          {% set name = a ~ ' ' ~ name if a and a not in name else name %}
-          {% set ns.l = ns.l + [name ~ ' · ' ~ s.state | float | round(0) | int ~ '%'] %}
-        {% endfor %} {{ ns.l }}
+      low: "{% set ns = namespace(l=[]) %} {% for s in states.sensor\n     | selectattr('attributes.device_class',
+        'eq', 'battery')\n     | selectattr('attributes.unit_of_measurement', 'eq',
+        '%')\n     | rejectattr('entity_id', 'in', integration_entities('mobile_app'))\n
+        \    | rejectattr('entity_id', 'in', integration_entities('browser_mod'))\n
+        \    | rejectattr('entity_id', 'in', integration_entities('xiaomi_miot'))\n
+        \    | rejectattr('attributes.restored', 'defined')\n     if is_number(s.state)
+        and s.state | float < 20 %}\n  {% set name = s.name | regex_replace('(?i)\\s*battery(
+        level)?$', '') %}\n  {% set a = area_name(s.entity_id) %}\n  {% set name =
+        a ~ ' ' ~ name if a and a not in name else name %}\n  {% set ns.l = ns.l +
+        [name ~ ' · ' ~ s.state | float | round(0) | int ~ '%'] %}\n{% endfor %} {{
+        ns.l }}"
       tag: '{{ ''care-batteries'' if trigger.id == ''battery'' else ''care-'' ~ entity
         | replace(''.'', ''-'') | replace(''_'', ''-'') }}'
-      clearing: '{{ trigger.id == ''clear'' or (trigger.id == ''battery'' and low |
-        count == 0) }}'
-      title: >-
-        {% set t = trigger.id %} {% if t == 'battery' %}🔋 Replace {{ low | count }} {{ 'battery'
-        if low | count == 1 else 'batteries' }} {% elif t == 'fountain_water' %}💧 Refill
-        the {{ area }} fountain {% elif t == 'fountain_filter' %}🔄 Change the {{ area
-        }} fountain filter {% elif t == 'litter_full' %}🗑️ Empty the {{ area }} litter
-        box {% elif t == 'litter_dirty' %}🧹 Clean the {{ area }} litter box {% elif
-        t == 'litter_sand' %}🏖️ Top up the {{ area }} litter box {% elif t == 'feeder_food'
-        %}🍗 Refill {{ device_attr(entity, 'name_by_user') or device_attr(entity,
-        'name') }} {% elif t == 'purifier_filter' %}🌬️ Get a new purifier filter {% endif
-        %}
-      message: >-
-        {% set t = trigger.id %} {% if t == 'battery' %}{{ low | join('\n') }} {% elif
-        t == 'fountain_water' %}Its water has been low since {{ (now() - timedelta(minutes=15)).strftime('%-I:%M
-        %p') }}. {% elif t == 'fountain_filter' %}{{ value | int(0) }} {{ 'day' if
-        value | int(0) == 1 else 'days' }} of filter left. {% elif t == 'litter_full'
-        %}Its waste bin is full. {% elif t == 'litter_dirty' %}It says it needs cleaning.
-        {% elif t == 'litter_sand' %}Sand is at {{ value | int(0) }}%. {% elif t ==
-        'feeder_food' %}{{ area }} · Food is {{ value | replace('_', ' ') | title }}.
-        {% elif t == 'purifier_filter' %}The {{ area }} Air Purifier has {{ value | int(0)
-        }} {{ 'day' if value | int(0) == 1 else 'days' }} of filter left. {% endif %}
+      clearing: '{{ trigger.id == ''clear'' or (trigger.id == ''battery'' and low
+        | count == 0) }}'
+      title: "{% set t = trigger.id %} {% if t == 'battery' %}\U0001F50B Replace {{
+        low | count }} {{ 'battery' if low | count == 1 else 'batteries' }} {% elif
+        t == 'fountain_water' %}\U0001F4A7 Refill the {{ area }} fountain {% elif
+        t == 'fountain_filter' %}\U0001F504 Change the {{ area }} fountain filter
+        {% elif t == 'litter_full' %}\U0001F5D1️ Empty the {{ area }} litter box {%
+        elif t == 'litter_dirty' %}\U0001F9F9 Clean the {{ area }} litter box {% elif
+        t == 'litter_sand' %}\U0001F3D6️ Top up the {{ area }} litter box {% elif
+        t == 'feeder_food' %}\U0001F357 Refill {{ device_attr(entity, 'name_by_user')
+        or device_attr(entity, 'name') }} {% elif t == 'purifier_filter' %}\U0001F32C️
+        Get a new purifier filter {% endif %}"
+      message: '{% set t = trigger.id %} {% if t == ''battery'' %}{{ low | join(''\n'')
+        }} {% elif t == ''fountain_water'' %}Its water has been low since {{ (now()
+        - timedelta(minutes=15)).strftime(''%-I:%M %p'') }}. {% elif t == ''fountain_filter''
+        %}{{ value | int(0) }} {{ ''day'' if value | int(0) == 1 else ''days'' }}
+        of filter left. {% elif t == ''litter_full'' %}Its waste bin is full. {% elif
+        t == ''litter_dirty'' %}It says it needs cleaning. {% elif t == ''litter_sand''
+        %}Sand is at {{ value | int(0) }}%. {% elif t == ''feeder_food'' %}{{ area
+        }} · Food is {{ value | replace(''_'', '' '') | title }}. {% elif t == ''purifier_filter''
+        %}The {{ area }} Air Purifier has {{ value | int(0) }} {{ ''day'' if value
+        | int(0) == 1 else ''days'' }} of filter left. {% endif %}'
   - condition: template
     value_template: '{{ clearing or title | trim != '''' }}'
-  - repeat:
-      for_each: '{{ phones }}'
-      sequence:
-      - if:
-        - condition: template
-          value_template: '{{ clearing }}'
-        then:
-        - action: '{{ repeat.item }}'
-          continue_on_error: true
-          data:
-            message: clear_notification
-            data:
-              tag: '{{ tag }}'
-        else:
-        - action: '{{ repeat.item }}'
-          continue_on_error: true
-          data:
-            title: '{{ title | trim }}'
-            message: '{{ message | trim }}'
-            data:
-              importance: low
-              channel: Home care
-              group: home-care
-              tag: '{{ tag }}'
-              clickAction: "{{ '/lovelace/system' if trigger.id == 'battery' else '/lovelace/pets'
-                if trigger.id != 'purifier_filter' else '/lovelace/rooms-living-room' }}"
+  - if:
+    - condition: template
+      value_template: '{{ clearing }}'
+    then:
+    - action: notify.phones
+      continue_on_error: true
+      data:
+        message: clear_notification
+        data:
+          tag: '{{ tag }}'
+    else:
+    - action: notify.phones
+      continue_on_error: true
+      data:
+        title: '{{ title | trim }}'
+        message: '{{ message | trim }}'
+        data:
+          importance: low
+          channel: Home care
+          group: home-care
+          tag: '{{ tag }}'
+          clickAction: '{{ ''/lovelace/system'' if trigger.id == ''battery'' else
+            ''/lovelace/pets'' if trigger.id != ''purifier_filter'' else ''/lovelace/rooms-living-room''
+            }}'
   mode: queued
   max: 20
 - id: home_mirror_phone_alerts
