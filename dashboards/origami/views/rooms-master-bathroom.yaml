@@ -128,7 +128,6 @@ sections:
                   compact: true
                   toggle: true
                   tile: true
-                  join: first
                 sub_button:
                   main:
                     - icon: mdi:circle
@@ -148,7 +147,6 @@ sections:
                   compact: true
                   toggle: true
                   tile: true
-                  join: last
                 sub_button:
                   main:
                     - icon: mdi:circle
