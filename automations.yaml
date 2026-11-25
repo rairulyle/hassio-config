@@ -685,9 +685,10 @@
   alias: 'Lights: turn on the hallway and closet lights on motion'
   description: When it reads dim or the sun is below 3° (about 15 minutes before sunset),
     hallway motion turns on the hallway lights, and master bathroom motion turns on
-    both the hallway and closet lights. The closet lights turn off after 15 minutes
-    without master bathroom motion, the hallway lights once neither sensor has seen
-    motion for 15 minutes.
+    both the hallway and closet lights. While the master bathroom presence sensor sees
+    someone, both stay on. The closet lights turn off after 2 minutes without master
+    bathroom motion or presence, the hallway lights once none of the three sensors
+    has seen anyone for 2 minutes.
   triggers:
   - trigger: state
     entity_id: binary_sensor.hallway_motion_sensor_occupancy
@@ -701,9 +702,10 @@
     entity_id:
     - binary_sensor.hallway_motion_sensor_occupancy
     - binary_sensor.master_bathroom_motion_sensor_occupancy
+    - binary_sensor.master_bathroom_presence_sensor_occupancy
     to: 'off'
     for:
-      minutes: 15
+      minutes: 2
     id: still
   conditions: []
   actions:
@@ -751,7 +753,12 @@
           entity_id: binary_sensor.master_bathroom_motion_sensor_occupancy
           state: 'off'
           for:
-            minutes: 15
+            minutes: 2
+        - condition: state
+          entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
+          state: 'off'
+          for:
+            minutes: 2
         then:
         - action: light.turn_off
           target:
@@ -761,12 +768,17 @@
           entity_id: binary_sensor.hallway_motion_sensor_occupancy
           state: 'off'
           for:
-            minutes: 15
+            minutes: 2
         - condition: state
           entity_id: binary_sensor.master_bathroom_motion_sensor_occupancy
           state: 'off'
           for:
-            minutes: 15
+            minutes: 2
+        - condition: state
+          entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
+          state: 'off'
+          for:
+            minutes: 2
         then:
         - action: light.turn_off
           target:
