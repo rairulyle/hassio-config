@@ -756,24 +756,24 @@
   max: 10
 - id: motion_lights_hallway_closet
   alias: 'Lights: turn on the hallway and closet lights on motion'
-  description: When the hallway or closet PIR sensor detects motion and that room's
-    lights are off, turn them on if the sensor reads dim or the sun is below 3° (about
+  description: When the hallway or master bathroom motion sensor detects motion and its
+    room's lights are off, turn them on if the sensor reads dim or the sun is below 3° (about
     15 minutes before sunset). They are turned off again once that sensor has seen
     no motion for 15 minutes, so lights switched on by hand are left alone.
   triggers:
   - trigger: state
-    entity_id: binary_sensor.hallway_pir_sensor_occupancy
+    entity_id: binary_sensor.hallway_motion_sensor_occupancy
     to: 'on'
     variables:
-      occupancy: binary_sensor.hallway_pir_sensor_occupancy
-      illumination: sensor.hallway_pir_sensor_illumination
+      occupancy: binary_sensor.hallway_motion_sensor_occupancy
+      illumination: sensor.hallway_motion_sensor_illumination
       light: light.hallway_all_lights
   - trigger: state
-    entity_id: binary_sensor.master_bathroom_closet_pir_sensor_occupancy
+    entity_id: binary_sensor.master_bathroom_motion_sensor_occupancy
     to: 'on'
     variables:
-      occupancy: binary_sensor.master_bathroom_closet_pir_sensor_occupancy
-      illumination: sensor.master_bathroom_closet_pir_sensor_illumination
+      occupancy: binary_sensor.master_bathroom_motion_sensor_occupancy
+      illumination: sensor.master_bathroom_motion_sensor_illumination
       light: light.master_bathroom_closet_lights
   conditions:
   - condition: template
