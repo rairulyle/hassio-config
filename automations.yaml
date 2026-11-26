@@ -1528,11 +1528,11 @@
   max: 50
 - id: climate_cool_the_server_rack
   alias: 'Climate: Cool the hobby room when the server rack runs hot'
-  description: When the server rack has been above 32°C for 10 minutes and nobody
-    is in the hobby room, cool the room to 24°C. Once the rack has been below 29°C
-    for 15 minutes and the room is still empty, turn the aircon off, but only if it
-    is still on the 24°C this automation set. Leaves the aircon alone while someone
-    is in the room.
+  description: While the hobby room has been empty for 10 minutes, cool it to 24°C
+    when the server rack is above 32°C, and turn the aircon off once the rack is
+    below 29°C, but only if it is still on the 24°C this automation set. Checks when
+    the rack crosses either line and when the room empties. Leaves the aircon alone
+    while someone is in the room or just stepped out.
   triggers:
   - trigger: numeric_state
     entity_id: sensor.hobby_room_server_rack_climate_sensor_temperature
@@ -1546,15 +1546,28 @@
     for:
       minutes: 15
     id: cooled
+  - trigger: state
+    entity_id: binary_sensor.hobby_room_occupied
+    to: 'off'
+    for:
+      minutes: 10
+    id: empty
   conditions:
   - condition: state
     entity_id: binary_sensor.hobby_room_occupied
     state: 'off'
+    for:
+      minutes: 10
   actions:
   - choose:
     - conditions:
       - condition: trigger
-        id: hot
+        id:
+        - hot
+        - empty
+      - condition: numeric_state
+        entity_id: sensor.hobby_room_server_rack_climate_sensor_temperature
+        above: 32
       sequence:
       - action: climate.set_temperature
         target:
@@ -1571,7 +1584,12 @@
             tag: server-rack-cooling
     - conditions:
       - condition: trigger
-        id: cooled
+        id:
+        - cooled
+        - empty
+      - condition: numeric_state
+        entity_id: sensor.hobby_room_server_rack_climate_sensor_temperature
+        below: 29
       - condition: state
         entity_id: climate.hobby_room_aircon
         state: cool
