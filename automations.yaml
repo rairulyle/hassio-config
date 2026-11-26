@@ -1526,3 +1526,68 @@
             if a == ''DOORBELL_IGNORE'' else ''phone-frigate-urgent-'' ~ a[12:] }}'
   mode: parallel
   max: 50
+- id: climate_cool_the_server_rack
+  alias: 'Climate: Cool the hobby room when the server rack runs hot'
+  description: When the server rack has been above 32°C for 10 minutes and nobody
+    is in the hobby room, cool the room to 24°C. Once the rack has been below 29°C
+    for 15 minutes and the room is still empty, turn the aircon off, but only if it
+    is still on the 24°C this automation set. Leaves the aircon alone while someone
+    is in the room.
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.hobby_room_server_rack_climate_sensor_temperature
+    above: 32
+    for:
+      minutes: 10
+    id: hot
+  - trigger: numeric_state
+    entity_id: sensor.hobby_room_server_rack_climate_sensor_temperature
+    below: 29
+    for:
+      minutes: 15
+    id: cooled
+  conditions:
+  - condition: state
+    entity_id: binary_sensor.hobby_room_occupied
+    state: 'off'
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: hot
+      sequence:
+      - action: climate.set_temperature
+        target:
+          entity_id: climate.hobby_room_aircon
+        data:
+          hvac_mode: cool
+          temperature: 24
+      - action: notify.phones
+        continue_on_error: true
+        data:
+          title: 🔥 Server rack is hot
+          message: Cooling the empty hobby room to 24°C.
+          data:
+            tag: server-rack-cooling
+    - conditions:
+      - condition: trigger
+        id: cooled
+      - condition: state
+        entity_id: climate.hobby_room_aircon
+        state: cool
+      - condition: state
+        entity_id: climate.hobby_room_aircon
+        attribute: temperature
+        state: 24
+      sequence:
+      - action: climate.turn_off
+        target:
+          entity_id: climate.hobby_room_aircon
+      - action: notify.phones
+        continue_on_error: true
+        data:
+          title: ❄️ Server rack cooled down
+          message: Turned the hobby room aircon off.
+          data:
+            tag: server-rack-cooling
+  mode: single
