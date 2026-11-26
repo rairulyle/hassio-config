@@ -1528,17 +1528,17 @@
   max: 50
 - id: climate_cool_the_server_rack
   alias: 'Climate: Cool the hobby room when the server rack runs hot'
-  description: When the server rack is above 32°C, cool the hobby room. If the room
-    has been empty for 10 minutes, set the aircon to cool at 24°C; if someone is there,
+  description: When the server rack is above 32°C for 15 minutes, cool the hobby room. If the room
+    has been empty for 15 minutes, set the aircon to cool at 24°C; if someone is there,
     only turn it on, keeping their temperature. Once the rack is below 29°C and the
-    room has been empty for 10 minutes, turn the aircon off. Checks when the rack
+    room has been empty for 15 minutes, turn the aircon off. Checks when the rack
     crosses either line and when the room empties.
   triggers:
   - trigger: numeric_state
     entity_id: sensor.hobby_room_server_rack_climate_sensor_temperature
     above: 32
     for:
-      minutes: 10
+      minutes: 15
     id: hot
   - trigger: numeric_state
     entity_id: sensor.hobby_room_server_rack_climate_sensor_temperature
@@ -1550,7 +1550,7 @@
     entity_id: binary_sensor.hobby_room_occupied
     to: 'off'
     for:
-      minutes: 10
+      minutes: 15
     id: empty
   conditions: []
   actions:
@@ -1567,7 +1567,7 @@
         entity_id: binary_sensor.hobby_room_occupied
         state: 'off'
         for:
-          minutes: 10
+          minutes: 15
       sequence:
       - action: climate.set_temperature
         target:
@@ -1613,7 +1613,7 @@
         entity_id: binary_sensor.hobby_room_occupied
         state: 'off'
         for:
-          minutes: 10
+          minutes: 15
       - condition: state
         entity_id: climate.hobby_room_aircon
         state:
