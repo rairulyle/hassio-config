@@ -179,34 +179,28 @@
       swing_mode: '{{ swing }}'
   mode: parallel
 - id: master_bathroom_exhaust_fan_with_lights
-  alias: 'Climate: Run the master bathroom exhaust fan while in use or humid'
+  alias: 'Climate: Run the master bathroom exhaust fan while in use and after a shower'
   description: Run the exhaust fan (wall switch L3) while the presence sensor sees
-    someone or the humidity is more than 10% above outdoors. Turn it off once nobody
-    has been there for 2 minutes and the humidity is less than 5% above outdoors (for
-    5 minutes, if it was humid).
+    someone. After a short visit it turns off 2 minutes after the bathroom empties.
+    After a visit of 10 minutes or more (a shower) it keeps running until the bathroom
+    has been empty for 20 minutes.
   triggers:
   - trigger: state
     entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
     to: 'on'
-    id: in_use
-  - trigger: numeric_state
-    entity_id: sensor.master_bathroom_climate_sensor_humidity
-    value_template: '{{ state.state | float - 10 }}'
-    above: sensor.openweathermap_humidity
     id: in_use
   - trigger: state
     entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
     to: 'off'
     for:
       minutes: 2
-    id: idle
-  - trigger: numeric_state
-    entity_id: sensor.master_bathroom_climate_sensor_humidity
-    value_template: '{{ state.state | float - 5 }}'
-    below: sensor.openweathermap_humidity
+    id: left
+  - trigger: state
+    entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
+    to: 'off'
     for:
-      minutes: 5
-    id: idle
+      minutes: 20
+    id: shower_done
   conditions: []
   actions:
   - choose:
@@ -219,16 +213,21 @@
           entity_id: switch.master_bathroom_exhaust_fan
     - conditions:
       - condition: trigger
-        id: idle
-      - condition: state
-        entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
-        state: 'off'
-        for:
-          minutes: 2
-      - condition: numeric_state
-        entity_id: sensor.master_bathroom_climate_sensor_humidity
-        value_template: '{{ state.state | float - 5 }}'
-        below: sensor.openweathermap_humidity
+        id: left
+      - condition: not
+        conditions:
+        - condition: state
+          entity_id: switch.master_bathroom_exhaust_fan
+          state: 'on'
+          for:
+            minutes: 12
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.master_bathroom_exhaust_fan
+    - conditions:
+      - condition: trigger
+        id: shower_done
       sequence:
       - action: switch.turn_off
         target:
