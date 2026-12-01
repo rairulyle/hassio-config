@@ -168,3 +168,13 @@
         - action: rest_command.wake_person2_pc
       turn_off:
         - action: script.turn_off_person2_pc
+
+- sensor:
+    - name: Master Bathroom Humidity Above Outdoor
+      unique_id: master_bathroom_humidity_above_outdoor
+      default_entity_id: sensor.master_bathroom_humidity_above_outdoor
+      icon: mdi:water-percent
+      unit_of_measurement: "%"
+      state_class: measurement
+      availability: "{{ has_value('sensor.master_bathroom_climate_sensor_humidity') and has_value('sensor.openweathermap_humidity') }}"
+      state: "{{ (states('sensor.master_bathroom_climate_sensor_humidity') | float - states('sensor.openweathermap_humidity') | float) | round(1) }}"
