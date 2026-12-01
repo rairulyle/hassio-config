@@ -190,8 +190,9 @@
     to: 'on'
     id: in_use
   - trigger: numeric_state
-    entity_id: sensor.master_bathroom_humidity_above_outdoor
-    above: 10
+    entity_id: sensor.master_bathroom_climate_sensor_humidity
+    value_template: '{{ state.state | float - 10 }}'
+    above: sensor.openweathermap_humidity
     id: in_use
   - trigger: state
     entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
@@ -200,8 +201,9 @@
       minutes: 2
     id: idle
   - trigger: numeric_state
-    entity_id: sensor.master_bathroom_humidity_above_outdoor
-    below: 5
+    entity_id: sensor.master_bathroom_climate_sensor_humidity
+    value_template: '{{ state.state | float - 5 }}'
+    below: sensor.openweathermap_humidity
     for:
       minutes: 5
     id: idle
@@ -224,8 +226,9 @@
         for:
           minutes: 2
       - condition: numeric_state
-        entity_id: sensor.master_bathroom_humidity_above_outdoor
-        below: 5
+        entity_id: sensor.master_bathroom_climate_sensor_humidity
+        value_template: '{{ state.state | float - 5 }}'
+        below: sensor.openweathermap_humidity
       sequence:
       - action: switch.turn_off
         target:
