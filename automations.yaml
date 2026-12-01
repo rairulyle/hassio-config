@@ -181,16 +181,17 @@
 - id: master_bathroom_exhaust_fan_with_lights
   alias: 'Climate: Run the master bathroom exhaust fan while in use or humid'
   description: Run the exhaust fan (wall switch L3) while the presence sensor sees
-    someone or the humidity is above 75%. Turn it off once nobody has been there for
-    2 minutes and the humidity is below 70% (for 5 minutes, if it was humid).
+    someone or the humidity is more than 10% above outdoors. Turn it off once nobody
+    has been there for 2 minutes and the humidity is less than 5% above outdoors (for
+    5 minutes, if it was humid).
   triggers:
   - trigger: state
     entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
     to: 'on'
     id: in_use
   - trigger: numeric_state
-    entity_id: sensor.master_bathroom_climate_sensor_humidity
-    above: 75
+    entity_id: sensor.master_bathroom_humidity_above_outdoor
+    above: 10
     id: in_use
   - trigger: state
     entity_id: binary_sensor.master_bathroom_presence_sensor_occupancy
@@ -199,8 +200,8 @@
       minutes: 2
     id: idle
   - trigger: numeric_state
-    entity_id: sensor.master_bathroom_climate_sensor_humidity
-    below: 70
+    entity_id: sensor.master_bathroom_humidity_above_outdoor
+    below: 5
     for:
       minutes: 5
     id: idle
@@ -223,8 +224,8 @@
         for:
           minutes: 2
       - condition: numeric_state
-        entity_id: sensor.master_bathroom_climate_sensor_humidity
-        below: 70
+        entity_id: sensor.master_bathroom_humidity_above_outdoor
+        below: 5
       sequence:
       - action: switch.turn_off
         target:
