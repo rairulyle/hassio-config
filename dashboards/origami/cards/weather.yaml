@@ -60,10 +60,11 @@ background_thresholds:
     color: '#eadad3'
     color_dark: '#47332c'
 visibility_fade: true
-remember_switches: true
 card_tap_action:
-  action: toggle
-  entity: origami.forecast
+  action: perform-action
+  perform_action: input_boolean.toggle
+  target:
+    entity_id: input_boolean.weather_forecast
 css: |
   #weather-bg > img { object-position: right bottom; }
   @media (min-width: 768px) { :host { margin: 0px 0px 0px 0px !important; } }
@@ -72,7 +73,7 @@ button_containers:
     padding: var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-4, 16px) calc(var(--ha-space-4, 16px) + 4px)
     visibility:
       - condition: state
-        entity: origami.forecast
+        entity: input_boolean.weather_forecast
         state: 'off'
     buttons:
       - name: Temperature and condition
@@ -117,7 +118,7 @@ button_containers:
     button_icon_size: 28px
     visibility:
       - condition: state
-        entity: origami.forecast
+        entity: input_boolean.weather_forecast
         state: 'on'
     buttons:
       - &day
@@ -126,8 +127,10 @@ button_containers:
         forecast: daily
         forecast_offset: 0
         tap_action:
-          action: toggle
-          entity: origami.forecast
+          action: perform-action
+          perform_action: input_boolean.toggle
+          target:
+            entity_id: input_boolean.weather_forecast
         elements:
           - type: text
             attribute: datetime
