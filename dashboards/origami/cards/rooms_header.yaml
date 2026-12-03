@@ -22,10 +22,8 @@ sub_button:
           'sensor.bedroom_climate_sensor_temperature', 'sensor.hobby_room_climate_sensor_temperature']
           .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
       tap_action:
-        action: perform-action
-        perform_action: input_boolean.toggle
-        target:
-          entity_id: input_boolean.climate_table
+        action: navigate
+        navigation_path: '#popup_climate'
     - name: Aircons
       icon: mdi:snowflake
       origami_header:
@@ -39,10 +37,8 @@ sub_button:
           ${['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon']
           .some((id) => !['off', 'unavailable', 'unknown'].includes(states(id))) ? 'var(--tint)' : ''}
       tap_action:
-        action: perform-action
-        perform_action: input_boolean.toggle
-        target:
-          entity_id: input_boolean.climate_table
+        action: navigate
+        navigation_path: '#popup_climate'
     - name: Climate Table
       entity: input_boolean.climate_table
       icon: mdi:chevron-down
