@@ -38,6 +38,8 @@ cards:
       - entity: binary_sensor.pedestrian_gate_doorbell
         name: Gate Bell
       - vacuum.hallway_robot_vacuum
+      - person.person1
+      - person.person2
     css: |
       :host {
         --origami-pad: var(--ha-space-4);
