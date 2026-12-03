@@ -80,6 +80,39 @@ sections:
                         target:
                           entity_id: button.skullserver_check_container_updates
           - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: sensor.skullserver_cpu_usage
+            show_icon: false
+            show_name: false
+            modules:
+              - origami_base
+              - origami_graph
+            origami_base:
+              frameless: true
+            origami_graph:
+              height: 88px
+              fill: none
+              min: 0
+              values: true
+              entities:
+                - entity: sensor.skullserver_cpu_usage
+                  name: CPU
+                - entity: sensor.skullserver_ram_usage
+                  name: RAM
+                - entity: sensor.skullserver_array_usage
+                  name: Array
+              colors:
+                - from: 80
+                  color: orange
+                - from: 95
+                  color: red
+            tap_action:
+              action: none
+            button_action:
+              tap_action:
+                action: none
+          - type: custom:bubble-card
             card_type: separator
             name: Array
             modules:

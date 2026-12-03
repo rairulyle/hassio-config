@@ -86,6 +86,39 @@ sections:
                         confirmation:
                           text: Restart Home Assistant?
           - type: custom:bubble-card
+            card_type: button
+            button_type: name
+            entity: sensor.system_monitor_processor_use
+            show_icon: false
+            show_name: false
+            modules:
+              - origami_base
+              - origami_graph
+            origami_base:
+              frameless: true
+            origami_graph:
+              height: 88px
+              fill: none
+              min: 0
+              values: true
+              entities:
+                - entity: sensor.system_monitor_processor_use
+                  name: CPU
+                - entity: sensor.system_monitor_memory_usage
+                  name: RAM
+                - entity: sensor.system_monitor_disk_usage
+                  name: Disk
+              colors:
+                - from: 80
+                  color: orange
+                - from: 95
+                  color: red
+            tap_action:
+              action: none
+            button_action:
+              tap_action:
+                action: none
+          - type: custom:bubble-card
             card_type: separator
             name: Maintenance
             modules:
