@@ -8,7 +8,8 @@ scrolling_effect: false
 close_by_clicking_outside: true
 margin: 7px
 margin_top_mobile: 22px
-margin_top_desktop: 30%
+popup_mode: adaptive-dialog
+with_bottom_offset: true
 modules:
   - origami_base
   - origami_popup
