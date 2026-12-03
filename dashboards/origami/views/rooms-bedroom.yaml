@@ -99,6 +99,29 @@ sections:
                           ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'], [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'], [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'], [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
               - type: custom:bubble-card
                 card_type: button
+                button_type: name
+                entity: sensor.bedroom_climate_sensor_temperature
+                show_icon: false
+                show_name: false
+                modules:
+                  - origami_base
+                  - origami_graph
+                origami_base:
+                  frameless: true
+                origami_graph:
+                  entities:
+                    - sensor.bedroom_climate_sensor_temperature
+                    - climate.bedroom_aircon
+                  color: temperature
+                  grid: true
+                  points: last
+                tap_action:
+                  action: more-info
+                button_action:
+                  tap_action:
+                    action: more-info
+              - type: custom:bubble-card
+                card_type: button
                 button_type: switch
                 entity: climate.bedroom_aircon
                 name: Aircon
