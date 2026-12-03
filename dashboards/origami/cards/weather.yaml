@@ -1,11 +1,9 @@
 type: custom:origami-weather
 weather_entity: weather.openweathermap
 color_mode: theme
-card_height: 150px
+card_height: 160px
 card_padding: '0'
 card_offset: 16px 0px 0px 0px
-card_tap_action:
-  action: more-info
 sun_size: 30
 moon_size: 30
 sun_moon_x: dynamic
@@ -62,65 +60,29 @@ background_thresholds:
     color: '#eadad3'
     color_dark: '#47332c'
 visibility_fade: true
+card_tap_action:
+  action: more-info
 css: |
-  #weather-bg > img { object-position: left bottom; }
+  #weather-bg > img { object-position: right bottom; }
   @media (min-width: 768px) { :host { margin: 0px 0px 0px 0px !important; } }
 button_containers:
-  - position: custom
-    position_anchor: top-left
-    padding: 16px 16px 16px 16px
-    button_gap: 6px
+  - name: Now
+    padding: var(--ha-space-4, 16px) var(--ha-space-4, 16px) var(--ha-space-4, 16px) calc(var(--ha-space-4, 16px) + 4px)
     buttons:
-      - entity: sun.sun
-        visibility:
-          - condition: state
-            entity: sun.sun
-            state: above_horizon
-        elements:
-          - type: icon
-            icon: mdi:weather-sunset-down
-          - type: text
-            entity: sun.sun
-            attribute: next_setting
-            size: 12px
-            weight: '700'
-            color: var(--primary-text-color)
-      - entity: sun.sun
-        visibility:
-          - condition: state
-            entity: sun.sun
-            state: below_horizon
-        elements:
-          - type: icon
-            icon: mdi:weather-sunset-up
-          - type: text
-            entity: sun.sun
-            attribute: next_rising
-            size: 12px
-            weight: '700'
-            color: var(--primary-text-color)
-  - position: custom
-    position_anchor: top-right
-    align: end
-    padding: 16px 20px 16px 20px
-    buttons:
-      - entity: weather.openweathermap
+      - name: Temperature and condition
+        entity: weather.openweathermap
         style: vertical
         inner_gap: 6px
-        padding: 0px 0px 0px 0px
         elements:
           - type: text
             size: 12px
             weight: '500'
             overflow: wrap
-            color: var(--primary-text-color)
           - type: text
             attribute: temperature
-            precision: 0
-            format: °
             size: 40px
             weight: '700'
-            color: var(--primary-text-color)
+            precision: 0
+            format: °
 grid_options:
   columns: full
-  rows: auto
