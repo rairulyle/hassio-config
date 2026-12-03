@@ -4,12 +4,6 @@ routes:
     label: Home
     icon: mdi:home-variant-outline
     icon_selected: mdi:home-variant
-  - label: Favorites
-    icon: mdi:star-outline
-    icon_selected: mdi:star
-    tap_action:
-      action: navigate
-      navigation_path: '#popup_favorites'
   - url: /lovelace/pets
     label: Pets
     icon: mdi:cat

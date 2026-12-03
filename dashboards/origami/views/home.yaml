@@ -23,7 +23,6 @@ sections:
       - !include /config/dashboards/origami/popups/lights.yaml
       - !include /config/dashboards/origami/popups/fan_master_bedroom.yaml
       - !include /config/dashboards/origami/popups/fan_hobby_room.yaml
-      - !include /config/dashboards/origami/popups/favorites.yaml
       - !include /config/dashboards/origami/popups/person_person1.yaml
       - !include /config/dashboards/origami/popups/person_person2.yaml
       - !include /config/dashboards/origami/popups/upcoming_tv.yaml
