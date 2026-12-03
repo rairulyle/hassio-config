@@ -30,27 +30,6 @@ cards:
           ['Hobby Room', 'sensor.hobby_room_climate_sensor_temperature', 'sensor.hobby_room_climate_sensor_humidity'],
           ['Master Bathroom', 'sensor.master_bathroom_climate_sensor_temperature', 'sensor.master_bathroom_climate_sensor_humidity'],
           ['Living Room', 'sensor.zhimi_vb4_00ae_temperature', 'sensor.zhimi_vb4_00ae_relative_humidity']] -%}
-          {%- set ns = namespace(h=-1, d=101, c=999, w=-999) -%}
-          {%- for name, t, h in rooms -%}
-            {%- set hv = states(h) | float(-1) | round(0) -%}
-            {%- set tv = states(t) | float(-999) | round(0) -%}
-            {%- set ns.h = [ns.h, hv] | max -%}
-            {%- if hv >= 0 -%}{%- set ns.d = [ns.d, hv] | min -%}{%- endif -%}
-            {%- if tv > -999 -%}{%- set ns.c = [ns.c, tv] | min -%}{%- endif -%}
-            {%- set ns.w = [ns.w, tv] | max -%}
-          {%- endfor -%}
-          {%- if ns.h > 70 -%}Too Humid
-          {%- elif ns.d < 40 -%}Too Dry
-          {%- elif ns.w > 28 -%}Too Warm
-          {%- elif ns.c < 24 -%}Too Cool
-          {%- else -%}All Good
-          {%- endif -%}
-        state_content: >-
-          {%- set rooms = [['Master Bedroom', 'sensor.master_bedroom_climate_sensor_temperature', 'sensor.master_bedroom_climate_sensor_humidity'],
-          ['Bedroom', 'sensor.bedroom_climate_sensor_temperature', 'sensor.bedroom_climate_sensor_humidity'],
-          ['Hobby Room', 'sensor.hobby_room_climate_sensor_temperature', 'sensor.hobby_room_climate_sensor_humidity'],
-          ['Master Bathroom', 'sensor.master_bathroom_climate_sensor_temperature', 'sensor.master_bathroom_climate_sensor_humidity'],
-          ['Living Room', 'sensor.zhimi_vb4_00ae_temperature', 'sensor.zhimi_vb4_00ae_relative_humidity']] -%}
           {%- set ns = namespace(wet='', h=-1, dry='', d=101, cool='', c=999, warm='', w=-999) -%}
           {%- for name, t, h in rooms -%}
             {%- set hv = states(h) | float(-1) | round(0) -%}
@@ -60,12 +39,12 @@ cards:
             {%- if tv > -999 and tv < ns.c -%}{%- set ns.c = tv -%}{%- set ns.cool = name -%}{%- endif -%}
             {%- if tv > ns.w -%}{%- set ns.w = tv -%}{%- set ns.warm = name -%}{%- endif -%}
           {%- endfor -%}
-          {%- set room = ns.wet if ns.h > 70 else ns.dry if ns.d < 40 else ns.warm if ns.w > 28 else ns.cool if ns.c < 24 else '' -%}
-          {%- set acs = ['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'] -%}
-          {%- set running = acs | reject('is_state', 'off') | list | count -%}
-          {%- set cooling = acs | select('is_state_attr', 'hvac_action', 'cooling') | list | count -%}
-          {%- set ac = 'Aircons Off' if running == 0 else (cooling ~ ' of ' ~ acs | count ~ ' Cooling') if cooling else (running ~ ' of ' ~ acs | count ~ ' On') -%}
-          {{ room or ac }}
+          {%- if ns.h > 70 -%}Too Humid · {{ ns.wet }}
+          {%- elif ns.d >= 0 and ns.d < 40 -%}Too Dry · {{ ns.dry }}
+          {%- elif ns.c > -999 and ns.c < 24 -%}Too Cool · {{ ns.cool }}
+          {%- elif ns.w > 28 -%}Too Warm · {{ ns.warm }}
+          {%- else -%}All Good
+          {%- endif -%}
         scrolling_effect: false
         modules:
           - origami_base
@@ -77,16 +56,34 @@ cards:
         rows: auto
         sub_button:
           bottom_layout: rows
-          main: []
+          main:
+            - show_name: true
+              show_icon: false
+              show_background: false
+              origami_base:
+                name: >-
+                  ${(v => v.length ? num(Math.min(...v), 0) + '–' + num(Math.max(...v), 0) + '°' : '–')(
+                  ['sensor.master_bedroom_climate_sensor_temperature', 'sensor.bedroom_climate_sensor_temperature', 'sensor.hobby_room_climate_sensor_temperature', 'sensor.master_bathroom_climate_sensor_temperature', 'sensor.zhimi_vb4_00ae_temperature']
+                  .map((id) => parseFloat(states(id))).filter((x) => !isNaN(x)))}
+                label: >-
+                  ${(v => v.length ? num(Math.min(...v), 0) + '–' + num(Math.max(...v), 0, '%') : '–')(
+                  ['sensor.master_bedroom_climate_sensor_humidity', 'sensor.bedroom_climate_sensor_humidity', 'sensor.hobby_room_climate_sensor_humidity', 'sensor.master_bathroom_climate_sensor_humidity', 'sensor.zhimi_vb4_00ae_relative_humidity']
+                  .map((id) => parseFloat(states(id))).filter((x) => !isNaN(x)))}
+              tap_action:
+                action: none
           bottom:
             - name: Aircons
               group:
-                - name: Turn All Off
+                - name: Aircons On
                   show_name: true
                   show_icon: false
                   origami_base:
                     hidden: ${['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'].every((id) => states(id) === 'off')}
                     'on': true
+                    name: >-
+                      ${(ids => (n => 'Aircons On' + (n ? ' · ' + n + ' of ' + ids.length + ' Cooling' : ''))(
+                      ids.filter((id) => hass.states[id]?.attributes?.hvac_action === 'cooling').length))(
+                      ['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'])}
                   tap_action:
                     action: perform-action
                     perform_action: climate.turn_off
@@ -97,10 +94,26 @@ cards:
                         - climate.hobby_room_aircon
                     confirmation:
                       text: Turn off all aircons?
-                - icon: mdi:snowflake
+                - name: Aircons Off
+                  show_name: true
+                  show_icon: false
+                  origami_base:
+                    hidden: ${!['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'].every((id) => states(id) === 'off')}
+                  tap_action:
+                    action: perform-action
+                    perform_action: climate.turn_on
+                    target:
+                      entity_id:
+                        - climate.master_bedroom_aircon
+                        - climate.bedroom_aircon
+                        - climate.hobby_room_aircon
+                - icon: mdi:air-conditioner
                   fill_width: false
                   origami_base:
-                    hidden: ${['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'].every((id) => states(id) === 'off')}
+                    icon: >-
+                      ${(ids => ids.some((id) => hass.states[id]?.attributes?.hvac_action === 'cooling') ? 'mdi:snowflake'
+                      : ids.every((id) => states(id) === 'off') ? 'mdi:snowflake-off' : '')(
+                      ['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'])}
                     color: >-
                       ${['climate.master_bedroom_aircon', 'climate.bedroom_aircon', 'climate.hobby_room_aircon'].some((id) =>
                       hass.states[id]?.attributes?.hvac_action === 'cooling') ? 'var(--state-climate-cool-color, var(--blue-color))' : ''}
