@@ -53,11 +53,11 @@ carport_gate:
   - condition: state
     entity_id: timer.carport_gate_cooldown
     state: idle
-  - condition: not
-    conditions:
-    - condition: state
-      entity_id: sensor.carport_gate_status
-      state: Offline
+  - condition: state
+    entity_id: lock.carport_gate
+    state:
+    - locked
+    - unlocked
   - action: input_select.select_option
     target:
       entity_id: input_select.carport_gate_last_operation

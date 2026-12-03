@@ -262,8 +262,8 @@
     is locked.
   triggers:
   - trigger: state
-    entity_id: sensor.carport_gate_status
-    from: Offline
+    entity_id: lock.carport_gate
+    from: unavailable
   - trigger: homeassistant
     event: start
   conditions: []

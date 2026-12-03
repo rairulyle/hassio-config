@@ -461,7 +461,7 @@ cards:
       main:
         - icon: mdi:chevron-right
       bottom:
-        - entity: sensor.carport_gate_status
+        - entity: lock.carport_gate
           show_icon: false
           origami_base:
-            name: ${state}
+            name: "${state === 'unavailable' ? 'Offline' : word()}"
