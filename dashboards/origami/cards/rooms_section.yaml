@@ -17,13 +17,8 @@ cards:
               ['sensor.master_bedroom_climate_sensor_temperature', 'sensor.bedroom_climate_sensor_temperature', 'sensor.hobby_room_climate_sensor_temperature']
               .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
           tap_action:
-            action: perform-action
-            perform_action: input_boolean.toggle
-            target:
-              entity_id: input_boolean.climate_table
-          hold_action:
             action: navigate
-            navigation_path: '#popup_climate'
+            navigation_path: '#popup_climate_second_floor'
         - name: Humidity
           icon: mdi:water-percent
           origami_header:
@@ -32,13 +27,8 @@ cards:
               ['sensor.master_bedroom_climate_sensor_humidity', 'sensor.bedroom_climate_sensor_humidity', 'sensor.hobby_room_climate_sensor_humidity']
               .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
           tap_action:
-            action: perform-action
-            perform_action: input_boolean.toggle
-            target:
-              entity_id: input_boolean.climate_table
-          hold_action:
             action: navigate
-            navigation_path: '#popup_climate'
+            navigation_path: '#popup_climate_second_floor'
     modules:
       - origami_base
       - origami_header
@@ -348,13 +338,8 @@ cards:
               ['sensor.zhimi_vb4_00ae_temperature']
               .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
           tap_action:
-            action: perform-action
-            perform_action: input_boolean.toggle
-            target:
-              entity_id: input_boolean.climate_table
-          hold_action:
             action: navigate
-            navigation_path: '#popup_climate'
+            navigation_path: '#popup_climate_ground_floor'
         - name: Humidity
           icon: mdi:water-percent
           origami_header:
@@ -363,13 +348,8 @@ cards:
               ['sensor.zhimi_vb4_00ae_relative_humidity']
               .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
           tap_action:
-            action: perform-action
-            perform_action: input_boolean.toggle
-            target:
-              entity_id: input_boolean.climate_table
-          hold_action:
             action: navigate
-            navigation_path: '#popup_climate'
+            navigation_path: '#popup_climate_ground_floor'
     modules:
       - origami_base
       - origami_header

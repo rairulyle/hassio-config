@@ -28,3 +28,5 @@ sections:
       - !include /config/dashboards/origami/popups/person_person2.yaml
       - !include /config/dashboards/origami/popups/upcoming_tv.yaml
       - !include /config/dashboards/origami/popups/climate.yaml
+      - !include /config/dashboards/origami/popups/climate_second_floor.yaml
+      - !include /config/dashboards/origami/popups/climate_ground_floor.yaml
