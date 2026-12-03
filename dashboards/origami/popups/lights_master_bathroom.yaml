@@ -99,7 +99,7 @@ cards:
               name: Shower
               icon: mdi:lightbulb-outline
               origami_tiles:
-                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
               tap_action:
                 action: toggle
               hold_action:
@@ -108,7 +108,7 @@ cards:
               name: Door
               icon: mdi:lightbulb-outline
               origami_tiles:
-                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
               tap_action:
                 action: toggle
               hold_action:
@@ -161,7 +161,7 @@ cards:
               name: Left
               icon: mdi:lightbulb-outline
               origami_tiles:
-                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
               tap_action:
                 action: toggle
               hold_action:
@@ -170,7 +170,7 @@ cards:
               name: Right
               icon: mdi:lightbulb-outline
               origami_tiles:
-                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
               tap_action:
                 action: toggle
               hold_action:

@@ -307,7 +307,7 @@ sections:
                         confirmation:
                           text: Level the Master Bedroom litter box now?
                 state_content: >-
-                  {{ "Bin Full" if is_state("binary_sensor.neakasa_m1_waste_bucket_full", "on") else state_translated("sensor.neakasa_m1_status") | title }} · {{ states("sensor.neakasa_m1_sand_level") | int(0) }}%
+                  {{ "Bin Full" if is_state("binary_sensor.neakasa_m1_waste_bucket_full", "on") else state_translated("sensor.neakasa_m1_status") | title }} · {{ states("sensor.neakasa_m1_sand_level") | int(0) }} %
                 rows: 1.375
               - type: custom:bubble-card
                 card_type: button
@@ -344,7 +344,7 @@ sections:
                         confirmation:
                           text: Level the Hallway litter box now?
                 state_content: >-
-                  {{ "Bin Full" if is_state("binary_sensor.neakasa_m1_waste_bucket_full_2", "on") else state_translated("sensor.neakasa_m1_status_2") | title }} · {{ states("sensor.neakasa_m1_sand_level_2") | int(0) }}%
+                  {{ "Bin Full" if is_state("binary_sensor.neakasa_m1_waste_bucket_full_2", "on") else state_translated("sensor.neakasa_m1_status_2") | title }} · {{ states("sensor.neakasa_m1_sand_level_2") | int(0) }} %
                 rows: 1.375
           - type: custom:bubble-card
             card_type: sub-buttons

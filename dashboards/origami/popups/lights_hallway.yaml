@@ -66,7 +66,7 @@ cards:
               name: Hobby Room Side
               icon: mdi:lightbulb-outline
               origami_tiles:
-                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
               tap_action:
                 action: toggle
               hold_action:
@@ -75,7 +75,7 @@ cards:
               name: Bedroom Side
               icon: mdi:lightbulb-outline
               origami_tiles:
-                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
               tap_action:
                 action: toggle
               hold_action:
@@ -84,7 +84,7 @@ cards:
               name: Stairs Side
               icon: mdi:lightbulb-outline
               origami_tiles:
-                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + "%" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
               tap_action:
                 action: toggle
               hold_action:
