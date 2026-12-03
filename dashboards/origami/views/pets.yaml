@@ -30,10 +30,6 @@ sections:
             origami_tiles:
               layout: list
               sign: open
-            styles: |-
-              .bubble-sub-button-name-container::after {
-                white-space: pre !important;
-              }
             sub_button:
               main: []
               bottom:
@@ -43,7 +39,7 @@ sections:
                   origami_tiles:
                     image: ${attr.entity_picture}
                     state: >-
-                      ${states('sensor.cat1_tracker_area')}${(t => t ? '\nToilet ' + t : '')(ago(states('sensor.cat1_last_visit')))}
+                      ${states('sensor.cat1_tracker_area')}${(w => w ? ' · ' + w + ' kg' : '')(num(states('sensor.cat1_weight'), 1))}
                   tap_action:
                     action: more-info
                 - name: Cat2
@@ -52,7 +48,7 @@ sections:
                   origami_tiles:
                     image: ${attr.entity_picture}
                     state: >-
-                      ${states('sensor.cat2_tracker_area')}${(t => t ? '\nToilet ' + t : '')(ago(states('sensor.cat2_last_visit')))}
+                      ${states('sensor.cat2_tracker_area')}${(w => w ? ' · ' + w + ' kg' : '')(num(states('sensor.cat2_weight'), 1))}
                   tap_action:
                     action: more-info
                 - name: Cat3
@@ -61,7 +57,7 @@ sections:
                   origami_tiles:
                     image: ${attr.entity_picture}
                     state: >-
-                      ${states('sensor.cat3_tracker_area')}${(t => t ? '\nToilet ' + t : '')(ago(states('sensor.cat3_last_visit')))}
+                      ${states('sensor.cat3_tracker_area')}${(w => w ? ' · ' + w + ' kg' : '')(num(states('sensor.cat3_weight'), 1))}
                   tap_action:
                     action: more-info
           - type: vertical-stack
@@ -272,6 +268,73 @@ sections:
                         name: '${(n => n + (n === 1 ? '' Visit'' : '' Visits'') + '' Today'')([''sensor.neakasa_m1_visits_today'', ''sensor.neakasa_m1_visits_today_2''].reduce((t, id) => t + (parseInt(states(id)) || 0), 0))}'
                       tap_action:
                         action: none
+              - type: custom:bubble-card
+                card_type: sub-buttons
+                modules:
+                  - origami_base
+                  - origami_table
+                origami_table:
+                  columns:
+                    - name: cat
+                      width: 1fr
+                    - name: last
+                      icon: mdi:clock-outline
+                      text_template: >-
+                        ${(m => Number.isNaN(m) ? '–' : m < 60 ? Math.max(m, 1) + 'm' : m < 1440 ? Math.round(m / 60) + 'h' : Math.round(m / 1440) + 'd')(Math.round((Date.now() - new Date(state)) / 60000))}
+                    - name: box
+                      text_template: >-
+                        ${['unknown', 'unavailable', ''].includes(state) ? '–' : state}
+                    - name: visits
+                      align: end
+                      icon: mdi:paw
+                      text_template: ${num(state, 0) || '0'}
+                styles: |-
+                  ha-card {
+                    margin-bottom: var(--ha-space-3);
+                  }
+                sub_button:
+                  bottom_layout: rows
+                  main: []
+                  bottom:
+                    - name: Cat1
+                      group:
+                        - name: Cat1
+                          show_name: true
+                          show_icon: false
+                          css_class: cat
+                        - entity: sensor.cat1_last_visit
+                          css_class: last
+                        - entity: sensor.cat1_last_litter_box
+                          show_icon: false
+                          css_class: box
+                        - entity: sensor.cat1_visits_today
+                          css_class: visits
+                    - name: Cat2
+                      group:
+                        - name: Cat2
+                          show_name: true
+                          show_icon: false
+                          css_class: cat
+                        - entity: sensor.cat2_last_visit
+                          css_class: last
+                        - entity: sensor.cat2_last_litter_box
+                          show_icon: false
+                          css_class: box
+                        - entity: sensor.cat2_visits_today
+                          css_class: visits
+                    - name: Cat3
+                      group:
+                        - name: Cat3
+                          show_name: true
+                          show_icon: false
+                          css_class: cat
+                        - entity: sensor.cat3_last_visit
+                          css_class: last
+                        - entity: sensor.cat3_last_litter_box
+                          show_icon: false
+                          css_class: box
+                        - entity: sensor.cat3_visits_today
+                          css_class: visits
               - type: custom:bubble-card
                 card_type: button
                 button_type: state
