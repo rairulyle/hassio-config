@@ -1634,3 +1634,16 @@
           data:
             tag: server-rack-cooling
   mode: single
+- id: system_update_origami_modules
+  alias: 'System: Update the Origami modules when Origami updates'
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: update.origami
+    attribute: installed_version
+  conditions: []
+  actions:
+  - action: shell_command.update_origami_modules
+    metadata: {}
+    data: {}
+  mode: single
