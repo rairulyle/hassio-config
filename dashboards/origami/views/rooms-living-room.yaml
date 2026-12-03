@@ -51,6 +51,7 @@ sections:
                 tap_action:
                   action: more-info
               sub_button:
+                bottom_layout: rows
                 main:
                   - icon: mdi:power
                     show_background: true
@@ -63,7 +64,7 @@ sections:
                   - entity: media_player.living_room_tv_2
                     sub_button_type: slider
                     always_visible: true
-              rows: '2.2'
+              rows: auto
           - type: conditional
             conditions:
               - condition: state
@@ -98,6 +99,7 @@ sections:
                 tap_action:
                   action: more-info
               sub_button:
+                bottom_layout: rows
                 main:
                   - icon: mdi:play
                     show_background: true
@@ -119,7 +121,7 @@ sections:
                   - entity: media_player.google_home_mini
                     sub_button_type: slider
                     always_visible: true
-              rows: '2.2'
+              rows: auto
           - type: vertical-stack
             cards:
               - type: custom:bubble-card
