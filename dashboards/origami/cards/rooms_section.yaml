@@ -21,6 +21,9 @@ cards:
             perform_action: input_boolean.toggle
             target:
               entity_id: input_boolean.climate_table
+          hold_action:
+            action: navigate
+            navigation_path: '#popup_climate'
         - name: Humidity
           icon: mdi:water-percent
           origami_header:
@@ -33,6 +36,9 @@ cards:
             perform_action: input_boolean.toggle
             target:
               entity_id: input_boolean.climate_table
+          hold_action:
+            action: navigate
+            navigation_path: '#popup_climate'
     modules:
       - origami_base
       - origami_header
@@ -346,6 +352,9 @@ cards:
             perform_action: input_boolean.toggle
             target:
               entity_id: input_boolean.climate_table
+          hold_action:
+            action: navigate
+            navigation_path: '#popup_climate'
         - name: Humidity
           icon: mdi:water-percent
           origami_header:
@@ -358,6 +367,9 @@ cards:
             perform_action: input_boolean.toggle
             target:
               entity_id: input_boolean.climate_table
+          hold_action:
+            action: navigate
+            navigation_path: '#popup_climate'
     modules:
       - origami_base
       - origami_header
