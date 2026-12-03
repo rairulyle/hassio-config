@@ -14,6 +14,10 @@ routes:
     icon: mdi:cctv
     badge:
       show: "[[[ return states['binary_sensor.doorbell_visitor']?.state === 'on'; ]]]"
+  - url: /lovelace/maintenance
+    label: Maintenance
+    icon: mdi:wrench-outline
+    icon_selected: mdi:wrench
   - label: More
     icon: mdi:dots-horizontal
     tap_action:

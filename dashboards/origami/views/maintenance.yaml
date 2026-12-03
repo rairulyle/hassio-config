@@ -1,0 +1,224 @@
+title: Maintenance
+path: maintenance
+icon: mdi:wrench-outline
+theme: Origami
+type: sections
+max_columns: 1
+subview: true
+sections:
+  - type: grid
+    cards:
+      - !include /config/dashboards/origami/cards/menu.yaml
+      - type: custom:bubble-card
+        card_type: separator
+        name: Maintenance
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+        grid_options:
+          columns: full
+          rows: auto
+      - type: vertical-stack
+        cards:
+          - type: custom:bubble-card
+            card_type: separator
+            name: Internet
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              layout: list
+              dividers: true
+              sign: none
+            sub_button:
+              main: []
+              bottom:
+                - entity: sensor.speedtest_download
+                  name: Download
+                  icon: mdi:download-network-outline
+                  origami_tiles:
+                    state: "${num(state, 0) ? num(state, 0) + ' Mbps' : '–'}"
+                - entity: sensor.speedtest_upload
+                  name: Upload
+                  icon: mdi:upload-network-outline
+                  origami_tiles:
+                    state: "${num(state, 0) ? num(state, 0) + ' Mbps' : '–'}"
+                - entity: sensor.speedtest_ping
+                  name: Ping
+                  icon: mdi:timer-outline
+                  origami_tiles:
+                    state: "${num(state, 0) ? num(state, 0) + ' ms' : '–'}"
+          - type: custom:bubble-card
+            card_type: separator
+            name: Filters
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              layout: list
+              dividers: true
+              sign: none
+            sub_button:
+              main: []
+              bottom:
+                - entity: sensor.zhimi_vb4_00ae_filter_left_time
+                  name: Air Purifier
+                  icon: mdi:air-purifier
+                  origami_tiles:
+                    state: >-
+                      ${(d => 'Living Room · ' + (Number.isNaN(d) ? '–' : d + (d === 1 ? ' Day' : ' Days') + ' Left'))(Math.round(parseFloat(state)))}
+                    state_color: "${parseFloat(state) < 8 ? 'var(--error-color)' : ''}"
+                - entity: sensor.xiaomi_iv02_0138_filter_left_time
+                  name: Pet Fountain
+                  icon: mdi:fountain
+                  origami_tiles:
+                    state: >-
+                      ${(d => 'Master Bedroom · ' + (Number.isNaN(d) ? '–' : d + (d === 1 ? ' Day' : ' Days') + ' Left'))(Math.round(parseFloat(state)))}
+                    state_color: "${parseFloat(state) < 4 ? 'var(--error-color)' : ''}"
+                - entity: sensor.xiaomi_iv02_f7b6_filter_left_time
+                  name: Pet Fountain
+                  icon: mdi:fountain
+                  origami_tiles:
+                    state: >-
+                      ${(d => 'Hobby Room · ' + (Number.isNaN(d) ? '–' : d + (d === 1 ? ' Day' : ' Days') + ' Left'))(Math.round(parseFloat(state)))}
+                    state_color: "${parseFloat(state) < 4 ? 'var(--error-color)' : ''}"
+          - type: custom:bubble-card
+            card_type: separator
+            name: Pets
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              layout: list
+              dividers: true
+              sign: none
+            sub_button:
+              main: []
+              bottom:
+                - entity: sensor.neakasa_m1_sand_level
+                  name: Master Bedroom Litter Box
+                  icon: mdi:toilet
+                  origami_tiles:
+                    state: >-
+                      ${states('binary_sensor.neakasa_m1_waste_bucket_full') === 'on' ? 'Bin Full' : states('binary_sensor.neakasa_m1_needs_cleaning') === 'on' ? 'Needs Cleaning' : num(state, 0) ? num(state, 0, '%') + ' Litter' : '–'}
+                    state_color: >-
+                      ${states('binary_sensor.neakasa_m1_waste_bucket_full') === 'on' || states('binary_sensor.neakasa_m1_needs_cleaning') === 'on' || parseFloat(state) < 20 ? 'var(--error-color)' : ''}
+                - entity: sensor.neakasa_m1_sand_level_2
+                  name: Hallway Litter Box
+                  icon: mdi:toilet
+                  origami_tiles:
+                    state: >-
+                      ${states('binary_sensor.neakasa_m1_waste_bucket_full_2') === 'on' ? 'Bin Full' : states('binary_sensor.neakasa_m1_needs_cleaning_2') === 'on' ? 'Needs Cleaning' : num(state, 0) ? num(state, 0, '%') + ' Litter' : '–'}
+                    state_color: >-
+                      ${states('binary_sensor.neakasa_m1_waste_bucket_full_2') === 'on' || states('binary_sensor.neakasa_m1_needs_cleaning_2') === 'on' || parseFloat(state) < 20 ? 'var(--error-color)' : ''}
+          - type: custom:bubble-card
+            card_type: separator
+            name: Robot Vacuum
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              layout: list
+              dividers: true
+              sign: none
+            sub_button:
+              main: []
+              bottom:
+                - entity: sensor.ijai_v3_aaa0_main_brush_life
+                  name: Main Brush
+                  icon: mdi:broom
+                  origami_tiles:
+                    state: "${num(state, 0, '%') || 'Offline'}"
+                    state_color: "${parseFloat(state) < 10 ? 'var(--error-color)' : ''}"
+                - entity: sensor.ijai_v3_aaa0_side_brush_life
+                  name: Side Brush
+                  icon: mdi:brush-outline
+                  origami_tiles:
+                    state: "${num(state, 0, '%') || 'Offline'}"
+                    state_color: "${parseFloat(state) < 10 ? 'var(--error-color)' : ''}"
+                - entity: sensor.ijai_v3_aaa0_hypa_life
+                  name: HEPA Filter
+                  icon: mdi:air-filter
+                  origami_tiles:
+                    state: "${num(state, 0, '%') || 'Offline'}"
+                    state_color: "${parseFloat(state) < 10 ? 'var(--error-color)' : ''}"
+                - entity: sensor.ijai_v3_aaa0_mop_life
+                  name: Mop Pad
+                  icon: mdi:spray-bottle
+                  origami_tiles:
+                    state: "${num(state, 0, '%') || 'Offline'}"
+                    state_color: "${parseFloat(state) < 10 ? 'var(--error-color)' : ''}"
+          - type: custom:bubble-card
+            card_type: separator
+            name: Batteries
+            modules:
+              - origami_base
+              - origami_header
+            origami_header:
+              weight: medium
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_tiles
+            origami_tiles:
+              layout: list
+              dividers: true
+            sub_button:
+              main: []
+              bottom:
+                - name: Low Batteries
+                  icon: mdi:battery-alert-variant-outline
+                  origami_tiles:
+                    state: >-
+                      ${(l => l.length ? l.map((s) => String(s.attributes.friendly_name ?? s.entity_id).replace(/\s*battery( level)?$/i, '') + ' ' + num(s.state, 0, '%')).join(' · ') : 'All Above 20 %')(Object.values(hass.states).filter((s) => s.attributes.device_class === 'battery' && s.attributes.unit_of_measurement === '%' && !['mobile_app', 'browser_mod', 'xiaomi_miot'].includes(hass.entities[s.entity_id]?.platform) && parseFloat(s.state) < 20).sort((a, b) => parseFloat(a.state) - parseFloat(b.state)))}
+                    state_color: >-
+                      ${Object.values(hass.states).some((s) => s.attributes.device_class === 'battery' && s.attributes.unit_of_measurement === '%' && !['mobile_app', 'browser_mod', 'xiaomi_miot'].includes(hass.entities[s.entity_id]?.platform) && parseFloat(s.state) < 20) ? 'var(--error-color)' : ''}
+                  tap_action:
+                    action: navigate
+                    navigation_path: /config/entities
+          - type: custom:bubble-card
+            card_type: sub-buttons
+            modules:
+              - origami_base
+              - origami_button
+            origami_button:
+              padding: 0 0 100px 0
+            sub_button:
+              main: []
+              bottom: []
+        grid_options:
+          columns: full
+          rows: auto
+      - !include /config/dashboards/origami/cards/navbar.yaml
+      - !include /config/dashboards/origami/popups/lights.yaml

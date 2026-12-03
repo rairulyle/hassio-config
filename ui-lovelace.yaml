@@ -17,6 +17,7 @@ views:
   - !include /config/dashboards/origami/views/doorbell.yaml
   - !include /config/dashboards/origami/views/people.yaml
   - !include /config/dashboards/origami/views/system.yaml
+  - !include /config/dashboards/origami/views/maintenance.yaml
   - !include /config/dashboards/origami/views/unraid.yaml
 
 swipe_nav:
