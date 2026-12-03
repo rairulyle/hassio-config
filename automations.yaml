@@ -358,8 +358,8 @@
         / 60) | round(1) if trigger.from_state is defined and trigger.from_state and
         trigger.to_state else 0 }}'
       frigate_down: '{{ states(''update.frigate_server_2'') in [''unavailable'', ''unknown'']
-        or expand(cameras) | selectattr(''state'', ''eq'', ''unavailable'') | list |
-        count == cameras | count }}'
+        or expand(cameras) | selectattr(''state'', ''eq'', ''unavailable'') | list
+        | count == cameras | count }}'
       mass_recovery: '{{ expand(cameras) | selectattr(''last_changed'', ''gt'', now()
         - timedelta(minutes=3)) | list | count >= 5 }}'
   - choose:
@@ -688,10 +688,10 @@
   alias: 'Lights: Turn on the hallway and closet lights on motion'
   description: When it reads dim or the sun is below 3° (about 15 minutes before sunset),
     hallway motion turns on the hallway lights, and master bathroom motion turns on
-    both the hallway and closet lights. While the master bathroom presence sensor sees
-    someone, both stay on. The closet lights turn off after 2 minutes without master
-    bathroom motion or presence, the hallway lights once none of the three sensors
-    has seen anyone for 2 minutes.
+    both the hallway and closet lights. While the master bathroom presence sensor
+    sees someone, both stay on. The closet lights turn off after 2 minutes without
+    master bathroom motion or presence, the hallway lights once none of the three
+    sensors has seen anyone for 2 minutes.
   triggers:
   - trigger: state
     entity_id: binary_sensor.hallway_motion_sensor_occupancy
@@ -925,25 +925,25 @@
   actions:
   - variables:
       bridge: '{{ trigger.entity_id }}'
-      app: "{{ {'binary_sensor.zigbee2mqtt_bridge_connection_state': '45df7312_zigbee2mqtt',
-        'binary_sensor.zigbee2mqtt_gf_bridge_connection_state': '8c77aaed_zigbee2mqtt'}[bridge]
-        }}"
-      network: "{{ 'GF' if '_gf_' in bridge else '2F' }}"
+      app: '{{ {''binary_sensor.zigbee2mqtt_bridge_connection_state'': ''45df7312_zigbee2mqtt'',
+        ''binary_sensor.zigbee2mqtt_gf_bridge_connection_state'': ''8c77aaed_zigbee2mqtt''}[bridge]
+        }}'
+      network: '{{ ''GF'' if ''_gf_'' in bridge else ''2F'' }}'
   - repeat:
       sequence:
       - action: hassio.app_start
         data:
           app: '{{ app }}'
         continue_on_error: true
-      - wait_template: "{{ is_state(bridge, 'on') }}"
+      - wait_template: '{{ is_state(bridge, ''on'') }}'
         timeout:
           minutes: 3
       until:
       - condition: template
-        value_template: "{{ is_state(bridge, 'on') or repeat.index >= 10 }}"
+        value_template: '{{ is_state(bridge, ''on'') or repeat.index >= 10 }}'
   - if:
     - condition: template
-      value_template: "{{ not is_state(bridge, 'on') }}"
+      value_template: '{{ not is_state(bridge, ''on'') }}'
     then:
     - action: notify.mobile_app_person1_galaxy_z_fold8_ultra
       data:
@@ -1160,12 +1160,12 @@
       climate.master_bedroom_aircon: sensor.master_bedroom_climate_sensor_humidity
       climate.bedroom_aircon: sensor.bedroom_climate_sensor_humidity
       climate.hobby_room_aircon: sensor.hobby_room_climate_sensor_humidity
-    saved: "{{ state_attr('sensor.aircon_dry_restore', 'saved') or {} }}"
-    aircons: >
-      {% set e = trigger.entity_id | default('') %}
-      {% if e in rooms %}{{ [e] }}
-      {% elif e %}{{ rooms.items() | selectattr(1, 'eq', e) | map(attribute=0) | list }}
-      {% else %}{{ rooms.keys() | list }}{% endif %}
+    saved: '{{ state_attr(''sensor.aircon_dry_restore'', ''saved'') or {} }}'
+    aircons: '{% set e = trigger.entity_id | default('''') %} {% if e in rooms %}{{
+      [e] }} {% elif e %}{{ rooms.items() | selectattr(1, ''eq'', e) | map(attribute=0)
+      | list }} {% else %}{{ rooms.keys() | list }}{% endif %}
+
+      '
   actions:
   - repeat:
       for_each: '{{ aircons }}'
@@ -1178,7 +1178,8 @@
           - condition: trigger
             id: humid
           - condition: template
-            value_template: '{{ is_state(ac, ''cool'') and rh is number and rh > 60 and ac not in saved }}'
+            value_template: '{{ is_state(ac, ''cool'') and rh is number and rh > 60
+              and ac not in saved }}'
           sequence:
           - event: aircon_dry_save
             event_data:
@@ -1194,7 +1195,8 @@
           - condition: trigger
             id: dry_enough
           - condition: template
-            value_template: '{{ ac in saved and is_state(ac, ''dry'') and rh is number and rh < 55 }}'
+            value_template: '{{ ac in saved and is_state(ac, ''dry'') and rh is number
+              and rh < 55 }}'
           sequence:
           - action: climate.set_temperature
             target:
@@ -1204,7 +1206,8 @@
               temperature: '{{ saved[ac].temperature }}'
           - if:
             - condition: template
-              value_template: '{{ saved[ac].fan_mode not in [none, '''', ''None''] }}'
+              value_template: '{{ saved[ac].fan_mode not in [none, '''', ''None'']
+                }}'
             then:
             - action: climate.set_fan_mode
               target:
@@ -1216,7 +1219,8 @@
               entity_id: '{{ ac }}'
         - conditions:
           - condition: template
-            value_template: '{{ ac in saved and states(ac) not in [''dry'', ''unavailable'', ''unknown''] }}'
+            value_template: '{{ ac in saved and states(ac) not in [''dry'', ''unavailable'',
+              ''unknown''] }}'
           sequence:
           - event: aircon_dry_clear
             event_data:
@@ -1279,9 +1283,8 @@
     - action: notify.phones
       continue_on_error: true
       data:
-        title: "{{ '⚠️ ' ~ gate ~ ' is jammed' if trigger.id == 'jammed' else
-          '\U0001F6AA ' ~ gate ~ ' is ' ~ ('open' if pedestrian else 'unlocked')
-          }}"
+        title: "{{ '⚠️ ' ~ gate ~ ' is jammed' if trigger.id == 'jammed' else '\U0001F6AA
+          ' ~ gate ~ ' is ' ~ ('open' if pedestrian else 'unlocked') }}"
         message: Since {{ now().strftime('%-I:%M %p') }}
         data: '{{ push }}'
   mode: queued
@@ -1479,7 +1482,8 @@
           note_id: phone-{{ push.tag | default(now().timestamp() | int, true) }}
           url: '{{ push.clickAction | default('''') }}'
           link: '{{ (push.actions | default([], true) | selectattr(''action'', ''eq'',
-            ''URI'') | map(attribute=''title'') | first) | default(''Open'', true) }}'
+            ''URI'') | map(attribute=''title'') | first) | default(''Open'', true)
+            }}'
       - choose:
         - conditions:
           - condition: template
@@ -1499,7 +1503,10 @@
             data:
               notification_id: '{{ note_id }}'
               title: '{{ sent.title | default(''Home Assistant'', true) }}'
-              message: "{{ message }}{{ '\n\n[' ~ link ~ '](' ~ url ~ ')' if url }}"
+              message: '{{ message }}{{ ''
+
+
+                ['' ~ link ~ '']('' ~ url ~ '')'' if url }}'
     - conditions:
       - condition: trigger
         id: action
@@ -1515,11 +1522,11 @@
   max: 50
 - id: climate_cool_the_server_rack
   alias: 'Climate: Cool the hobby room when the server rack runs hot'
-  description: When the server rack is above 32°C for 15 minutes, cool the hobby room. If the room
-    has been empty for 15 minutes, set the aircon to cool at 24°C; if someone is there,
-    only turn it on, keeping their temperature. Once the rack is below 29°C and the
-    room has been empty for 15 minutes, turn the aircon off. Checks when the rack
-    crosses either line and when the room empties.
+  description: When the server rack is above 32°C for 15 minutes, cool the hobby room.
+    If the room has been empty for 15 minutes, set the aircon to cool at 24°C; if
+    someone is there, only turn it on, keeping their temperature. Once the rack is
+    below 29°C and the room has been empty for 15 minutes, turn the aircon off. Checks
+    when the rack crosses either line and when the room empties.
   triggers:
   - trigger: numeric_state
     entity_id: sensor.hobby_room_server_rack_climate_sensor_temperature
@@ -1565,7 +1572,7 @@
       - action: notify.phones
         continue_on_error: true
         data:
-          title: 🔥 Server rack is hot
+          title: "\U0001F525 Server rack is hot"
           message: Cooling the empty hobby room to 24°C.
           data:
             tag: server-rack-cooling
@@ -1584,7 +1591,7 @@
       - action: notify.phones
         continue_on_error: true
         data:
-          title: 🔥 Server rack is hot
+          title: "\U0001F525 Server rack is hot"
           message: Turned on the hobby room aircon.
           data:
             tag: server-rack-cooling
