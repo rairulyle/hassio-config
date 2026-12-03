@@ -3,6 +3,7 @@
 # Per-person location: person.* decides home/away (Companion app GPS only; Bermuda is kept out of
 # person on purpose), and while home this adds the room from the phone's Bermuda area. Away shows the zone or Away.
 # dashboard_view is the view the dashboard opens on for that person (custom_templates/room_dashboard.jinja).
+# visible_browsers counts the person's open dashboards (browser_mod, by login); it rises when they open the app.
 - sensor:
     - name: Person 1 Location
       unique_id: person1_location
@@ -24,6 +25,7 @@
         floor: "{{ state_attr('sensor.person1_ble_phone_area', 'floor_name') }}"
         distance: "{{ states('sensor.person1_ble_phone_distance') }}"
         dashboard_view: "{% from 'room_dashboard.jinja' import room_view %}{{ room_view('person1', 'person1_ble_phone') }}"
+        visible_browsers: "{{ states.sensor | selectattr('entity_id', 'search', '_browser_user$') | selectattr('state', 'eq', 'Person 1') | map(attribute='entity_id') | map('replace', '_browser_user', '_browser_visibility') | select('is_state', 'visible') | list | count }}"
     - name: Person 2 Location
       unique_id: person2_location
       default_entity_id: sensor.person2_location
@@ -44,6 +46,7 @@
         floor: "{{ state_attr('sensor.person2_ble_phone_area', 'floor_name') }}"
         distance: "{{ states('sensor.person2_ble_phone_distance') }}"
         dashboard_view: "{% from 'room_dashboard.jinja' import room_view %}{{ room_view('person2', 'person2_ble_phone') }}"
+        visible_browsers: "{{ states.sensor | selectattr('entity_id', 'search', '_browser_user$') | selectattr('state', 'eq', 'Person 2') | map(attribute='entity_id') | map('replace', '_browser_user', '_browser_visibility') | select('is_state', 'visible') | list | count }}"
 
 # Each cat's last Frigate sighting per camera, from the "cats" classification model (the sub_label on
 # frigate/events). sightings: {camera: {cat: {id, at}}}, at being the event start as a Unix timestamp.

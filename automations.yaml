@@ -1012,18 +1012,17 @@
     continue_on_error: true
     data:
       title: "\U0001F431 {{ cat | title }} used the {{ boxes[box] }} litter box"
-      message: At {{ visit_time }}{{ ' · ' ~ weight ~ ' kg' if is_number(weight)
-        }}
+      message: At {{ visit_time }}{{ ' · ' ~ weight ~ ' kg' if is_number(weight) }}
       data: '{{ push }}'
   mode: queued
   max: 10
 - id: dashboard_follow_person_room
   alias: 'Dashboard: Follow the person to their room'
-  description: Moves each person's dashboards to the room Bermuda puts them in (the
-    dashboard_view attribute of sensor.<person>_location), or to the overview after
-    30 seconds without a room. A phone's dashboard also jumps to their room when the
-    app comes back to the foreground. For a new phone, add its Browser visibility entity
-    to that person's visibility trigger.
+  description: Sends a person's dashboards (every browser they are logged in on) to
+    the room Bermuda puts them in (the dashboard_view attribute of sensor.<person>_location)
+    when the room changes, after 30 seconds without a room, and when they open the
+    app. Only a browser on the overview or a room page moves, so Frigate and other
+    pages stay put, and tapping Home or another room is left alone.
   triggers:
   - trigger: state
     entity_id: sensor.person1_location
@@ -1038,10 +1037,9 @@
       seconds: 30
     id: person1
   - trigger: state
-    entity_id:
-    - sensor.browser_mod_c7198e2b_373f04ef_browser_visibility
-    - sensor.browser_mod_8d751de5_3ad19ba5_browser_visibility
-    to: visible
+    entity_id: sensor.person1_location
+    attribute: visible_browsers
+    not_to: 0
     id: person1
   - trigger: state
     entity_id: sensor.person2_location
@@ -1056,42 +1054,28 @@
       seconds: 30
     id: person2
   - trigger: state
-    entity_id:
-    - sensor.browser_mod_aff7cb2f_f27bd61f_browser_visibility
-    to: visible
+    entity_id: sensor.person2_location
+    attribute: visible_browsers
+    not_to: 0
     id: person2
   conditions: []
   actions:
-  - choose:
-    - conditions:
-      - condition: trigger
-        id: person1
-      - condition: not
-        conditions:
-        - condition: state
-          entity_id: sensor.person1_location
-          state: unavailable
-      sequence:
-      - action: browser_mod.navigate
-        data:
-          path: /lovelace/{{ state_attr('sensor.person1_location', 'dashboard_view') }}
-          user_id: person.person1
-    - conditions:
-      - condition: trigger
-        id: person2
-      - condition: not
-        conditions:
-        - condition: state
-          entity_id: sensor.person2_location
-          state: unavailable
-      sequence:
-      - action: browser_mod.navigate
-        data:
-          path: /lovelace/{{ state_attr('sensor.person2_location', 'dashboard_view') }}
-          user_id: person.person2
+  - action: browser_mod.javascript
+    data:
+      user_id: person.{{ trigger.id }}
+      view: '{{ state_attr(''sensor.'' ~ trigger.id ~ ''_location'', ''dashboard_view'')
+        or '''' }}'
+      code: 'const page = location.pathname.replace(/\/$/, '''');
+
+        const onDashboard = page === ''/lovelace'' || page === ''/lovelace/home''
+        || page.startsWith(''/lovelace/rooms-'');
+
+        if (data.view && onDashboard && page !== `/lovelace/${data.view}`) window.browser_mod.service(''navigate'',
+        { path: `/lovelace/${data.view}` });
+
+        '
   mode: parallel
   max: 10
-
 - id: blinds_close_at_sunset
   alias: 'Blinds: Close every blind at sunset'
   description: Fully closes every blind in the house when the sun sets. Offline blinds

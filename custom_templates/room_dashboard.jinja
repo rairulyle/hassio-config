@@ -1,12 +1,13 @@
 {#-
-  room_view(person, device, max_distance=6): the dashboard view a person should land on. Their room's
-  view (rooms-<room>) while person.<person> is home and Bermuda places sensor.<device>_area in a room
-  that has a page, with sensor.<device>_distance (metres to the nearest proxy) at most max_distance.
-  Anything else (away, unknown area, a room without a page, no or weak signal) gives home, the overview.
+  room_view(person, device): the dashboard view a person should land on. Their room's view
+  (rooms-<room>) while person.<person> is home and Bermuda places sensor.<device>_area in a room that
+  has a page, the same room sensor.<person>_location shows. Anything else (away, unknown area, a room
+  without a page) gives home, the overview. No distance limit: it flips for seconds at a time while
+  the area holds, which bounced open dashboards back to the room.
   The Dashboard automations read it from the dashboard_view attribute of sensor.<person>_location.
   Usage: {% from 'room_dashboard.jinja' import room_view %}{{ room_view('<person>', '<person>_phone') }}
 -#}
-{%- macro room_view(person, device, max_distance=6) -%}
+{%- macro room_view(person, device) -%}
 {%- set room_views = {
   'master_bedroom': 'rooms-master-bedroom',
   'bathroom': 'rooms-master-bathroom',
@@ -18,8 +19,7 @@
 } -%}
 {%- set area = states('sensor.' ~ device ~ '_area') -%}
 {%- set id = area_id(area) if area not in ['unknown', 'unavailable', 'none', ''] else none -%}
-{%- set distance = states('sensor.' ~ device ~ '_distance') | float(none) -%}
-{%- if is_state('person.' ~ person, 'home') and id in room_views and distance is not none and distance <= max_distance -%}
+{%- if is_state('person.' ~ person, 'home') and id in room_views -%}
 {{ room_views[id] }}
 {%- else -%}
 home
