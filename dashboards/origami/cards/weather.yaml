@@ -2,84 +2,68 @@ type: custom:origami-weather
 weather_entity: weather.openweathermap
 color_mode: theme
 card_height: 150px
-card_padding: 0px 0px 0px 0px
-card_offset: 20px 0px 0px 0px
+card_padding: '0'
+card_offset: 16px 0px 0px 0px
 card_tap_action:
   action: more-info
-sun_moon_size: 40
+sun_size: 30
+moon_size: 30
 sun_moon_x: dynamic
-shadow_color: var(--tile-chip-shadow)
 cloud_effects: false
 background_mode: images
-weather_image_path: https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/
-weather_image_path_dark: https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/
-grid_options:
-  columns: full
-  rows: auto
-content_direction: row
-content_align: end
+weather_image_path: diorama/light/
+weather_image_path_dark: diorama/dark/
+weather_image_type: webp
+weather_image_front: true
+background_thresholds:
+  - value: sunny
+    color: '#eee5d7'
+    color_dark: '#453728'
+  - value: partlycloudy
+    color: '#dee9ef'
+    color_dark: '#2f3e46'
+  - value: cloudy
+    color: '#e2e5e7'
+    color_dark: '#35393c'
+  - value: fog
+    color: '#e8e7e5'
+    color_dark: '#312f2e'
+  - value: rainy
+    color: '#d9e1ea'
+    color_dark: '#2f3946'
+  - value: pouring
+    color: '#d7dde4'
+    color_dark: '#2d363f'
+  - value: lightning
+    color: '#e5dfe8'
+    color_dark: '#3f3743'
+  - value: lightning-rainy
+    color: '#dfdbe2'
+    color_dark: '#37313c'
+  - value: hail
+    color: '#d3dfdf'
+    color_dark: '#293838'
+  - value: snowy
+    color: '#e5eaec'
+    color_dark: '#344043'
+  - value: snowy-rainy
+    color: '#dde2e5'
+    color_dark: '#383d41'
+  - value: windy
+    color: '#dce6e3'
+    color_dark: '#2f3f3c'
+  - value: windy-variant
+    color: '#dae1de'
+    color_dark: '#2f3936'
+  - value: clear-night
+    color: '#e0e3ed'
+    color_dark: '#2b2f40'
+  - value: exceptional
+    color: '#eadad3'
+    color_dark: '#47332c'
+visibility_fade: true
 css: |
-  :host {
-    --origami-text-light: var(--primary-text-color);
-    --origami-text-dark: var(--primary-text-color);
-    --origami-bottom-font-weight: var(--ha-font-weight-normal);
-    --origami-bottom-bg-filter: var(--blur-soft);
-    --origami-bottom-bg-radius: calc((1em + 12px) * var(--radius-ratio));
-  }
-  /* The pictures have a clear sky, and the card paints the paper in the weather's color. Each picture is also the mask of the sky,
-     so the sun, the moon and the stars show only in the open sky and set behind the hills, the trees and the clouds. */
-  #card-root { --paper: #e2e5e7; --sky: none; }
-  #card-root.scheme-dark { --paper: #1b1e20; }
-  #card-root.weather-sunny { --paper: #eee5d7; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/sunny.webp"); }
-  #card-root.scheme-dark.weather-sunny { --paper: #261d13; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/sunny.webp"); }
-  #card-root.weather-partlycloudy { --paper: #dee9ef; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/partlycloudy.webp"); }
-  #card-root.scheme-dark.weather-partlycloudy { --paper: #182227; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/partlycloudy.webp"); }
-  #card-root.weather-cloudy { --paper: #e2e5e7; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/cloudy.webp"); }
-  #card-root.scheme-dark.weather-cloudy { --paper: #1b1e20; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/cloudy.webp"); }
-  #card-root.weather-fog { --paper: #e8e7e5; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/fog.webp"); }
-  #card-root.scheme-dark.weather-fog { --paper: #222120; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/fog.webp"); }
-  #card-root.weather-rainy { --paper: #d9e1ea; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/rainy.webp"); }
-  #card-root.scheme-dark.weather-rainy { --paper: #171e26; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/rainy.webp"); }
-  #card-root.weather-pouring { --paper: #d7dde4; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/pouring.webp"); }
-  #card-root.scheme-dark.weather-pouring { --paper: #151b21; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/pouring.webp"); }
-  #card-root.weather-lightning { --paper: #e5dfe8; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/lightning.webp"); }
-  #card-root.scheme-dark.weather-lightning { --paper: #221d25; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/lightning.webp"); }
-  #card-root.weather-lightning-rainy { --paper: #dfdbe2; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/lightning-rainy.webp"); }
-  #card-root.scheme-dark.weather-lightning-rainy { --paper: #1d1920; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/lightning-rainy.webp"); }
-  #card-root.weather-hail { --paper: #d3dfdf; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/hail.webp"); }
-  #card-root.scheme-dark.weather-hail { --paper: #121c1c; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/hail.webp"); }
-  #card-root.weather-snowy { --paper: #e5eaec; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/snowy.webp"); }
-  #card-root.scheme-dark.weather-snowy { --paper: #1c2426; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/snowy.webp"); }
-  #card-root.weather-snowy-rainy { --paper: #dde2e5; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/snowy-rainy.webp"); }
-  #card-root.scheme-dark.weather-snowy-rainy { --paper: #1e2124; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/snowy-rainy.webp"); }
-  #card-root.weather-windy { --paper: #dce6e3; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/windy.webp"); }
-  #card-root.scheme-dark.weather-windy { --paper: #182220; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/windy.webp"); }
-  #card-root.weather-windy-variant { --paper: #dae1de; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/windy-variant.webp"); }
-  #card-root.scheme-dark.weather-windy-variant { --paper: #171d1b; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/windy-variant.webp"); }
-  #card-root.weather-clear-night { --paper: #e0e3ed; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/clear-night.webp"); }
-  #card-root.scheme-dark.weather-clear-night { --paper: #161924; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/clear-night.webp"); }
-  #card-root.weather-exceptional { --paper: #eadad3; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/light/exceptional.webp"); }
-  #card-root.scheme-dark.weather-exceptional { --paper: #271a15; --sky: url("https://cdn.jsdelivr.net/gh/hazymorning/origami@main/dashboard/weather/diorama/dark/exceptional.webp"); }
-  #card-root.scheme-light, #card-root.scheme-dark { background-color: var(--paper); }
   #weather-bg > img { object-position: left bottom; }
-  #card-root.has-weather-bg :is(#sun-moon-layer, #star-canvas) {
-    -webkit-mask-image: var(--sky), linear-gradient(#000 0 0);
-    -webkit-mask-position: left bottom, 0 0;
-    -webkit-mask-size: cover, 100% 100%;
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-composite: xor;
-    mask-image: var(--sky), linear-gradient(#000 0 0);
-    mask-position: left bottom, 0 0;
-    mask-size: cover, 100% 100%;
-    mask-repeat: no-repeat;
-    mask-composite: exclude;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    #card-root.scheme-light, #card-root.scheme-dark { transition: background-color 1.2s var(--ease-standard), transform .4s cubic-bezier(.2, 0, .2, 1); }
-    #weather-bg > img { animation: appear .9s var(--ease-standard) both; }
-  }
-  @keyframes appear { from { opacity: 0; } }
-  #weather-effects { filter: saturate(.6); }
   @media (min-width: 768px) { :host { margin: 0px 0px 0px 0px !important; } }
 button_containers:
   - position: custom
@@ -126,12 +110,17 @@ button_containers:
         padding: 0px 0px 0px 0px
         elements:
           - type: text
+            size: 12px
+            weight: '500'
+            overflow: wrap
+            color: var(--primary-text-color)
+          - type: text
             attribute: temperature
             precision: 0
             format: °
             size: 40px
             weight: '700'
             color: var(--primary-text-color)
-          - type: text
-            size: 12px
-            weight: '500'
+grid_options:
+  columns: full
+  rows: auto
