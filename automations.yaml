@@ -1640,7 +1640,8 @@
   mode: single
 - id: pets_vacuum_after_hallway_litter_box_clean
   alias: 'Pets: Run the vacuum after the hallway litter box cleans'
-  description: ''
+  description: Cleans only room 10 (Hallway) on the 2F map with set-room-clean,
+    so it stays in the hallway when a door is open.
   triggers:
   - trigger: state
     entity_id: sensor.neakasa_m1_status_2
@@ -1651,7 +1652,13 @@
     entity_id: vacuum.hallway_robot_vacuum
     state: docked
   actions:
-  - action: vacuum.start
-    target:
+  - action: xiaomi_miot.call_action
+    data:
       entity_id: vacuum.hallway_robot_vacuum
+      siid: 7
+      aiid: 3
+      params:
+      - '10'
+      - 0
+      - 1
   mode: single
