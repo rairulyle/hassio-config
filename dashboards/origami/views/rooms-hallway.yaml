@@ -175,6 +175,25 @@ sections:
                             entity_id: vacuum.hallway_robot_vacuum
                   state_content: state
                   rows: 1.375
+              - type: custom:bubble-card
+                card_type: button
+                button_type: switch
+                entity: automation.pets_run_the_vacuum_after_the_hallway_litter_box_cleans
+                name: Vacuum after Litter Box
+                icon: mdi:robot-vacuum
+                modules:
+                  - origami_base
+                origami_base:
+                  compact: true
+                  toggle: true
+                  tile: true
+                sub_button:
+                  main:
+                    - icon: mdi:circle
+                      show_background: true
+                      tap_action:
+                        action: toggle
+                rows: 1
           - type: vertical-stack
             cards:
               - type: custom:bubble-card
