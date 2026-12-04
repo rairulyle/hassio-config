@@ -1638,3 +1638,20 @@
     metadata: {}
     data: {}
   mode: single
+- id: pets_vacuum_after_hallway_litter_box_clean
+  alias: 'Pets: Run the vacuum after the hallway litter box cleans'
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id: sensor.neakasa_m1_status_2
+    from: restoring
+    to: idle
+  conditions:
+  - condition: state
+    entity_id: vacuum.hallway_robot_vacuum
+    state: docked
+  actions:
+  - action: vacuum.start
+    target:
+      entity_id: vacuum.hallway_robot_vacuum
+  mode: single
