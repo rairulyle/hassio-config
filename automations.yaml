@@ -1641,24 +1641,52 @@
 - id: pets_vacuum_after_hallway_litter_box_clean
   alias: 'Pets: Run the vacuum after the hallway litter box cleans'
   description: Cleans only room 10 (Hallway) on the 2F map with set-room-clean,
-    so it stays in the hallway when a door is open.
+    so it stays in the hallway when a door is open. Runs on Silent suction and
+    puts suction back to Turbo once the vacuum docks.
   triggers:
   - trigger: state
     entity_id: sensor.neakasa_m1_status_2
     from: restoring
     to: idle
-  conditions:
-  - condition: state
+    id: litter_box_cleaned
+  - trigger: state
     entity_id: vacuum.hallway_robot_vacuum
-    state: docked
+    to: docked
+    id: vacuum_docked
+  conditions: []
   actions:
-  - action: xiaomi_miot.call_action
-    data:
-      entity_id: vacuum.hallway_robot_vacuum
-      siid: 7
-      aiid: 3
-      params:
-      - '10'
-      - 0
-      - 1
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: litter_box_cleaned
+      - condition: state
+        entity_id: vacuum.hallway_robot_vacuum
+        state: docked
+      sequence:
+      - action: select.select_option
+        target:
+          entity_id: select.ijai_v3_aaa0_suction_state
+        data:
+          option: Silent
+      - action: xiaomi_miot.call_action
+        data:
+          entity_id: vacuum.hallway_robot_vacuum
+          siid: 7
+          aiid: 3
+          params:
+          - '10'
+          - 0
+          - 1
+    - conditions:
+      - condition: trigger
+        id: vacuum_docked
+      - condition: state
+        entity_id: select.ijai_v3_aaa0_suction_state
+        state: Silent
+      sequence:
+      - action: select.select_option
+        target:
+          entity_id: select.ijai_v3_aaa0_suction_state
+        data:
+          option: Turbo
   mode: single
