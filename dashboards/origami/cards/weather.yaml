@@ -121,17 +121,16 @@ button_containers:
         entity: input_boolean.weather_forecast
         state: 'on'
     buttons:
-      - &day
-        name: Today
+      - name: Today
         entity: weather.home
         forecast: daily
         forecast_offset: 0
-        tap_action:
+        tap_action: &day_tap
           action: perform-action
           perform_action: input_boolean.toggle
           target:
             entity_id: input_boolean.weather_forecast
-        elements:
+        elements: &day_elements
           - type: text
             attribute: datetime
             format: '%a'
@@ -158,32 +157,59 @@ button_containers:
               - attribute: temperature
                 marker_size: 28px
                 marker_gap: true
-      - <<: *day
-        name: Tomorrow
+      - name: Tomorrow
+        entity: weather.home
+        forecast: daily
         forecast_offset: 1
-      - <<: *day
-        name: In 2 days
+        tap_action: *day_tap
+        elements: *day_elements
+      - name: In 2 days
+        entity: weather.home
+        forecast: daily
         forecast_offset: 2
-      - <<: *day
-        name: In 3 days
+        tap_action: *day_tap
+        elements: *day_elements
+      - name: In 3 days
+        entity: weather.home
+        forecast: daily
         forecast_offset: 3
-      - <<: *day
-        name: In 4 days
+        tap_action: *day_tap
+        elements: *day_elements
+      - name: In 4 days
+        entity: weather.home
+        forecast: daily
         forecast_offset: 4
-      - <<: *day
-        name: In 5 days
+        tap_action: *day_tap
+        elements: *day_elements
+      - name: In 5 days
+        entity: weather.home
+        forecast: daily
         forecast_offset: 5
-      - <<: *day
-        name: In 6 days
+        tap_action: *day_tap
+        elements: *day_elements
+      - name: In 6 days
+        entity: weather.home
+        forecast: daily
         forecast_offset: 6
-      - <<: *day
-        name: In 7 days
+        tap_action: *day_tap
+        elements: *day_elements
+      - name: In 7 days
+        entity: weather.home
+        forecast: daily
         forecast_offset: 7
-      - <<: *day
-        name: In 8 days
+        tap_action: *day_tap
+        elements: *day_elements
+      - name: In 8 days
+        entity: weather.home
+        forecast: daily
         forecast_offset: 8
-      - <<: *day
-        name: In 9 days
+        tap_action: *day_tap
+        elements: *day_elements
+      - name: In 9 days
+        entity: weather.home
+        forecast: daily
         forecast_offset: 9
+        tap_action: *day_tap
+        elements: *day_elements
 grid_options:
   columns: full
