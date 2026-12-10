@@ -917,37 +917,39 @@
   - trigger: state
     entity_id:
     - binary_sensor.zigbee2mqtt_bridge_connection_state
-    - binary_sensor.zigbee2mqtt_gf_bridge_connection_state
     to: 'off'
     for:
       minutes: 2
   conditions: []
   actions:
-  - variables:
-      bridge: '{{ trigger.entity_id }}'
-      app: '{{ {''binary_sensor.zigbee2mqtt_bridge_connection_state'': ''45df7312_zigbee2mqtt'',
-        ''binary_sensor.zigbee2mqtt_gf_bridge_connection_state'': ''8c77aaed_zigbee2mqtt''}[bridge]
-        }}'
-      network: '{{ ''GF'' if ''_gf_'' in bridge else ''2F'' }}'
   - repeat:
       sequence:
       - action: hassio.app_start
         data:
-          app: '{{ app }}'
+          app: 45df7312_zigbee2mqtt
         continue_on_error: true
-      - wait_template: '{{ is_state(bridge, ''on'') }}'
+      - wait_template: '{{ is_state(''binary_sensor.zigbee2mqtt_bridge_connection_state'',
+          ''on'') }}'
         timeout:
           minutes: 3
       until:
-      - condition: template
-        value_template: '{{ is_state(bridge, ''on'') or repeat.index >= 10 }}'
+      - condition: or
+        conditions:
+        - condition: state
+          entity_id: binary_sensor.zigbee2mqtt_bridge_connection_state
+          state: 'on'
+        - condition: template
+          value_template: '{{ repeat.index >= 10 }}'
   - if:
-    - condition: template
-      value_template: '{{ not is_state(bridge, ''on'') }}'
+    - condition: not
+      conditions:
+      - condition: state
+        entity_id: binary_sensor.zigbee2mqtt_bridge_connection_state
+        state: 'on'
     then:
     - action: notify.mobile_app_person1_galaxy_z_fold8_ultra
       data:
-        title: "\U0001F6A8 Zigbee2MQTT {{ network }} won't start"
+        title: "\U0001F6A8 Zigbee2MQTT won't start"
         message: Tried to start it for 30 minutes and its bridge is still offline.
           Check the app log and the coordinator.
         data:
@@ -955,9 +957,8 @@
           ttl: 0
           importance: high
           channel: Zigbee coordinator
-          tag: z2m-{{ network | lower }}-down
-  mode: parallel
-  max: 2
+          tag: z2m-down
+  mode: single
 - id: pets_litter_box_visit
   alias: 'Pets: Notify on a litter box visit'
   description: Push to Person 1 and Person 2 when a cat uses a Neakasa M1 litter box, naming
