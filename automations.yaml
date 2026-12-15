@@ -1742,3 +1742,38 @@
           - switch.kitchen_camera_white_light
           - switch.living_room_camera_white_light
   mode: restart
+- id: climate_ac_infinity_marantz
+  alias: 'Climate: Run the AC Infinity fan while the Marantz is on'
+  description: Turns on the AC Infinity fan when the Marantz turns on, and off when
+    it turns off.
+  triggers:
+  - trigger: state
+    entity_id: media_player.living_room_marantz_cinema_50_series_2
+    to:
+    - 'on'
+    - idle
+    - playing
+    - paused
+    id: marantz_on
+  - trigger: state
+    entity_id: media_player.living_room_marantz_cinema_50_series_2
+    to: 'off'
+    id: marantz_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: marantz_on
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.living_ac_infinity_t10_socket
+    - conditions:
+      - condition: trigger
+        id: marantz_off
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.living_ac_infinity_t10_socket
+  mode: restart
