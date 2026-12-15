@@ -1702,3 +1702,43 @@
         data:
           value: 10
   mode: single
+- id: lights_camera_white_lights_marantz
+  alias: 'Lights: Turn off the kitchen and living room camera lights while the Marantz
+    is on'
+  description: Turns off the white lights on the kitchen and living room cameras
+    when the Marantz turns on, and back on when it turns off.
+  triggers:
+  - trigger: state
+    entity_id: media_player.living_room_marantz_cinema_50_series_2
+    to:
+    - 'on'
+    - idle
+    - playing
+    - paused
+    id: marantz_on
+  - trigger: state
+    entity_id: media_player.living_room_marantz_cinema_50_series_2
+    to: 'off'
+    id: marantz_off
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: marantz_on
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id:
+          - switch.kitchen_camera_white_light
+          - switch.living_room_camera_white_light
+    - conditions:
+      - condition: trigger
+        id: marantz_off
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id:
+          - switch.kitchen_camera_white_light
+          - switch.living_room_camera_white_light
+  mode: restart
