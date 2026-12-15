@@ -1768,12 +1768,12 @@
       sequence:
       - action: switch.turn_on
         target:
-          entity_id: switch.living_ac_infinity_t10_socket
+          entity_id: switch.living_room_ac_infinity_t10_socket
     - conditions:
       - condition: trigger
         id: marantz_off
       sequence:
       - action: switch.turn_off
         target:
-          entity_id: switch.living_ac_infinity_t10_socket
+          entity_id: switch.living_room_ac_infinity_t10_socket
   mode: restart
