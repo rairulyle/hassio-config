@@ -1,0 +1,15 @@
+- switch:
+    name: Kitchen Camera White Light
+    unique_id: kitchen_camera_white_light
+    icon: mdi:spotlight-beam
+    command_on: sh /config/shell/cctv_white_light.sh 192.168.100.17 on
+    command_off: sh /config/shell/cctv_white_light.sh 192.168.100.17 off
+    command_state: sh /config/shell/cctv_white_light.sh 192.168.100.17 state
+
+- switch:
+    name: Living Room Camera White Light
+    unique_id: living_room_camera_white_light
+    icon: mdi:spotlight-beam
+    command_on: sh /config/shell/cctv_white_light.sh 192.168.100.16 on
+    command_off: sh /config/shell/cctv_white_light.sh 192.168.100.16 off
+    command_state: sh /config/shell/cctv_white_light.sh 192.168.100.16 state

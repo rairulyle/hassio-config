@@ -22,6 +22,7 @@ xiaomi_miot: !include xiaomi.yaml
 wake_on_lan:
 rest: !include rest.yaml
 rest_command: !include rest_command.yaml
+command_line: !include command_line.yaml
 sensor: !include sensor.yaml
 template: !include template.yaml
 automation: !include automations.yaml
