@@ -277,7 +277,8 @@
 - id: cameras_offline_alert
   alias: 'Security: Alert when a camera goes offline'
   description: High-priority push to Person 1 and Person 2 when a Frigate camera has been
-    unavailable for 2 minutes, one "Frigate offline" alert (camera alerts paused)
+    unavailable for 2 minutes, with the last person Frigate saw on it in the 10 minutes
+    before (sensor.person_snapshots), one "Frigate offline" alert (camera alerts paused)
     when Frigate itself is down, and a quiet note when things come back.
   triggers:
   - trigger: state
@@ -369,11 +370,18 @@
       - condition: template
         value_template: '{{ not frigate_down }}'
       sequence:
+      - variables:
+          snapshot: "{% set off = as_timestamp(trigger.to_state.last_changed) %}\n{{
+            (state_attr('sensor.person_snapshots', 'snapshots') or {}).get(trigger.from_state.attributes.camera_name | default(''),
+            []) | selectattr('at', 'gt', off - 600) | selectattr('at', 'lt', off)
+            | list | last | default({}) }}"
       - action: notify.phones
         continue_on_error: true
         data:
           title: "\U0001F4F7 Camera offline: {{ name }}"
-          message: '{{ name }} has had no video for 2 minutes (since {{ since }}).'
+          message: '{{ name }} has had no video for 2 minutes (since {{ since }}).{{
+            '' Photo: last person seen at '' ~ (snapshot.at | timestamp_custom(''%H:%M:%S''))
+            ~ ''.'' if snapshot.id is defined else '''' }}'
           data:
             priority: high
             ttl: 0
@@ -382,7 +390,8 @@
             tag: camera-offline-{{ camera }}
             sticky: 'true'
             alert_once: true
-            image: /api/camera_proxy/{{ camera }}
+            image: '{{ ''/api/frigate/notifications/'' ~ snapshot.id ~ ''/snapshot.jpg''
+              if snapshot.id is defined else ''/api/camera_proxy/'' ~ camera }}'
             clickAction: '{{ frigate_url }}'
             actions:
             - action: URI
