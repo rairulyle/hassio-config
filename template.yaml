@@ -75,6 +75,34 @@
           {% set all = (this.attributes.sightings if this.attributes.sightings is mapping else {}) %}
           {{ dict(all, **{e.camera: dict(all.get(e.camera, {}), **{cat: {'id': e.id, 'at': e.start_time}})}) }}
 
+# Recent Frigate person snapshots per camera, for the camera offline push (cameras_offline_alert): someone
+# pulling a camera down covers the lens first, so its last frame shows a hand, not a face. snapshots:
+# {camera: [{id, at}]}, the last 6 events by snapshot time (Unix). An event whose snapshot box fills 40% of
+# the frame or more is dropped: that is a hand or arm on the lens. Frame sizes are Frigate's detect
+# resolutions (the doorbell detects at 896x672, the rest at 1280x720).
+- triggers:
+    - trigger: mqtt
+      topic: frigate/events
+      value_template: "{{ value_json.after.label }}"
+      payload: person
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.payload_json.after.has_snapshot and trigger.payload_json.after.snapshot is mapping }}"
+  sensor:
+    - name: Person Snapshots
+      unique_id: person_snapshots
+      default_entity_id: sensor.person_snapshots
+      icon: mdi:account-box
+      state: "{{ trigger.payload_json.after.camera }}"
+      attributes:
+        snapshots: >
+          {% set e = trigger.payload_json.after %}
+          {% set frame = 896 * 672 if e.camera == 'doorbell' else 1280 * 720 %}
+          {% set all = (this.attributes.snapshots if this.attributes.snapshots is mapping else {}) %}
+          {% set others = all.get(e.camera, []) | rejectattr('id', 'eq', e.id) | list %}
+          {% set this_event = [{'id': e.id, 'at': e.snapshot.frame_time}] if e.snapshot.area / frame < 0.4 else [] %}
+          {{ dict(all, **{e.camera: ((others + this_event) | sort(attribute='at'))[-6:]}) }}
+
 # Carport gate as a lock, so it counts with the other locks (chips, Locks pop-up). The relay only takes
 # lock/unlock pulses and reports nothing back, so the state is the last operation sent
 # (input_select.carport_gate_last_operation), "locking"/"unlocking" while the cooldown timer runs, and
