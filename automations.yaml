@@ -560,9 +560,8 @@
       | default(none) -%} {{ lvl in [1, 2] and lvl != prev }}'
   actions:
   - variables:
-      speakers: '{{ [''media_player.google_home_mini'', ''media_player.homatics_box_r_4k_plus'',
-        ''media_player.bedroom_tv''] | reject(''is_state'', [''unavailable'', ''unknown''])
-        | list }}'
+      speakers: '{{ [''media_player.google_home_mini'', ''media_player.bedroom_tv'']
+        | reject(''is_state'', [''unavailable'', ''unknown'']) | list }}'
       frigate_url: /ccab4aaf_frigate-proxy
       cameras:
         doorbell: camera.doorbell_camera
