@@ -404,7 +404,7 @@ cards:
         - icon: mdi:chevron-right
           origami_base:
             icon: >-
-              ${!['off', 'standby', 'unavailable', 'unknown'].includes(states('media_player.living_room_tv_2')) ? 'mdi:television'
+              ${!['off', 'standby', 'unavailable', 'unknown'].includes(states('media_player.homatics_box_r_4k_plus')) ? 'mdi:television'
               : states('media_player.google_home_mini') === 'playing' ? 'mdi:music-note' : 'mdi:chevron-right'}
       bottom:
         - entity: sensor.zhimi_vb4_00ae_temperature

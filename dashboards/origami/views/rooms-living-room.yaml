@@ -25,7 +25,7 @@ sections:
           - type: conditional
             conditions:
               - condition: state
-                entity: media_player.living_room_tv_2
+                entity: media_player.homatics_box_r_4k_plus
                 state_not:
                   - unavailable
                   - unknown
@@ -33,7 +33,7 @@ sections:
               type: custom:bubble-card
               card_type: media-player
               button_type: state
-              entity: media_player.living_room_tv_2
+              entity: media_player.homatics_box_r_4k_plus
               name: TV
               icon: mdi:television
               modules:
@@ -59,9 +59,9 @@ sections:
                       action: perform-action
                       perform_action: media_player.toggle
                       target:
-                        entity_id: media_player.living_room_tv_2
+                        entity_id: media_player.homatics_box_r_4k_plus
                 bottom:
-                  - entity: media_player.living_room_tv_2
+                  - entity: media_player.homatics_box_r_4k_plus
                     sub_button_type: slider
                     always_visible: true
               rows: auto

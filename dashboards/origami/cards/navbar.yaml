@@ -32,11 +32,11 @@ media_player:
   players:
     - entity: media_player.google_home_mini
       show: "[[[ return ['playing', 'paused'].includes(states['media_player.google_home_mini']?.state) && !!states['media_player.google_home_mini'].attributes.media_title; ]]]"
-    - entity: media_player.living_room_tv_2
-      title: "[[[ return states['media_player.living_room_tv_2']?.attributes?.media_title || 'TV'; ]]]"
-      icon: "[[[ return states['media_player.living_room_tv_2']?.attributes?.entity_picture ? null : 'mdi:television'; ]]]"
-      subtitle: "[[[ return states['media_player.living_room_tv_2']?.attributes?.app_name ?? ''; ]]]"
-      show: "[[[ return ['playing', 'paused'].includes(states['media_player.living_room_tv_2']?.state); ]]]"
+    - entity: media_player.homatics_box_r_4k_plus
+      title: "[[[ return states['media_player.homatics_box_r_4k_plus']?.attributes?.media_title || 'TV'; ]]]"
+      icon: "[[[ return states['media_player.homatics_box_r_4k_plus']?.attributes?.entity_picture ? null : 'mdi:television'; ]]]"
+      subtitle: "[[[ return states['media_player.homatics_box_r_4k_plus']?.attributes?.app_name ?? ''; ]]]"
+      show: "[[[ return ['playing', 'paused'].includes(states['media_player.homatics_box_r_4k_plus']?.state); ]]]"
       tap_action:
         action: navigate
         navigation_path: /lovelace/rooms-living-room
