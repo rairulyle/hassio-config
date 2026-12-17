@@ -1787,16 +1787,21 @@
   mode: restart
 - id: lights_living_room_kodi_playback
   alias: 'Lights: Turn off the living room lights while Kodi is playing'
-  description: Turns off all living room lights when Kodi starts playing, and back
-    on when playback is paused.
+  description: Turns off all living room lights once Kodi has been playing for 2
+    seconds, and back on once it has been paused for 2 seconds. The delay skips
+    the quick pause/play flips at the start of an episode and while seeking.
   triggers:
   - trigger: state
     entity_id: media_player.living_room_libreelec
     to: playing
+    for:
+      seconds: 2
     id: kodi_playing
   - trigger: state
     entity_id: media_player.living_room_libreelec
     to: paused
+    for:
+      seconds: 2
     id: kodi_paused
   conditions: []
   actions:
