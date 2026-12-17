@@ -1786,15 +1786,17 @@
           entity_id: switch.living_room_ac_infinity_t10_socket
   mode: restart
 - id: lights_living_room_kodi_playback
-  alias: 'Lights: Turn off the living room lights while Kodi is playing'
-  description: Turns off all living room lights once Kodi has been playing for 2
-    seconds. Once it has been paused for 2 seconds, puts Living Room Adaptive
-    Lighting in sleep mode and turns the home theater lights on dim. Sleep mode
-    turns on only while the lights are off, because turning it on makes Adaptive
-    Lighting re-send turn_on to lit lights, which undid the off on play. Once Kodi
-    has gone from playing or paused to stopped or off for 5 seconds, turns sleep
-    mode off and the home theater lights on at normal brightness. The delays skip the quick pause/play flips at
-    the start of an episode, while seeking and between episodes.
+  alias: 'Lights: Run movie mode in the living room while Kodi plays'
+  description: Movie mode for the living room, driven by Kodi. Playing for 2
+    seconds turns off all living room lights and puts the ceiling fan, if it's
+    on, in its quiet sleep preset. Paused for 2 seconds puts Living Room Adaptive
+    Lighting in sleep mode and turns the home theater lights on dim. Stopped or
+    off for 5 seconds after playing or paused turns sleep mode off, the home
+    theater lights on at normal brightness and the fan back to breeze if it's
+    still on sleep. Sleep mode turns on only while the lights are off, because
+    turning it on makes Adaptive Lighting re-send turn_on to lit lights, which
+    undid the off on play. The delays skip the quick pause/play flips at the start
+    of an episode, while seeking and between episodes.
   triggers:
   - trigger: state
     entity_id: media_player.living_room_libreelec
@@ -1829,6 +1831,17 @@
       - action: light.turn_off
         target:
           entity_id: light.living_room_all_lights
+      - choose:
+        - conditions:
+          - condition: state
+            entity_id: fan.living_room_ceiling_fan_main_fan
+            state: 'on'
+          sequence:
+          - action: fan.set_preset_mode
+            target:
+              entity_id: fan.living_room_ceiling_fan_main_fan
+            data:
+              preset_mode: sleep
     - conditions:
       - condition: trigger
         id: kodi_paused
@@ -1849,4 +1862,16 @@
       - action: light.turn_on
         target:
           entity_id: light.living_room_home_theater_lights
+      - choose:
+        - conditions:
+          - condition: state
+            entity_id: fan.living_room_ceiling_fan_main_fan
+            attribute: preset_mode
+            state: sleep
+          sequence:
+          - action: fan.set_preset_mode
+            target:
+              entity_id: fan.living_room_ceiling_fan_main_fan
+            data:
+              preset_mode: breeze
   mode: restart
