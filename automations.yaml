@@ -1785,3 +1785,34 @@
         target:
           entity_id: switch.living_room_ac_infinity_t10_socket
   mode: restart
+- id: lights_living_room_kodi_playback
+  alias: 'Lights: Turn off the living room lights while Kodi is playing'
+  description: Turns off all living room lights when Kodi starts playing, and back
+    on when playback is paused.
+  triggers:
+  - trigger: state
+    entity_id: media_player.living_room_libreelec
+    to: playing
+    id: kodi_playing
+  - trigger: state
+    entity_id: media_player.living_room_libreelec
+    to: paused
+    id: kodi_paused
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: kodi_playing
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id: light.living_room_all_lights
+    - conditions:
+      - condition: trigger
+        id: kodi_paused
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.living_room_all_lights
+  mode: restart
