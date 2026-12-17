@@ -1788,7 +1788,8 @@
 - id: lights_living_room_kodi_playback
   alias: 'Lights: Turn off the living room lights while Kodi is playing'
   description: Turns off all living room lights once Kodi has been playing for 2
-    seconds, and back on once it has been paused for 2 seconds. The delay skips
+    seconds, and turns the home theater lights back on once it has been paused
+    for 2 seconds. The delay skips
     the quick pause/play flips at the start of an episode and while seeking.
   triggers:
   - trigger: state
@@ -1819,5 +1820,5 @@
       sequence:
       - action: light.turn_on
         target:
-          entity_id: light.living_room_all_lights
+          entity_id: light.living_room_home_theater_lights
   mode: restart
