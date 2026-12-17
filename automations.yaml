@@ -1792,7 +1792,7 @@
     Lighting in sleep mode and turns the home theater lights on dim. Sleep mode
     turns on only while the lights are off, because turning it on makes Adaptive
     Lighting re-send turn_on to lit lights, which undid the off on play. Once Kodi
-    has gone from playing or paused to stopped or off for 10 seconds, turns sleep
+    has gone from playing or paused to stopped or off for 5 seconds, turns sleep
     mode off and the home theater lights on at normal brightness. The delays skip the quick pause/play flips at
     the start of an episode, while seeking and between episodes.
   triggers:
@@ -1817,7 +1817,7 @@
     - idle
     - 'off'
     for:
-      seconds: 10
+      seconds: 5
     id: kodi_stopped
   conditions: []
   actions:
