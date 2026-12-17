@@ -510,9 +510,8 @@
   actions:
   - variables:
       door_url: /lovelace/doorbell
-      speakers: '{{ [''media_player.google_home_mini'', ''media_player.living_room_tv_2'',
-        ''media_player.bedroom_tv''] | reject(''is_state'', [''unavailable'', ''unknown''])
-        | list }}'
+      speakers: '{{ [''media_player.google_home_mini''] | reject(''is_state'', [''unavailable'',
+        ''unknown'']) | list }}'
   - action: notify.phones
     continue_on_error: true
     data:
@@ -1649,10 +1648,10 @@
   mode: single
 - id: pets_vacuum_after_hallway_litter_box_clean
   alias: 'Pets: Run the vacuum after the hallway litter box cleans'
-  description: Cleans only room 10 (Hallway) on the 2F map with set-room-clean,
-    so it stays in the hallway when a door is open. Runs on Silent suction with
-    voice prompts muted, then puts suction back to Turbo and volume to max once
-    the vacuum docks.
+  description: Cleans only room 10 (Hallway) on the 2F map with set-room-clean, so
+    it stays in the hallway when a door is open. Runs on Silent suction with voice
+    prompts muted, then puts suction back to Turbo and volume to max once the vacuum
+    docks.
   triggers:
   - trigger: state
     entity_id: sensor.neakasa_m1_status_2
