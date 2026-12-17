@@ -1711,29 +1711,36 @@
           value: 10
   mode: single
 - id: lights_camera_white_lights_marantz
-  alias: 'Lights: Turn off the kitchen and living room camera lights while the Marantz
-    is on'
+  alias: 'Lights: Turn off the kitchen and living room camera lights while Kodi is
+    playing'
   description: Turns off the white lights on the kitchen and living room cameras
-    when the Marantz turns on, and back on when it turns off.
+    once Kodi has been playing for 2 seconds, and back on once Kodi has gone from
+    playing or paused to stopped or off for 5 seconds. Follows Kodi rather than
+    the Marantz, so music and YouTube on the Marantz don't trigger it.
   triggers:
   - trigger: state
-    entity_id: media_player.living_room_marantz_cinema_50_series_2
-    to:
-    - 'on'
-    - idle
+    entity_id: media_player.living_room_libreelec
+    to: playing
+    for:
+      seconds: 2
+    id: kodi_playing
+  - trigger: state
+    entity_id: media_player.living_room_libreelec
+    from:
     - playing
     - paused
-    id: marantz_on
-  - trigger: state
-    entity_id: media_player.living_room_marantz_cinema_50_series_2
-    to: 'off'
-    id: marantz_off
+    to:
+    - idle
+    - 'off'
+    for:
+      seconds: 5
+    id: kodi_stopped
   conditions: []
   actions:
   - choose:
     - conditions:
       - condition: trigger
-        id: marantz_on
+        id: kodi_playing
       sequence:
       - action: switch.turn_off
         target:
@@ -1742,7 +1749,7 @@
           - switch.living_room_camera_white_light
     - conditions:
       - condition: trigger
-        id: marantz_off
+        id: kodi_stopped
       sequence:
       - action: switch.turn_on
         target:
