@@ -1885,11 +1885,11 @@
               preset_mode: breeze
   mode: restart
 - id: security_lock_bedroom_and_hobby_room
-  alias: 'Security: Lock the master bedroom and hobby room doors overnight and when
-    we leave'
-  description: Locks the master bedroom and hobby room doors at 12 AM, and when both
-    Person 1 and Person 2 have been away for 5 minutes. Unlocks them at sunrise, with the
-    blinds.
+  alias: 'Security: Turn on auto-lock for the master bedroom and hobby room doors overnight
+    and when we leave'
+  description: Turns on the locks' Automatic lock setting for the master bedroom and
+    hobby room doors at 12 AM, and when both Person 1 and Person 2 have been away for 5 minutes.
+    Turns it off at sunrise, with the blinds.
   triggers:
   - trigger: time
     at: 00:00:00
@@ -1912,11 +1912,11 @@
       - condition: trigger
         id: sunrise
       sequence:
-      - action: lock.unlock
+      - action: switch.turn_off
         target:
           entity_id:
-          - lock.master_bedroom_door
-          - lock.hobby_room_door
+          - switch.master_bedroom_door_automatic_lock
+          - switch.hobby_room_door_automatic_lock
     - conditions:
       - condition: or
         conditions:
@@ -1931,9 +1931,9 @@
             entity_id: person.person2
             state: not_home
       sequence:
-      - action: lock.lock
+      - action: switch.turn_on
         target:
           entity_id:
-          - lock.master_bedroom_door
-          - lock.hobby_room_door
+          - switch.master_bedroom_door_automatic_lock
+          - switch.hobby_room_door_automatic_lock
   mode: single
