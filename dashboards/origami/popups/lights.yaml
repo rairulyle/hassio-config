@@ -26,7 +26,7 @@ cards:
         card_type: button
         button_type: name
         name: >-
-          {%- set lamps = ['light.master_bedroom_main_left_light', 'light.master_bedroom_main_center_light', 'light.master_bedroom_main_right_light', 'light.master_bedroom_window_light', 'light.bedroom_window_light', 'light.bedroom_door_light', 'light.bedroom_cabinet_left_light', 'light.bedroom_cabinet_right_light', 'light.hobby_room_person1_table_left_light', 'light.hobby_room_person1_table_right_light', 'light.hobby_room_person2_table_left_light', 'light.hobby_room_person2_table_right_light', 'light.master_bathroom_shower_light', 'light.master_bathroom_door_light', 'light.master_bathroom_closet_left_light', 'light.master_bathroom_closet_right_light', 'light.hallway_hobby_room_light', 'light.hallway_bedroom_light', 'light.hallway_stairs_light'] -%}
+          {%- set lamps = ['light.living_room_home_theater_front_left_light', 'light.living_room_home_theater_front_right_light', 'light.living_room_home_theater_back_left_light', 'light.living_room_home_theater_back_right_light', 'light.living_room_genkan_door_light', 'light.living_room_genkan_cabinet_light', 'light.living_room_nook_light', 'light.master_bedroom_main_left_light', 'light.master_bedroom_main_center_light', 'light.master_bedroom_main_right_light', 'light.master_bedroom_window_light', 'light.bedroom_window_light', 'light.bedroom_door_light', 'light.bedroom_cabinet_left_light', 'light.bedroom_cabinet_right_light', 'light.hobby_room_person1_table_left_light', 'light.hobby_room_person1_table_right_light', 'light.hobby_room_person2_table_left_light', 'light.hobby_room_person2_table_right_light', 'light.master_bathroom_shower_light', 'light.master_bathroom_door_light', 'light.master_bathroom_closet_left_light', 'light.master_bathroom_closet_right_light', 'light.hallway_hobby_room_light', 'light.hallway_bedroom_light', 'light.hallway_stairs_light'] -%}
 
           {%- set n = lamps | select('is_state', 'on') | list | count -%}
 
@@ -45,13 +45,13 @@ cards:
             - icon: mdi:power
               show_background: true
               origami_base:
-                hidden: ${!['light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.hallway_all_lights'].some((id) => states(id) === 'on')}
+                hidden: ${!['light.living_room_all_lights', 'light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.hallway_all_lights'].some((id) => states(id) === 'on')}
                 'on': true
               tap_action:
                 action: perform-action
                 perform_action: light.turn_off
                 target:
-                  entity_id: ['light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.hallway_all_lights']
+                  entity_id: ['light.living_room_all_lights', 'light.master_bedroom_all_lights', 'light.bedroom_all_lights', 'light.hobby_room_all_lights', 'light.master_bathroom_all_lights', 'light.hallway_all_lights']
       - type: custom:bubble-card
         card_type: sub-buttons
         modules:
@@ -60,6 +60,11 @@ cards:
         sub_button:
           main: []
           bottom:
+            - entity: light.living_room_all_lights
+              name: Living Room
+              sub_button_type: slider
+              always_visible: true
+              allow_light_slider_to_0: true
             - entity: light.master_bedroom_all_lights
               name: Master Bedroom
               sub_button_type: slider
@@ -106,6 +111,12 @@ cards:
         sub_button:
           main: []
           bottom:
+            - entity: light.living_room_all_lights
+              name: Living Room
+              icon: mdi:sofa
+              tap_action:
+                action: navigate
+                navigation_path: /lovelace/rooms-living-room
             - entity: light.master_bedroom_all_lights
               name: Master Bedroom
               icon: mdi:bed-king-outline

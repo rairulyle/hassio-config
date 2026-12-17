@@ -1,0 +1,266 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#lights_living_room'
+name: Lights
+show_header: true
+close_by_clicking_outside: true
+scrolling_effect: false
+margin: 7px
+margin_top_mobile: 22px
+popup_mode: adaptive-dialog
+button_type: name
+show_icon: false
+with_bottom_offset: true
+modules:
+  - origami_base
+  - origami_popup
+origami_popup:
+  gap: var(--ha-space-5)
+sub_button:
+  main: []
+  bottom: []
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: light.living_room_all_lights
+        name: >-
+          {%- set lamps = ['light.living_room_home_theater_front_left_light', 'light.living_room_home_theater_front_right_light', 'light.living_room_home_theater_back_left_light', 'light.living_room_home_theater_back_right_light', 'light.living_room_genkan_door_light', 'light.living_room_genkan_cabinet_light', 'light.living_room_nook_light'] -%} {%- set n = lamps | select('is_state', 'on') | list | count -%} {{ 'Lights Off' if n == 0 else n ~ ' of ' ~ lamps | count ~ ' On' }}
+        show_icon: false
+        state_content: >-
+          {%- set t = states.light.living_room_all_lights.last_changed | as_local -%} {{ 'Since ' ~ t.strftime('%H:%M' if t.date() == now().date() else '%b %-d') }}
+        modules:
+          - origami_base
+        origami_base:
+          large: true
+        button_action:
+          tap_action:
+            action: none
+        rows: auto
+        sub_button:
+          bottom_layout: rows
+          main:
+            - icon: mdi:power
+              show_background: true
+              tap_action:
+                action: toggle
+          bottom:
+            - name: All Lamps
+              group:
+                - sub_button_type: slider
+                  always_visible: true
+      - type: custom:bubble-card
+        card_type: separator
+        name: Home Theater
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+          value_style: switch
+        sub_button:
+          main:
+            - entity: light.living_room_home_theater_lights
+              name: 'Off'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.living_room_home_theater_lights') !== 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_off
+                target:
+                  entity_id: light.living_room_home_theater_lights
+            - entity: light.living_room_home_theater_lights
+              name: 'On'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.living_room_home_theater_lights') === 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_on
+                target:
+                  entity_id: light.living_room_home_theater_lights
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          sign: switch
+        sub_button:
+          main: []
+          bottom:
+            - entity: light.living_room_home_theater_front_left_light
+              name: Front Left
+              icon: mdi:lightbulb-outline
+              origami_tiles:
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+            - entity: light.living_room_home_theater_front_right_light
+              name: Front Right
+              icon: mdi:lightbulb-outline
+              origami_tiles:
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+            - entity: light.living_room_home_theater_back_left_light
+              name: Back Left
+              icon: mdi:lightbulb-outline
+              origami_tiles:
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+            - entity: light.living_room_home_theater_back_right_light
+              name: Back Right
+              icon: mdi:lightbulb-outline
+              origami_tiles:
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+      - type: custom:bubble-card
+        card_type: separator
+        name: Genkan
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+          value_style: switch
+        sub_button:
+          main:
+            - entity: light.living_room_genkan_lights
+              name: 'Off'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.living_room_genkan_lights') !== 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_off
+                target:
+                  entity_id: light.living_room_genkan_lights
+            - entity: light.living_room_genkan_lights
+              name: 'On'
+              show_name: true
+              show_icon: false
+              origami_header:
+                'on': "${states('light.living_room_genkan_lights') === 'on'}"
+              tap_action:
+                action: perform-action
+                perform_action: light.turn_on
+                target:
+                  entity_id: light.living_room_genkan_lights
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          sign: switch
+        sub_button:
+          main: []
+          bottom:
+            - entity: light.living_room_genkan_door_light
+              name: Door
+              icon: mdi:lightbulb-outline
+              origami_tiles:
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+            - entity: light.living_room_genkan_cabinet_light
+              name: Cabinet
+              icon: mdi:lightbulb-outline
+              origami_tiles:
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+      - type: custom:bubble-card
+        card_type: separator
+        name: More Lights
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          sign: switch
+        sub_button:
+          main: []
+          bottom:
+            - entity: light.living_room_nook_light
+              name: Nook
+              icon: mdi:lightbulb-outline
+              origami_tiles:
+                state: '${state === "on" ? "On · " + Math.round((attr.brightness ?? 255) / 2.55) + " %" : word(state).replace(/\b\w/g, (c) => c.toUpperCase())}'
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+            - entity: light.living_room_ceiling_fan_main_light
+              name: Ceiling Fan
+              icon: mdi:ceiling-fan-light
+              origami_tiles:
+                state: ${word(state).replace(/\b\w/g, (c) => c.toUpperCase())}
+              tap_action:
+                action: toggle
+              hold_action:
+                action: more-info
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_button
+        origami_base:
+          frameless: true
+        origami_button:
+          scroll: true
+        sub_button:
+          main: []
+          bottom:
+            - name: Modes
+              group:
+                - entity: switch.living_room_adaptive_lighting
+                  name: Adaptive
+                  icon: mdi:theme-light-dark
+                  show_name: true
+                  content_layout: icon-top
+                  origami_button:
+                    field: 'linear-gradient(135deg, #f3e6cc, #e6c68a 50%, #a9c0cc)'
+                    label: "${states('switch.living_room_adaptive_lighting') === 'on' ? 'On' : 'Off'}"
+                  tap_action:
+                    action: toggle
+                - entity: switch.living_room_adaptive_lighting_sleep_mode
+                  name: Sleep
+                  icon: mdi:power-sleep
+                  show_name: true
+                  content_layout: icon-top
+                  origami_button:
+                    field: 'linear-gradient(135deg, #353a4e, #606883 55%, #8f6a55)'
+                    label: "${states('switch.living_room_adaptive_lighting_sleep_mode') === 'on' ? 'On' : 'Off'}"
+                  tap_action:
+                    action: toggle

@@ -1,0 +1,229 @@
+# Air purifier pop-up. For another purifier, copy this file, change the hash and the entities under
+# purifier (Bubble Card ignores that key; it only names them once), and include it in the room's view.
+purifier:
+  fan: &fan fan.zhimi_vb4_00ae_air_purifier
+  air_quality: &air_quality sensor.zhimi_vb4_00ae_air_quality
+  pm25: &pm25 sensor.zhimi_vb4_00ae_pm25_density
+  pm10: &pm10 sensor.zhimi_vb4_00ae_pm10_density
+  temperature: &temperature sensor.zhimi_vb4_00ae_temperature
+  humidity: &humidity sensor.zhimi_vb4_00ae_relative_humidity
+  filter_life: &filter_life sensor.zhimi_vb4_00ae_filter_life_level
+  filter_left: &filter_left sensor.zhimi_vb4_00ae_filter_left_time
+  ionizer: &ionizer switch.zhimi_vb4_00ae_anion
+  child_lock: &child_lock switch.zhimi_vb4_00ae_physical_control_locked
+  beep: &beep switch.zhimi_vb4_00ae_alarm
+type: custom:bubble-card
+card_type: pop-up
+hash: '#purifier_living_room'
+name: Purifier
+show_header: false
+popup_mode: adaptive-dialog
+margin: 7px
+with_bottom_offset: true
+modules:
+  - origami_base
+  - origami_popup
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:bubble-card
+        card_type: separator
+        name: Purifier
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+          value_style: chip
+          icon_size: var(--icon-size-l)
+        sub_button:
+          main:
+            - entity: *fan
+              icon: mdi:power
+              origami_header:
+                'on': ${state === 'on'}
+              tap_action:
+                action: toggle
+            - icon: mdi:close
+              show_background: false
+              tap_action:
+                action: navigate
+                navigation_path: '#'
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: *fan
+        name: "{{ state_attr(entity, 'percentage') | int(0) if is_state(entity, 'on') else 0 }} %"
+        icon: mdi:air-purifier
+        state_content: >-
+          {{ state_translated(entity) if not is_state(entity, 'on') else state_attr(entity, 'preset_mode') or 'On' }}
+        scrolling_effect: false
+        modules:
+          - origami_base
+        origami_base:
+          large: true
+        tap_action:
+          action: toggle
+        button_action:
+          tap_action:
+            action: none
+        sub_button:
+          bottom_layout: rows
+          main: []
+          bottom:
+            - name: Speed
+              group:
+                - sub_button_type: slider
+                  always_visible: true
+        rows: auto
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_button
+        origami_button:
+          segmented: true
+          label_size: normal
+        sub_button:
+          main: []
+          bottom:
+            - name: Mode
+              group:
+                - entity: *fan
+                  name: Auto
+                  show_name: true
+                  show_icon: false
+                  origami_button:
+                    'on': ${state === 'on' && attr.preset_mode === 'Auto'}
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_preset_mode
+                    target:
+                      entity_id: *fan
+                    data:
+                      preset_mode: Auto
+                - entity: *fan
+                  name: Sleep
+                  show_name: true
+                  show_icon: false
+                  origami_button:
+                    'on': ${state === 'on' && attr.preset_mode === 'Sleep'}
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_preset_mode
+                    target:
+                      entity_id: *fan
+                    data:
+                      preset_mode: Sleep
+                - entity: *fan
+                  name: Manual
+                  show_name: true
+                  show_icon: false
+                  origami_button:
+                    'on': ${state === 'on' && attr.preset_mode === 'Manual'}
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_preset_mode
+                    target:
+                      entity_id: *fan
+                    data:
+                      preset_mode: Manual
+      - type: custom:bubble-card
+        card_type: separator
+        name: Air
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          slim: true
+          dividers: true
+          sign: none
+        sub_button:
+          main: []
+          bottom:
+            - entity: *air_quality
+              name: Air Quality
+              icon: mdi:leaf
+              origami_tiles:
+                state: ${word(state).replace(/\b\w/g, (c) => c.toUpperCase())}
+            - entity: *pm25
+              name: PM2.5
+              icon: mdi:blur
+            - entity: *pm10
+              name: PM10
+              icon: mdi:blur-radial
+            - entity: *temperature
+              name: Temperature
+              icon: mdi:thermometer
+            - entity: *humidity
+              name: Humidity
+              icon: mdi:water-percent
+      - type: custom:bubble-card
+        card_type: separator
+        name: Filter
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          slim: true
+          dividers: true
+          sign: none
+        sub_button:
+          main: []
+          bottom:
+            - entity: *filter_life
+              name: Filter Life
+              icon: mdi:air-filter
+            - entity: *filter_left
+              name: Filter Left
+              icon: mdi:calendar-clock
+      - type: custom:bubble-card
+        card_type: separator
+        name: Settings
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          weight: medium
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_tiles
+        origami_tiles:
+          layout: list
+          sign: switch
+        sub_button:
+          main: []
+          bottom:
+            - entity: *ionizer
+              name: Ionizer
+              icon: mdi:creation
+              tap_action:
+                action: toggle
+            - entity: *child_lock
+              name: Child Lock
+              icon: mdi:lock-outline
+              tap_action:
+                action: toggle
+            - entity: *beep
+              name: Beep
+              icon: mdi:volume-high
+              tap_action:
+                action: toggle

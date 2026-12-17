@@ -30,13 +30,19 @@ media_player:
   desktop_position: bottom-center
   show: '[[[ return !navbar.isDesktop || window.innerHeight >= 600; ]]]'
   players:
+    - entity: media_player.living_room_marantz_cinema_50_series_2
+      icon: "[[[ return states['media_player.living_room_marantz_cinema_50_series_2']?.attributes?.entity_picture ? null : 'mdi:audio-video'; ]]]"
+      show: "[[[ return window.location.pathname !== '/lovelace/rooms-living-room' && ['on', 'playing', 'paused', 'idle', 'buffering'].includes(states['media_player.living_room_marantz_cinema_50_series_2']?.state); ]]]"
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/rooms-living-room
     - entity: media_player.google_home_mini
-      show: "[[[ return ['playing', 'paused'].includes(states['media_player.google_home_mini']?.state) && !!states['media_player.google_home_mini'].attributes.media_title; ]]]"
+      show: "[[[ return window.location.pathname !== '/lovelace/rooms-living-room' && ['playing', 'paused'].includes(states['media_player.google_home_mini']?.state) && !!states['media_player.google_home_mini'].attributes.media_title; ]]]"
     - entity: media_player.homatics_box_r_4k_plus
       title: "[[[ return states['media_player.homatics_box_r_4k_plus']?.attributes?.media_title || 'TV'; ]]]"
       icon: "[[[ return states['media_player.homatics_box_r_4k_plus']?.attributes?.entity_picture ? null : 'mdi:television'; ]]]"
       subtitle: "[[[ return states['media_player.homatics_box_r_4k_plus']?.attributes?.app_name ?? ''; ]]]"
-      show: "[[[ return ['playing', 'paused'].includes(states['media_player.homatics_box_r_4k_plus']?.state); ]]]"
+      show: "[[[ return window.location.pathname !== '/lovelace/rooms-living-room' && ['playing', 'paused'].includes(states['media_player.homatics_box_r_4k_plus']?.state); ]]]"
       tap_action:
         action: navigate
         navigation_path: /lovelace/rooms-living-room

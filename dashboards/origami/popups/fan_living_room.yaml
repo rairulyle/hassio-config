@@ -1,0 +1,202 @@
+type: custom:bubble-card
+card_type: pop-up
+hash: '#popup_fan_living_room'
+name: Ceiling Fan
+show_header: false
+popup_mode: adaptive-dialog
+margin: 7px
+with_bottom_offset: true
+modules:
+  - origami_base
+  - origami_popup
+cards:
+  - type: vertical-stack
+    cards:
+      - type: custom:bubble-card
+        card_type: separator
+        name: Ceiling Fan
+        modules:
+          - origami_base
+          - origami_header
+        origami_header:
+          size: large
+          value_style: chip
+          icon_size: var(--icon-size-l)
+        sub_button:
+          main:
+            - entity: light.living_room_ceiling_fan_main_light
+              icon: mdi:ceiling-fan-light
+              origami_header:
+                'on': ${state === 'on'}
+              tap_action:
+                action: toggle
+            - entity: fan.living_room_ceiling_fan_main_fan
+              icon: mdi:power
+              origami_header:
+                'on': ${state === 'on'}
+              tap_action:
+                action: toggle
+            - icon: mdi:close
+              show_background: false
+              tap_action:
+                action: navigate
+                navigation_path: '#'
+      - type: custom:bubble-card
+        card_type: button
+        button_type: state
+        entity: fan.living_room_ceiling_fan_main_fan
+        name: "{{ state_attr(entity, 'percentage') | int(0) if is_state(entity, 'on') else 0 }} %"
+        icon: mdi:fan
+        state_content: >-
+          {%- set p = state_attr(entity, 'percentage') | float(0) -%}
+          {{ state_translated(entity) if not is_state(entity, 'on') else 'Speed ' ~ ((p * 6 / 100) | round(0, 'ceil') | int) }}
+        scrolling_effect: false
+        modules:
+          - origami_base
+          - origami_fan
+        origami_base:
+          large: true
+          group: true
+        tap_action:
+          action: toggle
+        button_action:
+          tap_action:
+            action: none
+        sub_button:
+          bottom_layout: rows
+          main:
+            - icon: mdi:chevron-left
+              origami_base:
+                hidden: ${!(attr.supported_features & 4)}
+              tap_action:
+                action: perform-action
+                perform_action: fan.set_direction
+                target:
+                  entity_id: fan.living_room_ceiling_fan_main_fan
+                data:
+                  direction: reverse
+            - icon: mdi:arrow-left-right
+              origami_base:
+                hidden: ${attr.oscillating === true || !(attr.supported_features & 2)}
+              tap_action:
+                action: perform-action
+                perform_action: fan.oscillate
+                target:
+                  entity_id: fan.living_room_ceiling_fan_main_fan
+                data:
+                  oscillating: true
+            - icon: mdi:arrow-left-right
+              origami_base:
+                hidden: ${attr.oscillating !== true || !(attr.supported_features & 2)}
+                'on': ${state === 'on'}
+              tap_action:
+                action: perform-action
+                perform_action: fan.oscillate
+                target:
+                  entity_id: fan.living_room_ceiling_fan_main_fan
+                data:
+                  oscillating: false
+            - icon: mdi:chevron-right
+              origami_base:
+                hidden: ${!(attr.supported_features & 4)}
+              tap_action:
+                action: perform-action
+                perform_action: fan.set_direction
+                target:
+                  entity_id: fan.living_room_ceiling_fan_main_fan
+                data:
+                  direction: forward
+          bottom:
+            - name: Speed
+              group:
+                - sub_button_type: slider
+                  always_visible: true
+        rows: auto
+      - type: custom:bubble-card
+        card_type: sub-buttons
+        modules:
+          - origami_base
+          - origami_button
+        origami_button:
+          segmented: true
+          icon_size: var(--icon-size-m)
+          padding: var(--ha-space-2) 0 var(--ha-space-2) 0
+        sub_button:
+          main: []
+          bottom:
+            - name: Mode
+              group:
+                - name: Breeze
+                  icon: mdi:weather-windy
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_preset_mode
+                    target:
+                      entity_id: fan.living_room_ceiling_fan_main_fan
+                    data:
+                      preset_mode: breeze
+                - name: Sleep
+                  icon: mdi:power-sleep
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_preset_mode
+                    target:
+                      entity_id: fan.living_room_ceiling_fan_main_fan
+                    data:
+                      preset_mode: sleep
+            - name: Speed
+              group:
+                - name: '1'
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_percentage
+                    target:
+                      entity_id: fan.living_room_ceiling_fan_main_fan
+                    data:
+                      percentage: 16
+                - name: '2'
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_percentage
+                    target:
+                      entity_id: fan.living_room_ceiling_fan_main_fan
+                    data:
+                      percentage: 33
+                - name: '3'
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_percentage
+                    target:
+                      entity_id: fan.living_room_ceiling_fan_main_fan
+                    data:
+                      percentage: 50
+                - name: '4'
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_percentage
+                    target:
+                      entity_id: fan.living_room_ceiling_fan_main_fan
+                    data:
+                      percentage: 66
+                - name: '5'
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_percentage
+                    target:
+                      entity_id: fan.living_room_ceiling_fan_main_fan
+                    data:
+                      percentage: 83
+                - name: '6'
+                  show_name: true
+                  tap_action:
+                    action: perform-action
+                    perform_action: fan.set_percentage
+                    target:
+                      entity_id: fan.living_room_ceiling_fan_main_fan
+                    data:
+                      percentage: 100
