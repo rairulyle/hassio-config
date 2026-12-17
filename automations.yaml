@@ -1787,10 +1787,12 @@
   mode: restart
 - id: lights_living_room_kodi_playback
   alias: 'Lights: Turn off the living room lights while Kodi is playing'
-  description: Turns off all living room lights once Kodi has been playing for 2
-    seconds, and turns the home theater lights back on once it has been paused
-    for 2 seconds. The delay skips
-    the quick pause/play flips at the start of an episode and while seeking.
+  description: While Kodi has something loaded, Living Room Adaptive Lighting is in
+    sleep mode so the lights come on dim. Turns off all living room lights once
+    Kodi has been playing for 2 seconds, and turns the home theater lights back on
+    once it has been paused for 2 seconds. Sleep mode turns off once Kodi has been
+    stopped or off for 10 seconds. The delays skip the quick pause/play flips at
+    the start of an episode, while seeking and between episodes.
   triggers:
   - trigger: state
     entity_id: media_player.living_room_libreelec
@@ -1804,6 +1806,14 @@
     for:
       seconds: 2
     id: kodi_paused
+  - trigger: state
+    entity_id: media_player.living_room_libreelec
+    to:
+    - idle
+    - 'off'
+    for:
+      seconds: 10
+    id: kodi_stopped
   conditions: []
   actions:
   - choose:
@@ -1811,6 +1821,9 @@
       - condition: trigger
         id: kodi_playing
       sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.living_room_adaptive_lighting_sleep_mode
       - action: light.turn_off
         target:
           entity_id: light.living_room_all_lights
@@ -1818,7 +1831,17 @@
       - condition: trigger
         id: kodi_paused
       sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.living_room_adaptive_lighting_sleep_mode
       - action: light.turn_on
         target:
           entity_id: light.living_room_home_theater_lights
+    - conditions:
+      - condition: trigger
+        id: kodi_stopped
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.living_room_adaptive_lighting_sleep_mode
   mode: restart
