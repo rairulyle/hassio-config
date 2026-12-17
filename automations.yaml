@@ -1791,8 +1791,9 @@
     seconds. Once it has been paused for 2 seconds, puts Living Room Adaptive
     Lighting in sleep mode and turns the home theater lights on dim. Sleep mode
     turns on only while the lights are off, because turning it on makes Adaptive
-    Lighting re-send turn_on to lit lights, which undid the off on play. Sleep mode
-    turns off once Kodi has been stopped or off for 10 seconds. The delays skip the quick pause/play flips at
+    Lighting re-send turn_on to lit lights, which undid the off on play. Once Kodi
+    has gone from playing or paused to stopped or off for 10 seconds, turns sleep
+    mode off and the home theater lights on at normal brightness. The delays skip the quick pause/play flips at
     the start of an episode, while seeking and between episodes.
   triggers:
   - trigger: state
@@ -1809,6 +1810,9 @@
     id: kodi_paused
   - trigger: state
     entity_id: media_player.living_room_libreelec
+    from:
+    - playing
+    - paused
     to:
     - idle
     - 'off'
@@ -1842,4 +1846,7 @@
       - action: switch.turn_off
         target:
           entity_id: switch.living_room_adaptive_lighting_sleep_mode
+      - action: light.turn_on
+        target:
+          entity_id: light.living_room_home_theater_lights
   mode: restart
