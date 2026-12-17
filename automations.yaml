@@ -1795,7 +1795,8 @@
 - id: lights_living_room_kodi_playback
   alias: 'Lights: Run movie mode in the living room while Kodi plays'
   description: Movie mode for the living room, driven by Kodi. Playing for 2
-    seconds turns off all living room lights and puts the ceiling fan, if it's
+    seconds turns off all living room lights, including the ceiling fan light
+    (which nothing turns back on), and puts the ceiling fan, if it's
     on, in its quiet sleep preset. Paused for 2 seconds puts Living Room Adaptive
     Lighting in sleep mode and turns the home theater lights on dim. Stopped or
     off for 5 seconds after playing or paused turns sleep mode off, the home
@@ -1837,7 +1838,9 @@
       sequence:
       - action: light.turn_off
         target:
-          entity_id: light.living_room_all_lights
+          entity_id:
+          - light.living_room_all_lights
+          - light.living_room_ceiling_fan_main_light
       - choose:
         - conditions:
           - condition: state
