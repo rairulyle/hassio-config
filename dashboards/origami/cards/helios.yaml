@@ -1,7 +1,7 @@
 # Our fork, github.com/rairulyle/Helios (HACS custom repository). The house model stays out of git: this
 # repo is public and /local/ needs no login, so www/helios/house.json only lives on the server.
 type: custom:helios-card
-home-model: /local/helios/house.json?v=2
+home-model: /local/helios/house.json?v=3
 # 2 m straight back from the street, which leaves about 1.5 m for the sidewalk.
 home-model-offset-east: -0.41
 home-model-offset-north: 1.96
