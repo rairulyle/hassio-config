@@ -5,6 +5,17 @@ home-model: /local/helios/house.json
 scene-zoom: 6
 camera-bearing-deg: 40
 camera-pitch-deg: 60
+# Hiding the timeline also pins the card to today.
+show-timeline: false
+show-sun-times: false
+show-humidity: false
+show-cost: false
+show-horizon-line: false
+chip-irradiance-visible: false
+moon-display: hidden
+battery-chip-mode: soc
+# Same outdoor reading as the climate pop-ups.
+temperature-entity: sensor.openweathermap_temperature
 grid_options:
   columns: full
-  rows: 8
+  rows: 7
