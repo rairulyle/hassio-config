@@ -2,6 +2,9 @@
 # repo is public and /local/ needs no login, so www/helios/house.json only lives on the server.
 type: custom:helios-card
 home-model: /local/helios/house.json?v=2
+# 2 m straight back from the street, which leaves about 1.5 m for the sidewalk.
+home-model-offset-east: -0.41
+home-model-offset-north: 1.96
 scene-zoom: fit
 camera-bearing-deg: 40
 camera-pitch-deg: 60
