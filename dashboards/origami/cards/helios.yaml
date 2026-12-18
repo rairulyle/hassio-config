@@ -1,0 +1,10 @@
+# Our fork, github.com/rairulyle/Helios (HACS custom repository). The house model stays out of git: this
+# repo is public and /local/ needs no login, so www/helios/house.json only lives on the server.
+type: custom:helios-card
+home-model: /local/helios/house.json
+scene-zoom: 6
+camera-bearing-deg: 40
+camera-pitch-deg: 60
+grid_options:
+  columns: full
+  rows: 8

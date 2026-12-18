@@ -40,6 +40,9 @@ bubble_card/config.yaml
 # Binary assets not tracked here
 www/dashboard/images/
 
+# House model for the Helios card (public repo, keep it on this machine only)
+www/helios/
+
 # Local AI tooling and its state
 .claude/
 .impeccable/
