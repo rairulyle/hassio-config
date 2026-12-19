@@ -20,4 +20,4 @@ battery-chip-mode: soc
 temperature-entity: sensor.openweathermap_temperature
 grid_options:
   columns: full
-  rows: 7
+  rows: 5
