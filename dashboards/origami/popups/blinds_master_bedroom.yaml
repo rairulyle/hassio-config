@@ -27,7 +27,7 @@ cards:
         button_type: state
         entity: cover.master_bedroom_blinds
         name: >-
-          {%- set blinds = ['cover.master_bedroom_main_blinds_curtain', 'cover.master_bedroom_bedside_blinds_curtain'] -%} {%- set n = blinds | reject('is_state', 'closed') | list | count -%} {{ 'Blinds Closed' if n == 0 else ('Blinds Open' if blinds | count == 1 else n ~ ' of ' ~ blinds | count ~ ' Open') }}
+          {%- set blinds = ['cover.master_bedroom_main_blinds', 'cover.master_bedroom_bedside_blinds'] -%} {%- set n = blinds | reject('is_state', 'closed') | list | count -%} {{ 'Blinds Closed' if n == 0 else ('Blinds Open' if blinds | count == 1 else n ~ ' of ' ~ blinds | count ~ ' Open') }}
         show_icon: false
         scrolling_effect: false
         state_content: >-
@@ -80,7 +80,7 @@ cards:
       - type: custom:bubble-card
         card_type: button
         button_type: state
-        entity: cover.master_bedroom_main_blinds_curtain
+        entity: cover.master_bedroom_main_blinds
         name: Main
         icon: mdi:blinds-horizontal
         scrolling_effect: false
@@ -101,12 +101,12 @@ cards:
             - icon: mdi:arrow-up
               show_background: true
               origami_base:
-                'on': ${states("cover.master_bedroom_main_blinds_curtain") === "opening"}
+                'on': ${states("cover.master_bedroom_main_blinds") === "opening"}
               tap_action:
                 action: perform-action
                 perform_action: cover.open_cover
                 target:
-                  entity_id: cover.master_bedroom_main_blinds_curtain
+                  entity_id: cover.master_bedroom_main_blinds
             - icon: mdi:weather-sunny
               show_background: true
               origami_base:
@@ -115,16 +115,16 @@ cards:
                 action: perform-action
                 perform_action: script.blinds_sheer
                 data:
-                  blinds: cover.master_bedroom_main_blinds_curtain
+                  blinds: cover.master_bedroom_main_blinds
             - icon: mdi:arrow-down
               show_background: true
               origami_base:
-                'on': ${states("cover.master_bedroom_main_blinds_curtain") === "closing"}
+                'on': ${states("cover.master_bedroom_main_blinds") === "closing"}
               tap_action:
                 action: perform-action
                 perform_action: cover.close_cover
                 target:
-                  entity_id: cover.master_bedroom_main_blinds_curtain
+                  entity_id: cover.master_bedroom_main_blinds
           bottom:
             - name: Position
               group:
@@ -133,7 +133,7 @@ cards:
       - type: custom:bubble-card
         card_type: button
         button_type: state
-        entity: cover.master_bedroom_bedside_blinds_curtain
+        entity: cover.master_bedroom_bedside_blinds
         name: Bedside
         icon: mdi:blinds-horizontal
         scrolling_effect: false
@@ -154,12 +154,12 @@ cards:
             - icon: mdi:arrow-up
               show_background: true
               origami_base:
-                'on': ${states("cover.master_bedroom_bedside_blinds_curtain") === "opening"}
+                'on': ${states("cover.master_bedroom_bedside_blinds") === "opening"}
               tap_action:
                 action: perform-action
                 perform_action: cover.open_cover
                 target:
-                  entity_id: cover.master_bedroom_bedside_blinds_curtain
+                  entity_id: cover.master_bedroom_bedside_blinds
             - icon: mdi:weather-sunny
               show_background: true
               origami_base:
@@ -168,16 +168,16 @@ cards:
                 action: perform-action
                 perform_action: script.blinds_sheer
                 data:
-                  blinds: cover.master_bedroom_bedside_blinds_curtain
+                  blinds: cover.master_bedroom_bedside_blinds
             - icon: mdi:arrow-down
               show_background: true
               origami_base:
-                'on': ${states("cover.master_bedroom_bedside_blinds_curtain") === "closing"}
+                'on': ${states("cover.master_bedroom_bedside_blinds") === "closing"}
               tap_action:
                 action: perform-action
                 perform_action: cover.close_cover
                 target:
-                  entity_id: cover.master_bedroom_bedside_blinds_curtain
+                  entity_id: cover.master_bedroom_bedside_blinds
           bottom:
             - name: Position
               group:

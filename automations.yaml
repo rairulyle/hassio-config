@@ -371,10 +371,11 @@
         value_template: '{{ not frigate_down }}'
       sequence:
       - variables:
-          snapshot: "{% set off = as_timestamp(trigger.to_state.last_changed) %}\n{{
-            (state_attr('sensor.person_snapshots', 'snapshots') or {}).get(trigger.from_state.attributes.camera_name | default(''),
-            []) | selectattr('at', 'gt', off - 600) | selectattr('at', 'lt', off)
-            | list | last | default({}) }}"
+          snapshot: '{% set off = as_timestamp(trigger.to_state.last_changed) %}
+
+            {{ (state_attr(''sensor.person_snapshots'', ''snapshots'') or {}).get(trigger.from_state.attributes.camera_name
+            | default(''''), []) | selectattr(''at'', ''gt'', off - 600) | selectattr(''at'',
+            ''lt'', off) | list | last | default({}) }}'
       - action: notify.phones
         continue_on_error: true
         data:
@@ -1096,11 +1097,11 @@
   - action: cover.close_cover
     target:
       entity_id:
-      - cover.bedroom_blinds_curtain
-      - cover.master_bedroom_main_blinds_curtain
-      - cover.master_bedroom_bedside_blinds_curtain
-      - cover.hobby_room_main_blinds_curtain
-      - cover.hobby_room_nook_blinds_curtain
+      - cover.bedroom_blinds
+      - cover.master_bedroom_main_blinds
+      - cover.master_bedroom_bedside_blinds
+      - cover.hobby_room_main_blinds
+      - cover.hobby_room_nook_blinds
   mode: single
 - id: blinds_sheer_at_sunrise
   alias: 'Blinds: Set the hobby room and master bedroom blinds to sheer at sunrise'
@@ -1115,7 +1116,7 @@
     data:
       blinds:
       - cover.master_bedroom_blinds
-      - cover.hobby_room_nook_blinds_curtain
+      - cover.hobby_room_nook_blinds
   mode: single
 - id: climate_dry_when_humid
   alias: 'Climate: Dry a humid room, then go back to cooling'
@@ -1712,10 +1713,10 @@
 - id: lights_camera_white_lights_marantz
   alias: 'Lights: Turn off the kitchen and living room camera lights while Kodi is
     playing'
-  description: Turns off the white lights on the kitchen and living room cameras
-    once Kodi has been playing for 2 seconds, and back on once Kodi has gone from
-    playing or paused to stopped or off for 5 seconds. Follows Kodi rather than
-    the Marantz, so music and YouTube on the Marantz don't trigger it.
+  description: Turns off the white lights on the kitchen and living room cameras once
+    Kodi has been playing for 2 seconds, and back on once Kodi has gone from playing
+    or paused to stopped or off for 5 seconds. Follows Kodi rather than the Marantz,
+    so music and YouTube on the Marantz don't trigger it.
   triggers:
   - trigger: state
     entity_id: media_player.living_room_libreelec
@@ -1793,17 +1794,16 @@
   mode: restart
 - id: lights_living_room_kodi_playback
   alias: 'Lights: Run movie mode in the living room while Kodi plays'
-  description: Movie mode for the living room, driven by Kodi. Playing for 2
-    seconds turns off all living room lights, including the ceiling fan light
-    (which nothing turns back on), and puts the ceiling fan, if it's
-    on, in its quiet sleep preset. Paused for 2 seconds puts Living Room Adaptive
-    Lighting in sleep mode and turns the home theater lights on dim. Stopped or
-    off for 5 seconds after playing or paused turns sleep mode off, the home
-    theater lights on at normal brightness and the fan back to breeze if it's
-    still on sleep. Sleep mode turns on only while the lights are off, because
-    turning it on makes Adaptive Lighting re-send turn_on to lit lights, which
-    undid the off on play. The delays skip the quick pause/play flips at the start
-    of an episode, while seeking and between episodes.
+  description: Movie mode for the living room, driven by Kodi. Playing for 2 seconds
+    turns off all living room lights, including the ceiling fan light (which nothing
+    turns back on), and puts the ceiling fan, if it's on, in its quiet sleep preset.
+    Paused for 2 seconds puts Living Room Adaptive Lighting in sleep mode and turns
+    the home theater lights on dim. Stopped or off for 5 seconds after playing or
+    paused turns sleep mode off, the home theater lights on at normal brightness and
+    the fan back to breeze if it's still on sleep. Sleep mode turns on only while
+    the lights are off, because turning it on makes Adaptive Lighting re-send turn_on
+    to lit lights, which undid the off on play. The delays skip the quick pause/play
+    flips at the start of an episode, while seeking and between episodes.
   triggers:
   - trigger: state
     entity_id: media_player.living_room_libreelec
@@ -1885,8 +1885,8 @@
               preset_mode: breeze
   mode: restart
 - id: security_lock_bedroom_and_hobby_room
-  alias: 'Security: Turn on auto-lock for the master bedroom and hobby room doors overnight
-    and when we leave'
+  alias: 'Security: Turn on auto-lock for the master bedroom and hobby room doors
+    overnight and when we leave'
   description: Turns on the locks' Automatic lock setting for the master bedroom and
     hobby room doors at 12 AM, and when both Person 1 and Person 2 have been away for 5 minutes.
     Turns it off at sunrise, with the blinds.
@@ -1936,6 +1936,13 @@
           entity_id:
           - switch.master_bedroom_door_automatic_lock
           - switch.hobby_room_door_automatic_lock
+      - action: lock.lock
+        metadata: {}
+        target:
+          entity_id:
+          - lock.hobby_room_door
+          - lock.master_bedroom_door
+        data: {}
   mode: single
 - id: dashboard_person1_floor_first
   alias: 'Dashboard: List my floor first on the home rooms'

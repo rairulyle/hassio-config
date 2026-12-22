@@ -88,11 +88,11 @@ blinds_sheer:
           multiple: true
   variables:
     sheer:
-      cover.bedroom_blinds_curtain: 2
-      cover.master_bedroom_main_blinds_curtain: 2
-      cover.master_bedroom_bedside_blinds_curtain: 2
-      cover.hobby_room_main_blinds_curtain: 2
-      cover.hobby_room_nook_blinds_curtain: 2
+      cover.bedroom_blinds: 2
+      cover.master_bedroom_main_blinds: 2
+      cover.master_bedroom_bedside_blinds: 2
+      cover.hobby_room_main_blinds: 2
+      cover.hobby_room_nook_blinds: 2
     targets: "{{ expand(blinds) | map(attribute='entity_id') | select('in', sheer) | list }}"
   sequence:
   - repeat:

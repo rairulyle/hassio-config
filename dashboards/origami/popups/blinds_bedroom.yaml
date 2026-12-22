@@ -25,13 +25,13 @@ cards:
       - type: custom:bubble-card
         card_type: button
         button_type: state
-        entity: cover.bedroom_blinds_curtain
+        entity: cover.bedroom_blinds
         name: >-
-          {%- set blinds = ['cover.bedroom_blinds_curtain'] -%} {%- set n = blinds | reject('is_state', 'closed') | list | count -%} {{ 'Blinds Closed' if n == 0 else ('Blinds Open' if blinds | count == 1 else n ~ ' of ' ~ blinds | count ~ ' Open') }}
+          {%- set blinds = ['cover.bedroom_blinds'] -%} {%- set n = blinds | reject('is_state', 'closed') | list | count -%} {{ 'Blinds Closed' if n == 0 else ('Blinds Open' if blinds | count == 1 else n ~ ' of ' ~ blinds | count ~ ' Open') }}
         show_icon: false
         scrolling_effect: false
         state_content: >-
-          {%- set t = states.cover.bedroom_blinds_curtain.last_changed | as_local -%} {{ 'Since ' ~ t.strftime('%H:%M' if t.date() == now().date() else '%b %-d') }}
+          {%- set t = states.cover.bedroom_blinds.last_changed | as_local -%} {{ 'Since ' ~ t.strftime('%H:%M' if t.date() == now().date() else '%b %-d') }}
         modules:
           - origami_base
         origami_base:
@@ -49,12 +49,12 @@ cards:
                 - icon: mdi:arrow-up
                   show_background: true
                   origami_base:
-                    'on': ${states("cover.bedroom_blinds_curtain") === "opening"}
+                    'on': ${states("cover.bedroom_blinds") === "opening"}
                   tap_action:
                     action: perform-action
                     perform_action: cover.open_cover
                     target:
-                      entity_id: cover.bedroom_blinds_curtain
+                      entity_id: cover.bedroom_blinds
                 - icon: mdi:weather-sunny
                   show_background: true
                   origami_base:
@@ -63,16 +63,16 @@ cards:
                     action: perform-action
                     perform_action: script.blinds_sheer
                     data:
-                      blinds: cover.bedroom_blinds_curtain
+                      blinds: cover.bedroom_blinds
                 - icon: mdi:arrow-down
                   show_background: true
                   origami_base:
-                    'on': ${states("cover.bedroom_blinds_curtain") === "closing"}
+                    'on': ${states("cover.bedroom_blinds") === "closing"}
                   tap_action:
                     action: perform-action
                     perform_action: cover.close_cover
                     target:
-                      entity_id: cover.bedroom_blinds_curtain
+                      entity_id: cover.bedroom_blinds
             - name: Position
               group:
                 - sub_button_type: slider

@@ -242,7 +242,7 @@ sections:
               - type: custom:bubble-card
                 card_type: button
                 button_type: state
-                entity: cover.bedroom_blinds_curtain
+                entity: cover.bedroom_blinds
                 name: Blinds
                 icon: mdi:blinds-horizontal
                 modules:
@@ -262,16 +262,16 @@ sections:
                         action: perform-action
                         perform_action: cover.open_cover
                         target:
-                          entity_id: cover.bedroom_blinds_curtain
+                          entity_id: cover.bedroom_blinds
                       origami_base:
-                        'on': ${states("cover.bedroom_blinds_curtain") === "opening"}
+                        'on': ${states("cover.bedroom_blinds") === "opening"}
                     - icon: mdi:weather-sunny
                       show_background: true
                       tap_action:
                         action: perform-action
                         perform_action: script.blinds_sheer
                         data:
-                          blinds: cover.bedroom_blinds_curtain
+                          blinds: cover.bedroom_blinds
                       origami_base:
                         'on': false
                     - icon: mdi:arrow-down
@@ -280,9 +280,9 @@ sections:
                         action: perform-action
                         perform_action: cover.close_cover
                         target:
-                          entity_id: cover.bedroom_blinds_curtain
+                          entity_id: cover.bedroom_blinds
                       origami_base:
-                        'on': ${states("cover.bedroom_blinds_curtain") === "closing"}
+                        'on': ${states("cover.bedroom_blinds") === "closing"}
                 state_content:
                   - state
                   - current_position
