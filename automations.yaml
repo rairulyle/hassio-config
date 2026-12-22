@@ -1937,3 +1937,43 @@
           - switch.master_bedroom_door_automatic_lock
           - switch.hobby_room_door_automatic_lock
   mode: single
+- id: dashboard_person1_floor_first
+  alias: 'Dashboard: List my floor first on the home rooms'
+  description: Sets input_select.person1_floor to the floor Bermuda puts Person 1's phone
+    on (sensor.person1_ble_phone_floor) after 30 seconds there, so the home view lists that
+    floor's rooms first. It keeps the last floor while the phone has none.
+  triggers:
+  - trigger: state
+    entity_id: sensor.person1_ble_phone_floor
+    to: Second Floor
+    for:
+      seconds: 30
+    id: second_floor
+  - trigger: state
+    entity_id: sensor.person1_ble_phone_floor
+    to: First Floor
+    for:
+      seconds: 30
+    id: ground_floor
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: second_floor
+      sequence:
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.person1_floor
+        data:
+          option: Second Floor
+    - conditions:
+      - condition: trigger
+        id: ground_floor
+      sequence:
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.person1_floor
+        data:
+          option: Ground Floor
+  mode: restart

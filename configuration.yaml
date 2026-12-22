@@ -30,6 +30,17 @@ script: !include scripts.yaml
 scene: !include scenes.yaml
 climate: !include climate.yaml
 cover: !include cover.yaml
+
+# The floor Person 1 is on, from Bermuda (sensor.person1_ble_phone_floor). Set by "Dashboard: List my floor first on
+# the home rooms" and kept while the phone has no floor, so the home view lists that floor first.
+input_select:
+  person1_floor:
+    name: Person 1 - Floor
+    icon: mdi:home-floor-2
+    options:
+      - Second Floor
+      - Ground Floor
+
 shell_command:
   update_origami_modules: "sh /config/shell/update_origami_modules.sh {{ state_attr('update.origami', 'installed_version') }}"
 

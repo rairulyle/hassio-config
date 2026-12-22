@@ -15,7 +15,30 @@ sections:
       - !include /config/dashboards/origami/cards/people_tiles.yaml
       - !include /config/dashboards/origami/cards/upnext_header.yaml
       - !include /config/dashboards/origami/cards/upnext_list.yaml
-  - !include /config/dashboards/origami/cards/rooms_section.yaml
+  # Rooms: the floor in input_select.person1_floor comes first. Second Floor is in twice, shown before
+  # or after Ground Floor. Sections stand 12 px apart, the same as cards, so the split doesn't show.
+  - type: grid
+    column_span: 1
+    cards:
+      - !include /config/dashboards/origami/cards/rooms_header.yaml
+      - !include /config/dashboards/origami/cards/climate_table.yaml
+  - type: grid
+    column_span: 1
+    visibility:
+      - condition: state
+        entity: input_select.person1_floor
+        state_not: Ground Floor
+    cards: !include /config/dashboards/origami/cards/rooms_second_floor.yaml
+  - type: grid
+    column_span: 1
+    cards: !include /config/dashboards/origami/cards/rooms_ground_floor.yaml
+  - type: grid
+    column_span: 1
+    visibility:
+      - condition: state
+        entity: input_select.person1_floor
+        state: Ground Floor
+    cards: !include /config/dashboards/origami/cards/rooms_second_floor.yaml
   - type: grid
     column_span: 1
     cards:

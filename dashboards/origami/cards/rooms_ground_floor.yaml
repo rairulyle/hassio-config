@@ -1,0 +1,237 @@
+- type: custom:bubble-card
+  card_type: separator
+  name: Ground Floor
+  origami_header:
+    weight: medium
+  sub_button:
+    main:
+      - name: Temperature
+        icon: mdi:thermometer
+        origami_header:
+          name: >-
+            ${(t => t.length ? num(t.reduce((a, b) => a + b, 0) / t.length, 0) + '°' : '–')(
+            ['sensor.zhimi_vb4_00ae_temperature']
+            .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+        tap_action:
+          action: navigate
+          navigation_path: '#popup_climate_ground_floor'
+      - name: Humidity
+        icon: mdi:water-percent
+        origami_header:
+          name: >-
+            ${(t => t.length ? num(t.reduce((a, b) => a + b, 0) / t.length, 0, '%') : '–')(
+            ['sensor.zhimi_vb4_00ae_relative_humidity']
+            .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
+        tap_action:
+          action: navigate
+          navigation_path: '#popup_climate_ground_floor'
+  modules:
+    - origami_base
+    - origami_header
+  grid_options:
+    columns: full
+    rows: auto
+  styles: |-
+    ha-card .bubble-container > .bubble-name {
+      font-size: var(--ha-font-size-m) !important;
+      font-weight: var(--ha-font-weight-medium) !important;
+      color: var(--secondary-text-color) !important;
+    }
+- type: custom:bubble-card
+  card_type: button
+  button_type: name
+  entity: light.living_room_all_lights
+  name: Living Room
+  icon: mdi:sofa
+  modules:
+    - origami_base
+  origami_base:
+    tile: true
+    vertical: true
+  scrolling_effect: false
+  styles: |-
+    ha-card .bubble-name-container {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+    }
+    .bubble-name {
+      display: -webkit-box !important;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal !important;
+      overflow: hidden !important;
+      text-overflow: clip !important;
+      line-height: 1.2 !important;
+    }
+  grid_options:
+    columns: 6
+    rows: auto
+  button_action:
+    tap_action:
+      action: navigate
+      navigation_path: /lovelace/rooms-living-room
+    hold_action:
+      action: more-info
+  sub_button:
+    main:
+      - icon: mdi:chevron-right
+        origami_base:
+          icon: >-
+            ${!['off', 'standby', 'unavailable', 'unknown'].includes(states('media_player.homatics_box_r_4k_plus')) ? 'mdi:television'
+            : !['off', 'unavailable', 'unknown'].includes(states('media_player.living_room_marantz_cinema_50_series_2')) ? 'mdi:audio-video'
+            : states('media_player.google_home_mini') === 'playing' ? 'mdi:music-note' : 'mdi:chevron-right'}
+    bottom:
+      - entity: sensor.zhimi_vb4_00ae_temperature
+        icon: mdi:circle
+        origami_base:
+          color: >-
+            ${(t => [[12, '#728FA8B3'], [15, '#7C97A9B3'], [17, '#8BA2A8B3'], [18.5, '#9AAEA3B3'], [22, '#88A37EB3'], [24, '#99A677B3'], [25, '#AEA76FB3'], [26, '#BB9F68B3'], [27, '#C0935FB3'], [28, '#BF8A5FB3'], [29, '#BB7E5DB3'], [30.5, '#B3735CB3'], [32, '#AA6A5AB3'], [Infinity, '#9C6056B3']].find(([top]) => t <= top)?.[1] ?? 'transparent')(parseFloat(state))}
+      - entity: fan.living_room_ceiling_fan_main_fan
+        icon: mdi:ceiling-fan
+        origami_base:
+          hidden: ${state !== 'on'}
+      - entity: sensor.zhimi_vb4_00ae_temperature
+        show_icon: false
+        origami_base:
+          name: ${num(state, 0)}° |
+      - entity: sensor.zhimi_vb4_00ae_relative_humidity
+        show_icon: false
+        origami_base:
+          name: ${num(state, 0, '%')}
+- type: custom:bubble-card
+  card_type: button
+  button_type: name
+  entity: light.dining_all_lights
+  name: Dining
+  icon: mdi:silverware-fork-knife
+  modules:
+    - origami_base
+  origami_base:
+    tile: true
+    vertical: true
+  scrolling_effect: false
+  styles: |-
+    ha-card .bubble-name-container {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+    }
+    .bubble-name {
+      display: -webkit-box !important;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal !important;
+      overflow: hidden !important;
+      text-overflow: clip !important;
+      line-height: 1.2 !important;
+    }
+  grid_options:
+    columns: 6
+    rows: auto
+  button_action:
+    tap_action:
+      action: navigate
+      navigation_path: /lovelace/rooms-dining
+    hold_action:
+      action: more-info
+  sub_button:
+    main:
+      - icon: mdi:chevron-right
+    bottom:
+      - entity: light.dining_all_lights
+        show_icon: false
+        origami_base:
+          name: "${(n => n ? n + \" On\" : \"Off\")(['light.dining_front_left_light', 'light.dining_front_right_light', 'light.dining_middle_light', 'light.dining_back_left_light', 'light.dining_back_right_light'].filter((id) => states(id) === \"on\").length)}"
+- type: custom:bubble-card
+  card_type: button
+  button_type: name
+  entity: light.kitchen_main_lights
+  name: Kitchen
+  icon: mdi:stove
+  modules:
+    - origami_base
+  origami_base:
+    tile: true
+    vertical: true
+  scrolling_effect: false
+  styles: |-
+    ha-card .bubble-name-container {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+    }
+    .bubble-name {
+      display: -webkit-box !important;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal !important;
+      overflow: hidden !important;
+      text-overflow: clip !important;
+      line-height: 1.2 !important;
+    }
+  grid_options:
+    columns: 6
+    rows: auto
+  button_action:
+    tap_action:
+      action: navigate
+      navigation_path: /lovelace/rooms-kitchen
+    hold_action:
+      action: more-info
+  sub_button:
+    main:
+      - icon: mdi:chevron-right
+    bottom:
+      - entity: light.kitchen_main_lights
+        show_icon: false
+        origami_base:
+          name: "${(n => n ? n + \" On\" : \"Off\")(['light.kitchen_main_left_light', 'light.kitchen_main_middle_light', 'light.kitchen_main_right_light'].filter((id) => states(id) === \"on\").length)}"
+- type: custom:bubble-card
+  card_type: button
+  button_type: name
+  entity: lock.carport_gate
+  name: Carport
+  icon: mdi:car-outline
+  modules:
+    - origami_base
+  origami_base:
+    tile: true
+    vertical: true
+  scrolling_effect: false
+  styles: |-
+    ha-card .bubble-name-container {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+    }
+    .bubble-name {
+      display: -webkit-box !important;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal !important;
+      overflow: hidden !important;
+      text-overflow: clip !important;
+      line-height: 1.2 !important;
+    }
+  grid_options:
+    columns: 6
+    rows: auto
+  button_action:
+    tap_action:
+      action: navigate
+      navigation_path: /lovelace/rooms-carport
+    hold_action:
+      action: more-info
+  sub_button:
+    main:
+      - icon: mdi:chevron-right
+    bottom:
+      - entity: lock.carport_gate
+        show_icon: false
+        origami_base:
+          name: "${state === 'unavailable' ? 'Offline' : word()}"
