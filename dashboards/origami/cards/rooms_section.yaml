@@ -428,6 +428,96 @@ cards:
   - type: custom:bubble-card
     card_type: button
     button_type: name
+    entity: light.dining_all_lights
+    name: Dining
+    icon: mdi:silverware-fork-knife
+    modules:
+      - origami_base
+    origami_base:
+      tile: true
+      vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
+    grid_options:
+      columns: 6
+      rows: auto
+    button_action:
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/rooms-dining
+      hold_action:
+        action: more-info
+    sub_button:
+      main:
+        - icon: mdi:chevron-right
+      bottom:
+        - entity: light.dining_all_lights
+          show_icon: false
+          origami_base:
+            name: "${(n => n ? n + \" On\" : \"Off\")(['light.dining_front_left_light', 'light.dining_front_right_light', 'light.dining_middle_light', 'light.dining_back_left_light', 'light.dining_back_right_light'].filter((id) => states(id) === \"on\").length)}"
+  - type: custom:bubble-card
+    card_type: button
+    button_type: name
+    entity: light.kitchen_main_lights
+    name: Kitchen
+    icon: mdi:stove
+    modules:
+      - origami_base
+    origami_base:
+      tile: true
+      vertical: true
+    scrolling_effect: false
+    styles: |-
+      ha-card .bubble-name-container {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        min-height: calc(2 * 1.2 * var(--ha-font-size-m));
+      }
+      .bubble-name {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal !important;
+        overflow: hidden !important;
+        text-overflow: clip !important;
+        line-height: 1.2 !important;
+      }
+    grid_options:
+      columns: 6
+      rows: auto
+    button_action:
+      tap_action:
+        action: navigate
+        navigation_path: /lovelace/rooms-kitchen
+      hold_action:
+        action: more-info
+    sub_button:
+      main:
+        - icon: mdi:chevron-right
+      bottom:
+        - entity: light.kitchen_main_lights
+          show_icon: false
+          origami_base:
+            name: "${(n => n ? n + \" On\" : \"Off\")(['light.kitchen_main_left_light', 'light.kitchen_main_middle_light', 'light.kitchen_main_right_light'].filter((id) => states(id) === \"on\").length)}"
+  - type: custom:bubble-card
+    card_type: button
+    button_type: name
     entity: lock.carport_gate
     name: Carport
     icon: mdi:car-outline

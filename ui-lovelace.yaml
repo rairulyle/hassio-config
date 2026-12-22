@@ -7,6 +7,8 @@ button_card_templates: !include /config/dashboards/origami/templates/doorbell_ca
 views:
   - !include /config/dashboards/origami/views/home.yaml
   - !include /config/dashboards/origami/views/rooms-living-room.yaml
+  - !include /config/dashboards/origami/views/rooms-dining.yaml
+  - !include /config/dashboards/origami/views/rooms-kitchen.yaml
   - !include /config/dashboards/origami/views/rooms-master-bedroom.yaml
   - !include /config/dashboards/origami/views/rooms-master-bathroom.yaml
   - !include /config/dashboards/origami/views/rooms-bedroom.yaml
