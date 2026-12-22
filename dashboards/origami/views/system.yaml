@@ -206,7 +206,7 @@ sections:
                 - entity: sensor.system_monitor_processor_temperature
                   name: Processor
                   icon: mdi:cpu-64-bit
-                - entity: sensor.meralco_electricity_rates_rate
+                - entity: sensor.meralco_rate_800_kwh
                   name: Electricity Rate
                   icon: mdi:flash-outline
                 - name: Low Batteries
