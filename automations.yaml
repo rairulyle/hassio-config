@@ -156,6 +156,7 @@
     - climate.master_bedroom_aircon
     - climate.bedroom_aircon
     - climate.hobby_room_aircon
+    - climate.living_room_aircon
     not_from:
     - unavailable
     - unknown
