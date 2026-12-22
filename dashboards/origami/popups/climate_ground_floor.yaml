@@ -22,10 +22,10 @@ cards:
       - type: custom:bubble-card
         card_type: button
         button_type: name
-        entity: sensor.zhimi_vb4_00ae_temperature
+        entity: sensor.living_room_climate_sensor_temperature
         icon: mdi:home-thermometer-outline
         name: >-
-          {%- set rooms = [['Living Room', 'sensor.zhimi_vb4_00ae_temperature', 'sensor.zhimi_vb4_00ae_relative_humidity']] -%}
+          {%- set rooms = [['Living Room', 'sensor.living_room_climate_sensor_temperature', 'sensor.living_room_climate_sensor_humidity']] -%}
           {%- set ns = namespace(wet='', h=-1, dry='', d=101, cool='', c=999, warm='', w=-999) -%}
           {%- for name, t, h in rooms -%}
             {%- set hv = states(h) | float(-1) | round(0) -%}
@@ -57,10 +57,51 @@ cards:
               show_icon: false
               show_background: false
               origami_base:
-                name: ${num(states('sensor.zhimi_vb4_00ae_temperature'), 0) + '°'}
-                label: ${num(states('sensor.zhimi_vb4_00ae_relative_humidity'), 0, '%')}
+                name: ${num(states('sensor.living_room_climate_sensor_temperature'), 0) + '°'}
+                label: ${num(states('sensor.living_room_climate_sensor_humidity'), 0, '%')}
               tap_action:
                 action: none
+          bottom:
+            - name: Aircon
+              group:
+                - name: Aircon On
+                  show_name: true
+                  show_icon: false
+                  origami_base:
+                    hidden: ${['climate.living_room_aircon'].every((id) => ['off', 'unavailable', 'unknown'].includes(states(id)))}
+                    'on': true
+                    name: "${'Aircon On' + (hass.states['climate.living_room_aircon']?.attributes?.hvac_action === 'cooling' ? ' · Cooling' : '')}"
+                  tap_action:
+                    action: perform-action
+                    perform_action: climate.turn_off
+                    target:
+                      entity_id:
+                        - climate.living_room_aircon
+                    confirmation:
+                      text: Turn off the aircon?
+                - name: Aircon Off
+                  show_name: true
+                  show_icon: false
+                  origami_base:
+                    hidden: ${!['climate.living_room_aircon'].every((id) => ['off', 'unavailable', 'unknown'].includes(states(id)))}
+                  tap_action:
+                    action: perform-action
+                    perform_action: climate.turn_on
+                    target:
+                      entity_id:
+                        - climate.living_room_aircon
+                - icon: mdi:air-conditioner
+                  fill_width: false
+                  origami_base:
+                    icon: >-
+                      ${(ids => ids.some((id) => hass.states[id]?.attributes?.hvac_action === 'cooling') ? 'mdi:snowflake'
+                      : ids.every((id) => ['off', 'unavailable', 'unknown'].includes(states(id))) ? 'mdi:snowflake-off' : '')(
+                      ['climate.living_room_aircon'])}
+                    color: >-
+                      ${['climate.living_room_aircon'].some((id) =>
+                      hass.states[id]?.attributes?.hvac_action === 'cooling') ? 'var(--state-climate-cool-color, var(--blue-color))' : ''}
+                  tap_action:
+                    action: none
       - type: custom:bubble-card
         card_type: separator
         name: History
@@ -87,7 +128,7 @@ cards:
       - type: custom:bubble-card
         card_type: button
         button_type: name
-        entity: sensor.zhimi_vb4_00ae_temperature
+        entity: sensor.living_room_climate_sensor_temperature
         show_icon: false
         show_name: false
         modules:
@@ -103,18 +144,24 @@ cards:
           tabs:
             - name: Temperature
               entities:
-                - entity: sensor.zhimi_vb4_00ae_temperature
+                - entity: sensor.living_room_climate_sensor_temperature
                   name: Inside
                   color: temperature
                 - entity: sensor.openweathermap_temperature
                   name: Outside
+                - entity: climate.living_room_aircon
+                  name: Aircon
+                  attribute: hvac_action
+                  state: cooling
+                  type: bars
+                  color: color-mix(in srgb, var(--state-climate-cool-color, var(--blue-color)) 30%, transparent)
               band:
                 from: 24
                 to: 28
                 name: Good
             - name: Humidity
               entities:
-                - entity: sensor.zhimi_vb4_00ae_relative_humidity
+                - entity: sensor.living_room_climate_sensor_humidity
                   name: Inside
                 - entity: sensor.openweathermap_humidity
                   name: Outside
@@ -160,15 +207,15 @@ cards:
               icon_template: >-
                 ${(t => +state === Math.max(...t) && +state > Math.min(...t) ? 'mdi:arrow-up'
                 : +state === Math.min(...t) && +state < Math.max(...t) ? 'mdi:arrow-down' : '')(
-                ['sensor.zhimi_vb4_00ae_temperature']
+                ['sensor.living_room_climate_sensor_temperature']
                 .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
               color_template: >-
                 ${(t => +state === Math.min(...t) && +state < Math.max(...t) ? 'var(--secondary-text-color)' : '')(
-                ['sensor.zhimi_vb4_00ae_temperature']
+                ['sensor.living_room_climate_sensor_temperature']
                 .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
               'on': >-
                 ${(t => +state === Math.max(...t) && +state > Math.min(...t))(
-                ['sensor.zhimi_vb4_00ae_temperature']
+                ['sensor.living_room_climate_sensor_temperature']
                 .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
             - name: humidity
               align: start
@@ -177,15 +224,15 @@ cards:
               icon_template: >-
                 ${(t => +state === Math.max(...t) && +state > Math.min(...t) ? 'mdi:arrow-up'
                 : +state === Math.min(...t) && +state < Math.max(...t) ? 'mdi:arrow-down' : '')(
-                ['sensor.zhimi_vb4_00ae_relative_humidity']
+                ['sensor.living_room_climate_sensor_humidity']
                 .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
               color_template: >-
                 ${(t => +state === Math.min(...t) && +state < Math.max(...t) ? 'var(--secondary-text-color)' : '')(
-                ['sensor.zhimi_vb4_00ae_relative_humidity']
+                ['sensor.living_room_climate_sensor_humidity']
                 .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
               'on': >-
                 ${(t => +state === Math.max(...t) && +state > Math.min(...t))(
-                ['sensor.zhimi_vb4_00ae_relative_humidity']
+                ['sensor.living_room_climate_sensor_humidity']
                 .map((id) => parseFloat(states(id))).filter((v) => !isNaN(v)))}
             - name: dewpoint
               align: start
@@ -194,7 +241,11 @@ cards:
                 ${((t, h) => isFinite(t) && h > 0
                 ? (b => num(243.12 * b / (17.62 - b), 0) + '°')(Math.log(h / 100) + 17.62 * t / (243.12 + t))
                 : '')(parseFloat(state),
-                parseFloat(states(entity.replace('_temperature', entity.startsWith('sensor.zhimi_') ? '_relative_humidity' : '_humidity'))))}
+                parseFloat(states(entity.replace('_temperature', '_humidity'))))}
+            - name: thermostat
+              align: start
+              icon: mdi:air-conditioner
+              text_template: "${attr.temperature == null ? word(state) : num(attr.temperature) + '°'}"
             - name: purifier
               align: start
               icon: mdi:air-filter
@@ -207,21 +258,23 @@ cards:
           bottom:
             - name: Living Room
               group:
-                - entity: sensor.zhimi_vb4_00ae_temperature
+                - entity: sensor.living_room_climate_sensor_temperature
                   name: Living Room
                   show_name: true
                   css_class: room
                   tap_action:
                     action: navigate
                     navigation_path: /lovelace/rooms-living-room
-                - entity: sensor.zhimi_vb4_00ae_temperature
+                - entity: sensor.living_room_climate_sensor_temperature
                   css_class: temperature
-                - entity: sensor.zhimi_vb4_00ae_relative_humidity
+                - entity: sensor.living_room_climate_sensor_humidity
                   css_class: humidity
-                - entity: sensor.zhimi_vb4_00ae_temperature
+                - entity: sensor.living_room_climate_sensor_temperature
                   css_class: dewpoint
                   tap_action:
                     action: none
+                - entity: climate.living_room_aircon
+                  css_class: thermostat
                 - entity: fan.zhimi_vb4_00ae_air_purifier
                   css_class: purifier
                   tap_action:

@@ -260,7 +260,7 @@ cards:
                 ${((t, h) => isFinite(t) && h > 0
                 ? (b => num(243.12 * b / (17.62 - b), 0) + '°')(Math.log(h / 100) + 17.62 * t / (243.12 + t))
                 : '')(parseFloat(state),
-                parseFloat(states(entity.replace('_temperature', entity.startsWith('sensor.zhimi_') ? '_relative_humidity' : '_humidity'))))}
+                parseFloat(states(entity.replace('_temperature', '_humidity'))))}
             - name: thermostat
               align: start
               icon: mdi:air-conditioner
