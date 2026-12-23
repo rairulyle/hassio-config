@@ -66,5 +66,69 @@
     "abort": {
       "no_locks": "There are no locks to remove."
     }
+  },
+  "entity": {
+    "sensor": {
+      "state": {
+        "state": {
+          "locked": "Locked",
+          "unlocked": "Unlocked",
+          "open": "Open",
+          "jammed": "Jammed"
+        },
+        "state_attributes": {
+          "gate": {
+            "name": "Gate",
+            "state": {
+              "open": "Open",
+              "closed": "Closed"
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "unlock": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "fingerprint": "Fingerprint",
+              "password": "Password",
+              "temporary_password": "Temporary password",
+              "card": "Card",
+              "app": "App",
+              "face": "Face",
+              "key": "Key",
+              "inside": "Inside"
+            }
+          }
+        }
+      },
+      "alarm": {
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "wrong_finger": "Wrong fingerprint",
+              "wrong_password": "Wrong password",
+              "wrong_card": "Wrong card",
+              "wrong_face": "Wrong face",
+              "tongue_bad": "Bolt fault",
+              "too_hot": "Too hot",
+              "unclosed_time": "Left unlocked",
+              "tongue_not_out": "Bolt not out",
+              "pry": "Pry",
+              "key_in": "Key inserted",
+              "low_battery": "Low battery",
+              "power_off": "Power off",
+              "shock": "Shock",
+              "defense": "Armed",
+              "stay_alarm": "Loitering",
+              "doorbell": "Doorbell",
+              "wrong_unlock": "Wrong unlock"
+            }
+          }
+        }
+      }
+    }
   }
 }

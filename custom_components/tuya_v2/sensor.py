@@ -51,6 +51,7 @@ class GateStateSensor(TuyaCloudLockEntity, RestoreEntity, SensorEntity):
     """Read-only state of the gate: locked, unlocked, open or jammed (see the module docstring)."""
 
     _attr_name = None  # takes the device name: sensor.<device>
+    _attr_translation_key = "state"  # display names for the states are in translations/en.json
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = [LOCKED, UNLOCKED, OPEN, JAMMED]
 

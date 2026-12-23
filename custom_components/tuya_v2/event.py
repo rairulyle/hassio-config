@@ -28,6 +28,7 @@ class UnlockEvent(TuyaCloudLockEntity, EventEntity):
     """Fires once per unlock; event_type is the method, 'id' the key/user id on the lock."""
 
     _attr_name = "Unlock"
+    _attr_translation_key = "unlock"  # display names for the event types are in translations/en.json
     _attr_icon = "mdi:lock-open-check"
     _attr_event_types = list(dict.fromkeys(DP_UNLOCK_CODES.values()))  # two DPs map to "app"
 
@@ -44,6 +45,7 @@ class UnlockEvent(TuyaCloudLockEntity, EventEntity):
 
 class AlarmEvent(TuyaCloudLockEntity, EventEntity):
     _attr_name = "Alarm"
+    _attr_translation_key = "alarm"
     _attr_icon = "mdi:shield-alert"
     _attr_event_types = ALARM_TYPES
 
