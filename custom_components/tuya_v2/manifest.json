@@ -1,12 +1,13 @@
 {
   "domain": "tuya_v2",
   "name": "Tuya Cloud Lock",
-  "codeowners": [],
+  "codeowners": ["@rairulyle"],
+  "config_flow": true,
   "dependencies": [],
-  "documentation": "https://developer.tuya.com/en/docs/cloud/smart-locker-open-service/smart-door-lock",
+  "documentation": "https://github.com/rairulyle/Tuya-Cloud-Lock",
   "integration_type": "hub",
   "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/rairulyle/Tuya-Cloud-Lock/issues",
   "requirements": [],
-  "version": "0.1.0",
-  "config_flow": true
+  "version": "0.2.0"
 }

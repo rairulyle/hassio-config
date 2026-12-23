@@ -29,7 +29,7 @@ class UnlockEvent(TuyaCloudLockEntity, EventEntity):
 
     _attr_name = "Unlock"
     _attr_icon = "mdi:lock-open-check"
-    _attr_event_types = list(DP_UNLOCK_CODES.values())
+    _attr_event_types = list(dict.fromkeys(DP_UNLOCK_CODES.values()))  # two DPs map to "app"
 
     def __init__(self, device) -> None:
         super().__init__(device, "unlock")

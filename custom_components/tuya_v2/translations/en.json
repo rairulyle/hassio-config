@@ -1,7 +1,70 @@
 {
   "config": {
+    "step": {
+      "user": {
+        "title": "Tuya IoT platform project",
+        "description": "Enter the Access ID and Access Secret of your cloud project on the Tuya IoT platform. The project needs your app account linked and the Message Service enabled.",
+        "data": {
+          "client_id": "Access ID",
+          "client_secret": "Access Secret",
+          "region": "Data center"
+        }
+      },
+      "lock": {
+        "title": "Add a lock",
+        "data": {
+          "device_id": "Lock",
+          "name": "Name",
+          "auto_lock_seconds": "Seconds until it locks again",
+          "gate_sensor": "Open/closed sensor (optional)"
+        },
+        "data_description": {
+          "device_id": "Pick the lock from your project, or type its device id.",
+          "gate_sensor": "An entity whose state is \"open\" or \"closed\". While it reads open, the lock shows as open."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach the Tuya cloud with these credentials. Check the Access ID, Access Secret and data center."
+    },
     "abort": {
-      "already_configured": "Already configured; the YAML was re-imported."
+      "already_configured": "This Tuya project is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "menu_options": {
+          "add_lock": "Add a lock",
+          "remove_lock": "Remove a lock"
+        }
+      },
+      "add_lock": {
+        "title": "Add a lock",
+        "data": {
+          "device_id": "Lock",
+          "name": "Name",
+          "auto_lock_seconds": "Seconds until it locks again",
+          "gate_sensor": "Open/closed sensor (optional)"
+        },
+        "data_description": {
+          "device_id": "Pick the lock from your project, or type its device id.",
+          "gate_sensor": "An entity whose state is \"open\" or \"closed\". While it reads open, the lock shows as open."
+        }
+      },
+      "remove_lock": {
+        "title": "Remove a lock",
+        "data": {
+          "device_id": "Lock"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not list the project's devices. You can still type the lock's device id.",
+      "already_added": "This lock is already set up."
+    },
+    "abort": {
+      "no_locks": "There are no locks to remove."
     }
   }
 }

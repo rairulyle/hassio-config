@@ -10,14 +10,18 @@ sensor.<name> derives its state: "unlocked" for auto_lock_seconds after any unlo
 while gate_sensor (a Frigate state classifier watching the gate) says the gate is open, "jammed"
 after a bolt alarm, "locked" otherwise.
 
-Configured in configuration.yaml (imported into a config entry on startup, and re-imported
-whenever the YAML changes):
+Set up from the UI: Settings > Devices & services > Add integration > Tuya Cloud Lock asks for the
+Tuya IoT platform project's credentials and the first lock; the entry's Configure button adds and
+removes locks.
+
+A block in configuration.yaml still works. It is imported into the config entry on startup and
+overwrites what the UI stored, so use one or the other:
   tuya_v2:
     client_id: !secret tuya_client_id
     client_secret: !secret tuya_client_secret
     region: us
     locks:
-      - device_id: eb9e2652d395294ebbtv9e
+      - device_id: your_lock_device_id
         name: Pedestrian Gate
         gate_sensor: sensor.porch_main_door_camera_pedestrian_gate_classification  # optional
 """
@@ -33,7 +37,7 @@ import voluptuous as vol
 from homeassistant.config_entries import SOURCE_IMPORT, ConfigEntry
 from homeassistant.const import CONF_CLIENT_ID, CONF_CLIENT_SECRET, CONF_NAME, CONF_REGION, Platform
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_send
@@ -45,7 +49,9 @@ from .const import (
     CONF_DEVICE_ID,
     CONF_GATE_SENSOR,
     CONF_LOCKS,
+    DEFAULT_AUTO_LOCK_SECONDS,
     DOMAIN,
+    REGIONS,
     SIGNAL_UPDATE,
 )
 
@@ -57,7 +63,7 @@ LOCK_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_DEVICE_ID): cv.string,
         vol.Required(CONF_NAME): cv.string,
-        vol.Optional(CONF_AUTO_LOCK_SECONDS, default=5): cv.positive_int,
+        vol.Optional(CONF_AUTO_LOCK_SECONDS, default=DEFAULT_AUTO_LOCK_SECONDS): cv.positive_int,
         vol.Optional(CONF_GATE_SENSOR): cv.entity_id,
     }
 )
@@ -67,7 +73,7 @@ CONFIG_SCHEMA = vol.Schema(
             {
                 vol.Required(CONF_CLIENT_ID): cv.string,
                 vol.Required(CONF_CLIENT_SECRET): cv.string,
-                vol.Optional(CONF_REGION, default="us"): vol.In(["us", "eu", "cn", "in"]),
+                vol.Optional(CONF_REGION, default=REGIONS[0]): vol.In(REGIONS),
                 vol.Required(CONF_LOCKS): vol.All(cv.ensure_list, [LOCK_SCHEMA]),
             }
         )
@@ -138,7 +144,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: TuyaCloudLockConfigEntry
     locks: dict[str, LockDevice] = {}
     for lock_conf in conf[CONF_LOCKS]:
         device = LockDevice(
-            lock_conf[CONF_DEVICE_ID], lock_conf[CONF_NAME], lock_conf[CONF_AUTO_LOCK_SECONDS],
+            lock_conf[CONF_DEVICE_ID], lock_conf[CONF_NAME],
+            lock_conf.get(CONF_AUTO_LOCK_SECONDS, DEFAULT_AUTO_LOCK_SECONDS),
             lock_conf.get(CONF_GATE_SENSOR), api,
         )
         try:
@@ -169,6 +176,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: TuyaCloudLockConfigEntry
 
     entry.runtime_data = TuyaCloudLockData(api, pulsar, locks)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    # A lock removed from the entry (Configure > Remove a lock, or dropped from the YAML) leaves with its entities.
+    device_registry = dr.async_get(hass)
+    for device_entry in dr.async_entries_for_config_entry(device_registry, entry.entry_id):
+        if not any(domain == DOMAIN and device_id in locks for domain, device_id in device_entry.identifiers):
+            device_registry.async_update_device(device_entry.id, remove_config_entry_id=entry.entry_id)
     return True
 
 
@@ -177,5 +190,5 @@ async def async_unload_entry(hass: HomeAssistant, entry: TuyaCloudLockConfigEntr
 
 
 async def _async_reload(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """The YAML changed and was re-imported: restart the entry with the new data."""
+    """The locks changed (Configure, or the YAML was re-imported): restart the entry with the new data."""
     await hass.config_entries.async_reload(entry.entry_id)

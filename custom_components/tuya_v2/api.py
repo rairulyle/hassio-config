@@ -4,7 +4,8 @@ The lock is a Wi-Fi low-power device: it sleeps and only connects to the Tuya cl
 woken (a key press, the bell, an unlock). There is no local path, so everything goes through
 the Tuya IoT platform project:
 
-* OpenAPI (HMAC-SHA256 signed REST) to read the device once at startup.
+* OpenAPI (HMAC-SHA256 signed REST) to read the device once at startup, and to list the
+  project's devices in the setup flow.
 * Pulsar message service (websocket) to hear the lock's DP reports the moment it wakes,
   i.e. every unlock, the bell key, alarms and the battery level.
 """
@@ -92,6 +93,18 @@ class TuyaOpenApi:
 
     async def get_device(self, device_id: str) -> dict:
         return await self.request("GET", f"/v1.0/devices/{device_id}")
+
+    async def list_devices(self) -> list[dict]:
+        """Every device of the project (the linked app accounts' devices), 20 a page."""
+        devices: list[dict] = []
+        last_id = ""
+        for _ in range(50):
+            page = await self.request("GET", f"/v2.0/cloud/thing/device?page_size=20{last_id}")
+            devices += page
+            if len(page) < 20:
+                break
+            last_id = f"&last_id={page[-1]['id']}"
+        return devices
 
 
 class TuyaPulsar:
